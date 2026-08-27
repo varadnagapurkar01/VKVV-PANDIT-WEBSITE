@@ -1,0 +1,75 @@
+import enHome from './en/home.js';
+import enGanpati from './en/ganpati.js';
+import enRituals from './en/rituals.js';
+import enAbout from './en/about.js';
+import enContact from './en/contact.js';
+import enCommon from './en/common.js';
+import enSamagri from './en/samagri.js';
+import enGallery from './en/gallery.js';
+import enContactSuite from './en/contactSuite.js';
+
+import hiHome from './hi/home.js';
+import hiGanpati from './hi/ganpati.js';
+import hiRituals from './hi/rituals.js';
+import hiAbout from './hi/about.js';
+import hiContact from './hi/contact.js';
+import hiCommon from './hi/common.js';
+import hiSamagri from './hi/samagri.js';
+import hiGallery from './hi/gallery.js';
+import hiContactSuite from './hi/contactSuite.js';
+
+import mrHome from './mr/home.js';
+import mrGanpati from './mr/ganpati.js';
+import mrRituals from './mr/rituals.js';
+import mrAbout from './mr/about.js';
+import mrContact from './mr/contact.js';
+import mrCommon from './mr/common.js';
+import mrSamagri from './mr/samagri.js';
+import mrGallery from './mr/gallery.js';
+import mrContactSuite from './mr/contactSuite.js';
+
+export const languages = [
+  { code: 'en', label: 'English', active: true },
+  { code: 'hi', label: 'हिन्दी', active: true },
+  { code: 'mr', label: 'मराठी', active: true }
+];
+
+export const getContent = (lang = 'en') => {
+  if (lang === 'hi') {
+    return {
+      home: hiHome,
+      ganpati: hiGanpati,
+      rituals: hiRituals,
+      about: hiAbout,
+      contact: hiContact,
+      common: hiCommon,
+      samagri: hiSamagri,
+      gallery: hiGallery,
+      contactSuite: hiContactSuite
+    };
+  }
+  if (lang === 'mr') {
+    return {
+      home: mrHome,
+      ganpati: mrGanpati,
+      rituals: mrRituals,
+      about: mrAbout,
+      contact: mrContact,
+      common: mrCommon,
+      samagri: mrSamagri,
+      gallery: mrGallery,
+      contactSuite: mrContactSuite
+    };
+  }
+  return {
+    home: enHome,
+    ganpati: enGanpati,
+    rituals: enRituals,
+    about: enAbout,
+    contact: enContact,
+    common: enCommon,
+    samagri: enSamagri,
+    gallery: enGallery,
+    contactSuite: enContactSuite
+  };
+};

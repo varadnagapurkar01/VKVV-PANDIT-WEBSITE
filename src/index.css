@@ -1,0 +1,468 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-primary: #FAF6F0;
+  --bg-secondary: #FFFFFF;
+  --bg-maroon: #2A0E08;
+  --bg-maroon-card: #3A160E;
+  --bg-dark: #120A07;
+
+  --primary: #C84B1F;
+  --primary-hover: #A83A14;
+  --primary-light: #FDF2EC;
+
+  --secondary: #2C140E;
+  --secondary-hover: #1A0B07;
+  --secondary-light: #F7EFE9;
+
+  --accent-gold: #D4AF37;
+  --accent-gold-hover: #B8860B;
+  --accent-gold-light: #FDF8E6;
+  --accent-gold-border: rgba(212, 175, 55, 0.4);
+
+  --text-primary: #2C1E18;
+  --text-secondary: #5C4A42;
+  --text-light: #FAF6F0;
+  --text-muted: #8C786F;
+
+  --border-color: #E8DEC7;
+  --border-gold: rgba(212, 175, 55, 0.35);
+  --border-dark: #4A2319;
+
+  --font-heading: 'Cinzel', 'Playfair Display', serif;
+  --font-subheading: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 4px 12px rgba(42, 14, 8, 0.04);
+  --shadow-md: 0 12px 36px rgba(42, 14, 8, 0.08);
+  --shadow-gold: 0 12px 40px rgba(212, 175, 55, 0.35);
+  --shadow-premium: 0 24px 60px -12px rgba(42, 14, 8, 0.25);
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--secondary);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: var(--transition-smooth);
+}
+
+/* ── Section Spacing (reduced from 6rem) ── */
+.section-spacious {
+  padding: 4rem 0;
+}
+
+.section-padding {
+  padding: 4rem 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Backgrounds ── */
+.bg-sacred-pattern {
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(var(--accent-gold-border) 0.85px, transparent 0.85px);
+  background-size: 28px 28px;
+}
+
+.bg-maroon-sanctuary {
+  background: linear-gradient(135deg, #2A0E08 0%, #1A0B07 100%);
+  color: var(--text-light);
+  position: relative;
+}
+
+/* ── Cards ── */
+.glass-header {
+  background: rgba(42, 14, 8, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--accent-gold-border);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-gold);
+  border-color: rgba(212, 175, 55, 0.7);
+}
+
+.dark-glass-card {
+  background: rgba(42, 14, 8, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--radius-md);
+  color: var(--text-light);
+  transition: var(--transition-smooth);
+}
+
+.dark-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.8);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Global Uncropped Image Utilities ── */
+.img-contain-fit {
+  object-fit: contain !important;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sacred-image-frame {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle, rgba(255, 253, 245, 0.98) 0%, rgba(247, 239, 233, 0.95) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-gold);
+  padding: 0.6rem;
+}
+
+.sacred-image-frame-dark {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle, rgba(42, 14, 8, 0.95) 0%, rgba(26, 11, 7, 0.98) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--accent-gold-border);
+  padding: 0.6rem;
+}
+
+.sacred-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: var(--transition-smooth);
+}
+
+.sacred-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(42, 14, 8, 0.1);
+  border-color: var(--accent-gold);
+}
+
+.sacred-card:hover .img-contain-fit {
+  transform: scale(1.04);
+}
+
+.sacred-card-dark {
+  background: rgba(42, 14, 8, 0.7);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: var(--transition-smooth);
+}
+
+.sacred-card-dark:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ── Grids ── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── Badges ── */
+.badge-sacred {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(212, 175, 55, 0.12);
+  color: #7A5B0B;
+  border: 1px solid var(--accent-gold-border);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-saffron {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ── Buttons ── */
+.btn-gold-primary {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  color: #1A0B07;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  padding: 0.85rem 1.9rem;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38);
+  transition: var(--transition-smooth);
+  font-size: 0.95rem;
+}
+
+.btn-gold-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.55);
+}
+
+.btn-saffron-primary {
+  background: linear-gradient(135deg, #C84B1F 0%, #A83A14 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  padding: 0.85rem 1.9rem;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 6px 20px rgba(200, 75, 31, 0.38);
+  transition: var(--transition-smooth);
+  font-size: 0.95rem;
+}
+
+.btn-saffron-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(200, 75, 31, 0.55);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid var(--accent-gold);
+  color: #FAF6F0;
+  font-weight: 600;
+  padding: 0.8rem 1.6rem;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: var(--transition-smooth);
+  font-size: 0.92rem;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(212, 175, 55, 0.18);
+  transform: translateY(-2px);
+  border-color: #FFFDF5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #1A0B07;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(212,175,55,0.35);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(212,175,55,0.5);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5a;
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold.btn-sm,
+.btn-sm {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.45s ease-out both;
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-slide {
+  animation: fadeInUp 0.55s ease-out both;
+}
+
+@keyframes petalFall {
+  0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+  15%  { opacity: 0.65; }
+  100% { transform: translateY(480px) rotate(420deg) translateX(40px); opacity: 0; }
+}
+
+.floating-petal-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.petal-particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #E07A5F 0%, #D4AF37 100%);
+  border-radius: 80% 0 80% 0;
+  animation: petalFall 10s linear infinite;
+}
+
+/* ── Divider ── */
+.divider-sacred {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-gold);
+}
+
+/* ── Lightbox ── */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 10, 7, 0.93);
+  backdrop-filter: blur(20px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #1A0B07; }
+::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #B8860B; }
+
+/* ═══════════════════════════════════════
+   MOBILE RESPONSIVENESS
+   ═══════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-spacious,
+  .section-padding {
+    padding: 2.5rem 0;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 94%;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-spacious,
+  .section-padding {
+    padding: 2rem 0;
+  }
+
+  .sacred-card,
+  .sacred-card-dark {
+    padding: 1.25rem;
+  }
+}
