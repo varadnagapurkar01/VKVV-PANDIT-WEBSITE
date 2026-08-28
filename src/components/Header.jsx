@@ -385,6 +385,22 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
               font-size: 0.78rem;
             }
           }
+
+          /* ── Small phone: give the hamburger room to breathe ── */
+          /* Hides CTA text, collapses lang selector to icon-only */
+          @media (max-width: 460px) {
+            .header-book-cta {
+              display: none;
+            }
+            .lang-selector-btn span {
+              display: none;
+            }
+            .lang-selector-btn {
+              padding: 0 0.55rem;
+              min-width: 36px;
+              justify-content: center;
+            }
+          }
           
           .mobile-nav-overlay {
             position: fixed;
@@ -416,10 +432,22 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             padding: 0.65rem 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             color: #FAF4EB;
+            word-break: break-word;
+            white-space: normal;
+            line-height: 1.4;
           }
           .mobile-nav .nav-link.active {
             color: #F59E0B;
             font-weight: 700;
+          }
+          /* Ensure buttons in mobile nav handle long Marathi text */
+          .mobile-nav .btn {
+            white-space: normal;
+            word-break: break-word;
+            text-align: center;
+            line-height: 1.4;
+            height: auto;
+            min-height: 44px;
           }
         `}</style>
       </header>

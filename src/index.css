@@ -29,9 +29,9 @@
   --border-gold: rgba(212, 175, 55, 0.35);
   --border-dark: #4A2319;
 
-  --font-heading: 'Cinzel', 'Playfair Display', serif;
-  --font-subheading: 'Playfair Display', serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Cinzel', 'Playfair Display', 'Noto Sans Devanagari', serif;
+  --font-subheading: 'Playfair Display', 'Noto Sans Devanagari', serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 16px;
