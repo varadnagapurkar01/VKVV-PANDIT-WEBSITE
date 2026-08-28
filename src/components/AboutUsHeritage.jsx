@@ -314,6 +314,34 @@ export default function AboutUsHeritage() {
             max-width: 100%;
           }
         }
+
+        @media (max-width: 640px) {
+          .about-heritage-section {
+            padding: 2.5rem 0 2rem;
+          }
+          .heritage-grid {
+            gap: 1.75rem;
+          }
+          .heritage-headline {
+            font-size: 1.55rem;
+          }
+          .heritage-actions {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          .btn-heritage-explore,
+          .btn-heritage-whatsapp {
+            justify-content: center;
+            text-align: center;
+          }
+          .heritage-master-image {
+            max-height: 320px;
+          }
+          .nri-dedication-box {
+            flex-direction: column;
+            gap: 0.65rem;
+          }
+        }
       `}</style>
     </section>
   );

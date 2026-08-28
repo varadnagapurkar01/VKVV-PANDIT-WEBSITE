@@ -70,7 +70,7 @@ export default function Home({ onOpenGuide }) {
         <div style={{ position: 'absolute', top: '15%', left: '50%', transform: 'translate(-50%, -50%)', width: '550px', height: '550px', background: 'radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%)', pointerEvents: 'none', filter: 'blur(50px)' }} />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3rem', alignItems: 'center' }}>
+          <div className="home-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3rem', alignItems: 'center' }}>
 
             {/* Left Content */}
             <motion.div 
@@ -95,7 +95,7 @@ export default function Home({ onOpenGuide }) {
                 {hero.subtitle}
               </p>
 
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
+              <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
                 <a
                   href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual."
                   target="_blank"
@@ -111,7 +111,7 @@ export default function Home({ onOpenGuide }) {
                 </button>
               </div>
 
-              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid rgba(212,175,55,0.25)' }}>
+              <div className="hero-trust-bar" style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid rgba(212,175,55,0.25)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.85rem' }}>
                   <Globe2 size={16} color="#D4AF37" /><span>USA · UK · Canada · Australia</span>
                 </div>
@@ -156,7 +156,7 @@ export default function Home({ onOpenGuide }) {
                     </select>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+                  <div className="booking-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>{quickBooking?.locationLabel || "Country / Timezone"}</label>
                       <input
@@ -199,7 +199,7 @@ export default function Home({ onOpenGuide }) {
       {/* ── 2. VEDIC PURITY MEETS MODERN CONVENIENCE (FAMILY STORY) ─ */}
       <section className="section-spacious bg-sacred-pattern" style={{ borderBottom: '1px solid var(--border-gold)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3.5rem', alignItems: 'center' }}>
+          <div className="home-story-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3.5rem', alignItems: 'center' }}>
 
             {/* Photo — Feature Presentation & Natural Aspect Ratio */}
             <motion.div 
@@ -223,6 +223,7 @@ export default function Home({ onOpenGuide }) {
 
               {/* Master Photographic Frame */}
               <div 
+                className="home-story-photo-frame"
                 style={{ 
                   position: 'relative',
                   zIndex: 1,
@@ -449,6 +450,53 @@ export default function Home({ onOpenGuide }) {
       {/* ── 6. SACRED CONTACT & CHANNELS SUITE ────────────────────── */}
       <SacredContactSuite />
 
+      <style>{`
+        /* ══ HOME PAGE — MOBILE RESPONSIVE OVERRIDES ══ */
+        /* These only activate on phones/small tablets. Desktop = 100% unchanged. */
+
+        @media (max-width: 768px) {
+          .home-hero-section {
+            min-height: auto !important;
+            padding: 2.5rem 0 !important;
+          }
+          .home-hero-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.75rem !important;
+          }
+          .home-story-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          .home-story-photo-frame {
+            min-height: 260px !important;
+            max-height: 340px !important;
+          }
+          .hero-cta-row {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 0.75rem !important;
+          }
+          .hero-cta-row > a,
+          .hero-cta-row > button {
+            justify-content: center !important;
+            width: 100% !important;
+          }
+          .hero-trust-bar {
+            flex-direction: column !important;
+            gap: 0.7rem !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .home-hero-section {
+            padding: 1.75rem 0 !important;
+          }
+          .booking-form-row {
+            grid-template-columns: 1fr !important;
+            gap: 0.65rem !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }

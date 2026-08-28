@@ -280,7 +280,7 @@ export default function SacredContactSuite() {
         /* Grid */
         .contact-suite-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
           gap: 1.75rem;
           margin-bottom: 3.5rem;
         }
@@ -501,6 +501,40 @@ export default function SacredContactSuite() {
           }
           .social-pill-group {
             justify-content: center;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .sacred-contact-suite {
+            padding: 2.5rem 0 2rem;
+          }
+          .contact-suite-grid {
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+          }
+          .contact-number-display {
+            font-size: 1.1rem;
+          }
+          .email-text {
+            font-size: 0.95rem;
+          }
+          .contact-suite-header {
+            margin-bottom: 2rem;
+          }
+          .social-channels-bar {
+            padding: 1rem;
+          }
+          .social-pill-group {
+            gap: 0.5rem;
+          }
+          .card-action-btns {
+            flex-direction: column;
+          }
+          .suite-btn-whatsapp,
+          .suite-btn-call,
+          .suite-btn-email {
+            flex: none;
+            width: 100%;
           }
         }
       `}</style>

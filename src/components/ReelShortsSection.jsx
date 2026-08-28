@@ -60,7 +60,7 @@ export default function ReelShortsSection({ title = "Watch Before You Book", sub
         {/* Video Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
           gap: '2rem'
         }}>
           {filteredVideos.map((video) => (
@@ -117,6 +117,22 @@ export default function ReelShortsSection({ title = "Watch Before You Book", sub
         </div>
 
       </div>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .reel-social-bar {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            text-align: center;
+          }
+          .reel-social-bar > div {
+            max-width: 100% !important;
+          }
+          .reel-social-bar > div:last-child {
+            justify-content: center;
+          }
+        }
+      `}</style>
     </section>
   );
 }

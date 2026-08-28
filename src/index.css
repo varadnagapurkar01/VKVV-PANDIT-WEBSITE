@@ -466,3 +466,21 @@ button {
     padding: 1.25rem;
   }
 }
+
+@media (max-width: 640px) {
+  .section-spacious,
+  .section-padding {
+    padding: 1.75rem 0;
+  }
+  .container {
+    width: 92%;
+  }
+  /* Ensure no horizontal overflow from any element */
+  * {
+    max-width: 100%;
+  }
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+}

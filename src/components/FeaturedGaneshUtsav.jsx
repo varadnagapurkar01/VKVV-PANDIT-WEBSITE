@@ -333,6 +333,29 @@ export default function FeaturedGaneshUtsav() {
             font-size: 1.8rem;
           }
         }
+
+        @media (max-width: 640px) {
+          .featured-ganesh-section {
+            padding: 2.5rem 0 2rem;
+          }
+          .ganesh-master-img {
+            max-height: 280px;
+          }
+          .ganesh-image-frame {
+            padding: 0.5rem;
+          }
+          .ganesh-trust-row {
+            gap: 0.75rem;
+          }
+          .ganesh-cta-row {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          .btn-ganesh-primary,
+          .btn-ganesh-whatsapp {
+            justify-content: center;
+          }
+        }
       `}</style>
     </section>
   );

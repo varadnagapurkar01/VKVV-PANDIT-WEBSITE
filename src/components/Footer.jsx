@@ -220,6 +220,16 @@ export default function Footer({ onOpenAdmin }) {
             font-weight: 500;
             margin: 0;
           }
+          @media (max-width: 640px) {
+            .site-footer {
+              padding: 2.5rem 0 1.5rem;
+            }
+            .footer-bottom-flex {
+              flex-direction: column;
+              text-align: center;
+              gap: 0.5rem;
+            }
+          }
         `}</style>
       </footer>
     </>
