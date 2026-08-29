@@ -1,12 +1,12 @@
 export default {
   meta: {
     title: "Ganesh Utsav Live Puja Guidance | VKVV Pandits",
-    description: "Celebrate Ganesh Chaturthi with live video guidance from authentic Vedic pandits. Sthapana, Shodashopachara, and Visarjan vidhi for families in USA, UK, Canada, Australia & worldwide."
+    description: "Celebrate Ganesh Chaturthi with live video guidance from authentic Vedic pandits. Sthapana and Shodashopachara Vidhi for families in USA, UK, Canada, Australia & worldwide."
   },
   hero: {
     badge: "Special Festival Guidance",
     title: "Bring Bappa Home with Sacred Devotion — Wherever You Are",
-    subtitle: "A live, video-guided Sthapana & Visarjan ceremony led by an experienced Vedic Pandit, ensuring your festival is filled with authentic mantras, clarity, and peace.",
+    subtitle: "A live, video-guided Sthapana ceremony led by an experienced Vedic Pandit, ensuring your festival is filled with authentic mantras, clarity, and peace.",
     ctaWhatsApp: "Talk to a Pandit on WhatsApp",
     ctaForm: "Request Ganesh Puja Booking"
   },
@@ -36,8 +36,8 @@ export default {
         description: "Live, dedicated video session on Ganesh Chaturthi. The pandit directs Prana Pratishtha, Shodashopachara (16-step worship), 108 Ashtottara Namavali, and the first Arati."
       },
       {
-        title: "Ganesh Visarjan (Farewell Vidhi)",
-        description: "Live video session on your chosen day of Visarjan. The pandit directs Uttarpujan (farewell prayers) and eco-friendly home bucket visarjan guidance."
+        title: "Daily Puja & Aarti Guidance",
+        description: "Live WhatsApp support throughout your festival for daily Aarti, Atharvashirsha recitation, and any puja questions during the Utsav period."
       },
       {
         title: "Direct Interactive Guidance",
@@ -49,7 +49,7 @@ export default {
     title: "Clear & Transparent Expectations",
     description: "We maintain complete transparency so your family has total clarity:",
     items: [
-      "This package focuses on the core milestones: Sthapana and Visarjan Vidhi.",
+      "This package focuses on the core milestones: authentic Sthapana and daily puja vidhi.",
       "Puja samagri and the Ganesha idol (clay or metal) are arranged locally by the family. Simple supermarket item lists are provided.",
       "Session times are aligned to your local weekend and morning schedules (PST, EST, GMT, AEST)."
     ]
@@ -74,8 +74,8 @@ export default {
       },
       {
         step: "4",
-        title: "Perform Auspicious Visarjan",
-        description: "On your Visarjan day, complete the sacred Uttarpujan and farewell ritual with peace of mind."
+        title: "Seek Blessings Throughout the Festival",
+        description: "Receive ongoing WhatsApp guidance for daily Aarti and puja questions throughout your entire Ganesh Utsav festival period."
       }
     ]
   }

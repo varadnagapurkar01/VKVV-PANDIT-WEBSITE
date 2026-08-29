@@ -15,9 +15,9 @@ export default function Home({ onOpenGuide }) {
   const common = content.common;
 
   const [bookingBarData, setBookingBarData] = useState({
-    ritual: quickBooking?.options?.[0] || 'Griha Pravesh & Vastu Shanti',
-    location: 'USA (EST/PST)',
-    date: '2026-08-20'
+    ritual: quickBooking?.options?.[3] || quickBooking?.options?.[0] || 'Ganesh Sthapana',
+    location: '',
+    date: new Date().toISOString().split('T')[0]
   });
   const [submittedQuickBar, setSubmittedQuickBar] = useState(false);
 
@@ -148,7 +148,7 @@ export default function Home({ onOpenGuide }) {
                         "Griha Pravesh & Vastu Shanti",
                         "Shri Satyanarayan Puja & Katha",
                         "Shri Rudrabhishek Puja",
-                        "Ganesh Sthapana & Visarjan",
+                        "Ganesh Sthapana",
                         "Nav Chandi Pooja & Durga Path"
                       ]).map((opt, i) => (
                         <option key={i} value={opt} style={{ background: '#2A0E08' }}>{opt}</option>
@@ -158,7 +158,10 @@ export default function Home({ onOpenGuide }) {
 
                   <div className="booking-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>{quickBooking?.locationLabel || "Country / Timezone"}</label>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>
+                        {quickBooking?.locationLabel || "Country / Timezone"}{' '}
+                        <span style={{ opacity: 0.55, fontWeight: 400, fontSize: '0.72rem' }}>(Optional)</span>
+                      </label>
                       <input
                         type="text"
                         value={bookingBarData.location}
@@ -359,10 +362,11 @@ export default function Home({ onOpenGuide }) {
           </motion.div>
 
           {/* Services Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.6rem' }}>
+          <div className="services-scroll-track" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.6rem' }}>
             {servicesList.map((service, idx) => (
               <motion.div
                 key={idx}
+                className="services-scroll-card"
                 initial={{ opacity: 0, y: 25, scale: 0.98 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: '-40px' }}

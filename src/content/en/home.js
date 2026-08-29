@@ -22,7 +22,7 @@ export default {
       "Griha Pravesh & Vastu Shanti",
       "Shri Satyanarayan Puja & Katha",
       "Shri Rudrabhishek Puja",
-      "Ganesh Sthapana & Visarjan",
+      "Ganesh Sthapana",
       "Nav Chandi Pooja & Durga Path"
     ]
   },
@@ -64,7 +64,7 @@ export default {
     subtitle: "Every ritual performed with authentic Sanskrit vidhi. Consult directly on WhatsApp — we guide every step.",
     ctaCard: "Consult on WhatsApp",
     list: [
-      { name: "Ganesh Utsav", line1: "Ganesh Sthapana, Aarti & Visarjan Vidhi", line2: "Celebrate Bappa's arrival with complete pooja rituals", img: "/ritule-photo/Ganesh Uthsav.png" },
+      { name: "Ganesh Utsav", line1: "Ganesh Sthapana & Aarti Pooja Vidhi", line2: "Celebrate Bappa's arrival with complete pooja rituals", img: "/ritule-photo/Ganesh Uthsav.png" },
       { name: "Diwali Pooja", line1: "Lakshmi-Ganesh Puja on Amavasya night", line2: "Invite prosperity & light into your home this Diwali", img: "/ritule-photo/Diwali Pooja.png" },
       { name: "Ganpati Atharva Shirsha Path", line1: "Sacred recitation of Ganapati Atharva Shirsha", line2: "Removes obstacles, grants wisdom & divine blessings", img: "/ritule-photo/Ganpati Atharva Shirsha Path.png" },
       { name: "Gudhi Padwa", line1: "Marathi New Year with Gudhi Sthapana ceremony", line2: "Traditional vidhi to welcome the new year with joy", img: "/ritule-photo/Gudhi Padwa.png" },

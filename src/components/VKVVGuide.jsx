@@ -41,7 +41,7 @@ export default function VKVVGuide({ isOpen, onClose }) {
         replyText = "For entering a new home, we recommend Griha Pravesh paired with Vastu Shanti. This purifies the threshold, balances Vastu energy, and establishes divine protection for your family before moving in.";
         replyOptions = ['Book Griha Pravesh Consultation', 'What samagri is needed for Griha Pravesh?'];
       } else if (query.includes('ganesh') || query.includes('bappa') || query.includes('sthapana')) {
-        replyText = "For Ganesh Utsav, we provide live 1-on-1 video guidance for Sthapana (Prana Pratishtha & Shodashopachara) and eco-friendly home Visarjan. Don't worry about rare items—simple supermarket flowers and modak ingredients work perfectly!";
+        replyText = "For Ganesh Utsav, we provide live 1-on-1 video guidance for Sthapana (Prana Pratishtha & Shodashopachara), Atharvashirsha recitation, and daily puja. Don't worry about rare items—simple supermarket flowers and modak ingredients work perfectly!";
         replyOptions = ['Book Ganesh Festival Guidance', 'Chat on WhatsApp (+91 8600671512)'];
       } else if (query.includes('nav chandi') || query.includes('durga') || query.includes('saptashati') || query.includes('protection')) {
         replyText = "Nav Chandi Pooja & Durga Path invokes supreme Shakti energy. It is ideal during Navratri, major life transitions, or whenever your household seeks health, inner strength, and divine mother grace.";

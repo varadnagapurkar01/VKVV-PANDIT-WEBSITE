@@ -77,6 +77,19 @@ function AppContent() {
 
         <Footer onOpenAdmin={() => setIsAdminOpen(true)} />
 
+        {/* ── Floating VKVV AI Guide Button (every page) ── */}
+        {!isGuideOpen && (
+          <button
+            onClick={() => setIsGuideOpen(true)}
+            className="vkvv-ai-fab"
+            aria-label="Open VKVV Vedic AI Guide"
+            title="Ask VKVV AI Guide"
+          >
+            <span className="vkvv-ai-fab-icon">✨</span>
+            <span className="vkvv-ai-fab-label">VKVV AI</span>
+          </button>
+        )}
+
         {/* Global Modals */}
         <VKVVGuide
           isOpen={isGuideOpen}

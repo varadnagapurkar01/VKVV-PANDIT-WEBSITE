@@ -484,3 +484,87 @@ button {
     height: auto;
   }
 }
+
+/* ══ FLOATING VKVV AI GUIDE BUTTON (all pages) ══ */
+.vkvv-ai-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 9997;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.2rem;
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #1A0B07;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45), 0 0 0 0 rgba(245, 158, 11, 0.3);
+  animation: vkFabPulse 2.8s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: var(--font-body, sans-serif);
+  letter-spacing: 0.01em;
+}
+.vkvv-ai-fab:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.6);
+  animation: none;
+}
+.vkvv-ai-fab-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.vkvv-ai-fab-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+@keyframes vkFabPulse {
+  0%, 100% { box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45), 0 0 0 0 rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45), 0 0 0 8px rgba(245, 158, 11, 0); }
+}
+@media (max-width: 460px) {
+  .vkvv-ai-fab {
+    bottom: 20px;
+    right: 16px;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .vkvv-ai-fab-label {
+    display: none;
+  }
+  .vkvv-ai-fab-icon {
+    font-size: 1.35rem;
+  }
+}
+
+/* ══ SERVICES SECTION — NETFLIX HORIZONTAL SCROLL (mobile only) ══ */
+@media (max-width: 768px) {
+  .services-scroll-track {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    gap: 1rem !important;
+    padding: 0.5rem 0.5rem 1.5rem !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    /* Extend slightly past container edges for full bleed feel */
+    margin-left: -0.5rem !important;
+    margin-right: -0.5rem !important;
+  }
+  .services-scroll-track::-webkit-scrollbar {
+    display: none !important;
+  }
+  .services-scroll-card {
+    flex: 0 0 220px !important;
+    min-width: 220px !important;
+    scroll-snap-align: start !important;
+  }
+}

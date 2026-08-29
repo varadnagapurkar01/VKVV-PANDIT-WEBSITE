@@ -32,6 +32,17 @@ export default function Samagri() {
     ? items
     : items.filter(item => item.category === selectedCat);
 
+  const getIconForCategory = (catName) => {
+    switch(catName) {
+      case categoriesObj.daily: return '🪔';
+      case categoriesObj.havan: return '🔥';
+      case categoriesObj.abhishek: return '💧';
+      case categoriesObj.offerings: return '🥥';
+      case categoriesObj.cloth: return '🧵';
+      default: return '🌸';
+    }
+  };
+
   return (
     <main className="samagri-page" style={{ background: '#FFFDF9', minHeight: '100vh', padding: '4rem 0 0' }}>
       <div className="container">
@@ -79,10 +90,11 @@ export default function Samagri() {
         </div>
 
         {/* Samagri Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.6rem' }}>
+        <div className="services-scroll-track" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.6rem' }}>
           {filteredItems.map((item, idx) => (
             <div 
               key={idx} 
+              className="services-scroll-card"
               style={{ 
                 background: '#FFFFFF',
                 borderRadius: '18px',
@@ -97,9 +109,14 @@ export default function Samagri() {
             >
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: 0, fontWeight: '700' }}>
-                    {item.name}
-                  </h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>
+                      {getIconForCategory(item.category)}
+                    </span>
+                    <h3 style={{ fontSize: '1.15rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: 0, fontWeight: '700' }}>
+                      {item.name}
+                    </h3>
+                  </div>
                   <span style={{ background: 'rgba(217,119,6,0.12)', color: '#D97706', padding: '0.2rem 0.6rem', borderRadius: '50px', fontSize: '0.75rem', fontWeight: '700' }}>
                     {item.qty}
                   </span>

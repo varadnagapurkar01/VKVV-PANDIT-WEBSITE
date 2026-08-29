@@ -21,7 +21,7 @@ export const videoCatalog = [
     videoUrl: '/videos/ganesh-invitation.mp4',
     poster: '/ritule-photo/Ganesh Uthsav.png',
     duration: '0:45',
-    description: 'Learn how our hereditary Pandits guide your family through live Ganesha Sthapana, daily Atharvashirsha avartan, and visarjan vidhi abroad.',
+    description: 'Learn how our hereditary Pandits guide your family through live Ganesha Sthapana and daily Atharvashirsha avartan for authentic home puja abroad.',
     socialCTA: 'Follow Bappa Devotions on Instagram'
   },
   {

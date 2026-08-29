@@ -422,8 +422,26 @@ export default function StorytellingGallery() {
         }
         @media (max-width: 640px) {
           .storytelling-masonry-grid {
-            columns: 1 auto;
-            column-gap: 0;
+            columns: unset !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            gap: 1rem !important;
+            padding: 0.5rem 0.5rem 1.5rem !important;
+            scroll-snap-type: x mandatory !important;
+            -webkit-overflow-scrolling: touch !important;
+            scrollbar-width: none !important;
+          }
+          .storytelling-masonry-grid::-webkit-scrollbar {
+            display: none !important;
+          }
+          .masonry-item-card {
+            flex: 0 0 230px !important;
+            min-width: 230px !important;
+            margin-bottom: 0 !important;
+            break-inside: unset !important;
+            scroll-snap-align: start !important;
           }
         }
 

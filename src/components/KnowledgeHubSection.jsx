@@ -30,14 +30,14 @@ const knowledgeTopics = [
   },
   {
     id: 'ganesh-hub',
-    title: 'Ganesh Festival Sthapana & Visarjan Vidhi',
+    title: 'Ganesh Festival Sthapana Vidhi',
     subtitle: 'Welcoming & Honoring Lord Ganesha',
     videoId: 'vid-ganesh-invitation',
     description: 'Ganesha Sthapana brings the remover of obstacles into your household. Reciting Atharva Shirsha 21 times bestows intellect, career success, and family joy.',
     keyTakeaways: [
       'Live video guidance for Pranpratishtha & Murti Sthapana',
       '21 Durva grass and Modak Archana offerings',
-      'Eco-friendly Uttar Puja & Visarjan Vidhi'
+      'Authentic Sthapana & Daily Aarti Guidance'
     ]
   },
   {

@@ -143,7 +143,7 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             color: #FAF4EB;
             position: sticky;
             top: 0;
-            z-index: 999;
+            z-index: 99999;
             box-shadow: 0 4px 25px rgba(0, 0, 0, 0.45);
             border-bottom: 1px solid rgba(217, 119, 6, 0.28);
           }
@@ -426,6 +426,11 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             flex-direction: column;
             gap: 1.1rem;
             overflow-y: auto;
+            animation: slideNavFromRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+          }
+          @keyframes slideNavFromRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
           }
           .mobile-nav .nav-link {
             font-size: 1.05rem;

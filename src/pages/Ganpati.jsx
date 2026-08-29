@@ -21,7 +21,7 @@ export default function Ganpati() {
         <div style={{ position: 'absolute', top: '20%', left: '50%', transform: 'translate(-50%, -50%)', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
+          <div className="ganpati-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '3.5rem', alignItems: 'center' }}>
             
             {/* Left Content */}
             <div className="animate-fade-up">
@@ -40,7 +40,7 @@ export default function Ganpati() {
                 {hero.subtitle}
               </p>
 
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
+              <div className="ganpati-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
                 <a 
                   href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20Ganesh%20Utsav%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details." 
                   className="btn-gold-primary" 
@@ -58,10 +58,10 @@ export default function Ganpati() {
                 </Link>
               </div>
 
-              <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid rgba(212,175,55,0.25)' }}>
+              <div className="ganpati-trust-bar" style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid rgba(212,175,55,0.25)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
                   <ShieldCheck size={16} color="#D4AF37" />
-                  <span>Sthapana &amp; Visarjan Included</span>
+                  <span>Complete Sthapana Vidhi</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.85)', fontSize: '0.85rem' }}>
                   <HeartHandshake size={16} color="#D4AF37" />
@@ -134,7 +134,7 @@ export default function Ganpati() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '2rem' }}>
             {whatsIncluded.items.map((item, index) => (
               <div 
                 key={index}
@@ -229,6 +229,32 @@ export default function Ganpati() {
 
       {/* ── SACRED CONTACT & CHANNELS SUITE ────────────────── */}
       <SacredContactSuite />
+
+      <style>{`
+        @media (max-width: 768px) {
+          .ganpati-hero-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          .ganpati-cta-row {
+            flex-direction: column !important;
+            align-items: stretch !important;
+          }
+          .ganpati-cta-row > * {
+            justify-content: center !important;
+            text-align: center !important;
+          }
+          .ganpati-trust-bar {
+            flex-direction: column !important;
+            gap: 0.65rem !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .ganpati-page > section:first-child {
+            padding: 2rem 0 2.5rem !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }
