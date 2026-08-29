@@ -103,8 +103,17 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
 
         {/* Mobile Navigation Drawer */}
         {isOpen && (
-          <div className="mobile-nav-overlay animate-fade">
-            <div className="mobile-nav animate-slide">
+          <div className="mobile-nav-overlay animate-fade" onClick={() => setIsOpen(false)}>
+            <div className="mobile-nav animate-slide" onClick={(e) => e.stopPropagation()}>
+              
+              {/* Drawer Header with Close Button */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <span style={{ color: '#D4AF37', fontWeight: 'bold', fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>VKVV Pandits</span>
+                <button onClick={() => setIsOpen(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#FFFDF5', borderRadius: '50%', padding: '0.4rem', display: 'flex', cursor: 'pointer' }}>
+                  <X size={20} />
+                </button>
+              </div>
+
               <NavLink to="/" className={activeStyle} onClick={() => setIsOpen(false)} end>{navText.home}</NavLink>
               <NavLink to="/ganpati" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ganeshFestival}</NavLink>
               <NavLink to="/about" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ourTradition}</NavLink>
@@ -404,7 +413,7 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           
           .mobile-nav-overlay {
             position: fixed;
-            top: 74px;
+            top: 0;
             left: 0;
             right: 0;
             bottom: 0;
