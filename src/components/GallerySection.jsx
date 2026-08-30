@@ -39,7 +39,7 @@ export default function GallerySection() {
           </p>
 
           {/* Category Tabs */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap', marginTop: '1.75rem' }}>
+          <div className="gallery-categories">
             {categories.map(cat => {
               const isActive = selectedCategory === cat;
               return (
@@ -86,8 +86,8 @@ export default function GallerySection() {
             >
               {/* Image Frame — Object-Fit: Contain to PREVENT CROPPING */}
               <div 
-                className="sacred-image-frame"
-                style={{ height: '260px', cursor: 'pointer' }}
+                className="sacred-image-frame gallery-frame-mobile"
+                style={{ cursor: 'pointer' }}
                 onClick={() => setActivePhoto(item)}
               >
                 <img

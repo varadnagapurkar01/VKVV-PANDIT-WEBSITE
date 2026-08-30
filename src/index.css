@@ -600,6 +600,40 @@ button {
   .vkvv-ai-fab-icon {
     font-size: 1.35rem;
   }
+
+/* ══ MOBILE GALLERY UPGRADES ══ */
+.gallery-categories {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.gallery-frame-mobile {
+  height: 280px; /* Base height for desktop */
+}
+
+@media (max-width: 768px) {
+  .gallery-categories {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+  .gallery-categories::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+  .gallery-categories button {
+    flex-shrink: 0;
+  }
+  
+  .gallery-frame-mobile {
+    height: auto; /* Let aspect ratio determine height on mobile */
+    min-height: 200px;
+  }
 }
 
 /* ══ SERVICES SECTION — NETFLIX HORIZONTAL SCROLL (mobile only) ══ */

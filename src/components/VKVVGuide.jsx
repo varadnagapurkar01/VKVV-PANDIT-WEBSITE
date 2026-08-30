@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, MessageSquare, X, Send, Bot, Compass, CheckCircle2 } from 'lucide-react';
 import { db } from '../services/db';
 import { OmIcon } from './Motifs';
@@ -18,6 +18,28 @@ export default function VKVVGuide({ isOpen, onClose }) {
   ]);
 
   const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef(null);
+
+  // Lock body scroll on mobile when AI guide is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overscrollBehavior = 'none';
+    } else {
+      document.body.style.overflow = '';
+      document.documentElement.style.overscrollBehavior = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overscrollBehavior = '';
+    };
+  }, [isOpen]);
+
+  // Auto scroll to bottom
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping]);
 
   if (!isOpen) return null;
 
@@ -29,6 +51,7 @@ export default function VKVVGuide({ isOpen, onClose }) {
     const newMessages = [...messages, { sender: 'user', text: userText }];
     setMessages(newMessages);
     setInput('');
+    setIsTyping(true);
 
     // Generate intelligent Vedic response
     setTimeout(() => {
@@ -56,6 +79,7 @@ export default function VKVVGuide({ isOpen, onClose }) {
 
       const updated = [...newMessages, { sender: 'guide', text: replyText, options: replyOptions }];
       setMessages(updated);
+      setIsTyping(false);
 
       // Save to persistent db
       db.saveAIChat({ userPrompt: userText, guideReply: replyText });
@@ -81,7 +105,8 @@ export default function VKVVGuide({ isOpen, onClose }) {
         style={{
           width: '100%',
           maxWidth: '560px',
-          height: '620px',
+          height: '90dvh', // Use dynamic viewport height for mobile keyboards
+          maxHeight: '620px',
           background: '#FFFDF9',
           borderRadius: '20px',
           border: '1px solid var(--accent-gold-border)',
@@ -165,6 +190,30 @@ export default function VKVVGuide({ isOpen, onClose }) {
               )}
             </div>
           ))}
+          
+          {/* Typing Indicator */}
+          {isTyping && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+              <div 
+                style={{
+                  padding: '1rem 1.25rem',
+                  borderRadius: '18px 18px 18px 2px',
+                  background: '#FFFFFF',
+                  color: 'var(--text-primary)',
+                  boxShadow: 'var(--shadow-sm)',
+                  border: '1px solid var(--border-color)',
+                  display: 'flex',
+                  gap: '4px',
+                  alignItems: 'center'
+                }}
+              >
+                <div style={{ width: '6px', height: '6px', background: 'var(--text-muted)', borderRadius: '50%', animation: 'vkFabPulse 1s infinite' }} />
+                <div style={{ width: '6px', height: '6px', background: 'var(--text-muted)', borderRadius: '50%', animation: 'vkFabPulse 1s infinite 0.2s' }} />
+                <div style={{ width: '6px', height: '6px', background: 'var(--text-muted)', borderRadius: '50%', animation: 'vkFabPulse 1s infinite 0.4s' }} />
+              </div>
+            </div>
+          )}
+          <div ref={messagesEndRef} />
         </div>
 
         {/* Input Bar */}
