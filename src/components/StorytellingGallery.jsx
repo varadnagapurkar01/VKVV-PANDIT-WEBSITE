@@ -343,17 +343,7 @@ export default function StorytellingGallery() {
         }
         @media (max-width: 640px) {
           .category-nav-wrapper {
-            justify-content: center;
-            padding: 0.5rem 1rem;
-            width: 100%;
-          }
-          .category-pill-track {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            justify-content: center !important;
-            overflow: visible !important;
-            border-radius: 16px !important;
-            width: 100%;
+            display: none !important;
           }
         }
         .category-pill-track {
@@ -560,19 +550,8 @@ export default function StorytellingGallery() {
           text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
         }
         @media (max-width: 640px) {
-          .story-image-title {
-            font-size: 0.85rem;
-          }
-          .view-action-pill {
-            display: none !important; /* Hide view action pill on mobile to save space */
-          }
           .story-hover-overlay {
-            padding: 0.75rem !important;
-            background: linear-gradient(180deg, rgba(17, 10, 6, 0.15) 0%, rgba(17, 10, 6, 0) 40%, rgba(17, 10, 6, 0.85) 100%) !important;
-            opacity: 1 !important; /* Always show title subtly on mobile */
-          }
-          .overlay-top-tags {
-            display: none !important; /* Hide top tags on mobile to keep it clean */
+            display: none !important; /* Clean image view on mobile without messy text overlay */
           }
         }
         .view-action-pill {
