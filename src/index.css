@@ -601,6 +601,40 @@ button {
     font-size: 1.35rem;
   }
 
+/* ══ AI GUIDE MOBILE UX ══ */
+.vkvv-ai-modal {
+  height: 620px; /* Default desktop height */
+}
+
+.ai-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 90%;
+}
+
+@media (max-width: 768px) {
+  .vkvv-ai-modal {
+    height: 100% !important;
+    max-height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    border-radius: 20px 20px 0 0 !important;
+    margin-top: auto;
+  }
+  
+  .ai-quick-replies {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  
+  .ai-quick-replies::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* ══ MOBILE GALLERY UPGRADES ══ */
 .gallery-categories {
   display: flex;
@@ -608,6 +642,12 @@ button {
   gap: 0.6rem;
   flex-wrap: wrap;
   margin-top: 1.75rem;
+}
+
+.gallery-masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
 }
 
 .gallery-frame-mobile {
@@ -630,9 +670,40 @@ button {
     flex-shrink: 0;
   }
   
+  /* Elite Pinterest-Style Masonry */
+  .gallery-masonry-grid {
+    display: block; /* Disable grid */
+    column-count: 2;
+    column-gap: 1rem;
+  }
+  
+  .gallery-masonry-grid .sacred-card {
+    break-inside: avoid; /* Prevent cards from splitting across columns */
+    margin-bottom: 1rem;
+    display: inline-block; /* Helps prevent break issues in some browsers */
+    width: 100%;
+  }
+
   .gallery-frame-mobile {
     height: auto; /* Let aspect ratio determine height on mobile */
-    min-height: 200px;
+  }
+  
+  .gallery-frame-mobile img {
+    height: auto !important; /* Override inline heights */
+    display: block;
+    width: 100%;
+    object-fit: cover; /* Fill the masonry card smoothly */
+  }
+  
+  /* Reduce card padding on mobile to prioritize the image */
+  .gallery-masonry-grid .sacred-card > div:last-child {
+    padding: 0.85rem !important;
+  }
+  .gallery-masonry-grid .sacred-card h3 {
+    font-size: 1rem !important;
+  }
+  .gallery-masonry-grid .sacred-card p {
+    font-size: 0.8rem !important;
   }
 }
 

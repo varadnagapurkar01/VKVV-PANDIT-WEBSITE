@@ -66,12 +66,8 @@ export default function GallerySection() {
           </div>
         </div>
 
-        {/* Gallery Grid — Uncropped & Responsive */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-          gap: '1.75rem'
-        }}>
+        {/* Gallery Grid — Desktop Grid / Mobile Masonry */}
+        <div className="gallery-masonry-grid">
           {filteredPhotos.map((item, idx) => (
             <div
               key={item.id || idx}
@@ -84,7 +80,7 @@ export default function GallerySection() {
                 animationDelay: `${(idx % 6) * 0.08}s`
               }}
             >
-              {/* Image Frame — Object-Fit: Contain to PREVENT CROPPING */}
+              {/* Image Frame — Object-Fit: Contain on desktop, native height on mobile */}
               <div 
                 className="sacred-image-frame gallery-frame-mobile"
                 style={{ cursor: 'pointer' }}

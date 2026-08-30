@@ -102,11 +102,10 @@ export default function VKVVGuide({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div 
+        className="vkvv-ai-modal"
         style={{
           width: '100%',
           maxWidth: '560px',
-          height: '90dvh', // Use dynamic viewport height for mobile keyboards
-          maxHeight: '620px',
           background: '#FFFDF9',
           borderRadius: '20px',
           border: '1px solid var(--accent-gold-border)',
@@ -158,7 +157,7 @@ export default function VKVVGuide({ isOpen, onClose }) {
 
               {/* Quick Options */}
               {msg.options && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.75rem', maxWidth: '90%' }}>
+                <div className="ai-quick-replies" style={{ marginTop: '0.75rem' }}>
                   {msg.options.map((opt, optIdx) => (
                     <button
                       key={optIdx}
@@ -180,7 +179,8 @@ export default function VKVVGuide({ isOpen, onClose }) {
                         cursor: 'pointer',
                         textAlign: 'left',
                         boxShadow: '0 2px 4px rgba(0,0,0,0.03)',
-                        transition: 'all 0.2s ease'
+                        transition: 'all 0.2s ease',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       💡 {opt}
@@ -225,7 +225,7 @@ export default function VKVVGuide({ isOpen, onClose }) {
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleSend()}
-            style={{ borderRadius: '9999px', padding: '0.75rem 1.25rem', fontSize: '0.92rem' }}
+            style={{ borderRadius: '9999px', padding: '0.75rem 1.25rem', fontSize: '16px' }}
           />
           <button 
             className="btn btn-gold" 
