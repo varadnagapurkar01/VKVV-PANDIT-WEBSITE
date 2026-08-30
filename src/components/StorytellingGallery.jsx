@@ -333,10 +333,12 @@ export default function StorytellingGallery() {
         .category-nav-wrapper {
           display: flex;
           justifyContent: center;
-          margin-bottom: 3.5rem;
+          margin-bottom: 2.5rem;
           position: sticky;
-          top: 80px;
+          top: 75px; /* Adjust for header */
           z-index: 20;
+          padding: 0.5rem 0;
+          background: linear-gradient(180deg, rgba(17,10,6,0.95) 0%, rgba(17,10,6,0) 100%);
         }
         .category-pill-track {
           display: inline-flex;
@@ -421,27 +423,19 @@ export default function StorytellingGallery() {
           }
         }
         @media (max-width: 640px) {
+          /* Pinterest Style Mobile Masonry */
           .storytelling-masonry-grid {
-            columns: unset !important;
-            display: flex !important;
-            flex-direction: row !important;
-            overflow-x: auto !important;
-            overflow-y: hidden !important;
-            gap: 1rem !important;
-            padding: 0.5rem 0.5rem 1.5rem !important;
-            scroll-snap-type: x mandatory !important;
-            -webkit-overflow-scrolling: touch !important;
-            scrollbar-width: none !important;
-          }
-          .storytelling-masonry-grid::-webkit-scrollbar {
-            display: none !important;
+            columns: 2;
+            column-gap: 0.75rem;
+            display: block !important;
+            width: 100%;
           }
           .masonry-item-card {
-            flex: 0 0 230px !important;
-            min-width: 230px !important;
-            margin-bottom: 0 !important;
-            break-inside: unset !important;
-            scroll-snap-align: start !important;
+            break-inside: avoid !important;
+            margin-bottom: 0.75rem !important;
+            display: inline-block !important;
+            width: 100% !important;
+            border-radius: 12px !important; /* Slightly smaller radius for mobile */
           }
         }
 
@@ -484,9 +478,9 @@ export default function StorytellingGallery() {
         /* 100% Uncropped Natural Aspect Display */
         .natural-story-image {
           width: 100%;
-          height: auto;
+          height: auto !important;
           display: block;
-          object-fit: contain;
+          object-fit: cover; /* Changed to cover for native feel without letterboxing */
           transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .masonry-item-card:hover .natural-story-image {
@@ -543,6 +537,22 @@ export default function StorytellingGallery() {
           line-height: 1.35;
           margin: 0;
           text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        @media (max-width: 640px) {
+          .story-image-title {
+            font-size: 0.85rem;
+          }
+          .view-action-pill {
+            display: none !important; /* Hide view action pill on mobile to save space */
+          }
+          .story-hover-overlay {
+            padding: 0.75rem !important;
+            background: linear-gradient(180deg, rgba(17, 10, 6, 0.15) 0%, rgba(17, 10, 6, 0) 40%, rgba(17, 10, 6, 0.85) 100%) !important;
+            opacity: 1 !important; /* Always show title subtly on mobile */
+          }
+          .overlay-top-tags {
+            display: none !important; /* Hide top tags on mobile to keep it clean */
+          }
         }
         .view-action-pill {
           align-self: flex-start;
