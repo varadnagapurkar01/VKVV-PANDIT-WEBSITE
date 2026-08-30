@@ -66,11 +66,20 @@ export default function Home({ onOpenGuide }) {
           <div className="petal-particle" style={{ left: '88%', animationDelay: '3s' }} />
         </div>
 
-        {/* Ambient Glow */}
-        <div style={{ position: 'absolute', top: '15%', left: '50%', transform: 'translate(-50%, -50%)', width: '550px', height: '550px', background: 'radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%)', pointerEvents: 'none', filter: 'blur(50px)' }} />
+        {/* Ambient Glow - Now Animated via CSS/Framer */}
+        <motion.div 
+          animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.45, 0.3] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          style={{ position: 'absolute', top: '20%', left: '40%', transform: 'translate(-50%, -50%)', width: '700px', height: '700px', background: 'radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 60%)', pointerEvents: 'none', filter: 'blur(60px)' }} 
+        />
+        <motion.div 
+          animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          style={{ position: 'absolute', bottom: '-10%', right: '10%', transform: 'translate(50%, 50%)', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(200,75,31,0.15) 0%, transparent 70%)', pointerEvents: 'none', filter: 'blur(70px)' }} 
+        />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="home-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '3rem', alignItems: 'center' }}>
+          <div className="home-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '3.5rem', alignItems: 'center' }}>
 
             {/* Left Content */}
             <motion.div 
@@ -111,15 +120,15 @@ export default function Home({ onOpenGuide }) {
                 </button>
               </div>
 
-              <div className="hero-trust-bar" style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid rgba(212,175,55,0.25)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.85rem' }}>
-                  <Globe2 size={16} color="#D4AF37" /><span>USA · UK · Canada · Australia</span>
+              <div className="hero-trust-bar" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1.5rem', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 1rem', borderRadius: '50px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  <Globe2 size={15} color="#D4AF37" /><span>USA · UK · Canada · AUS</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.85rem' }}>
-                  <ShieldCheck size={16} color="#D4AF37" /><span>Authentic Sanskrit Vidhi</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 1rem', borderRadius: '50px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  <ShieldCheck size={15} color="#D4AF37" /><span>Authentic Sanskrit Vidhi</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.85rem' }}>
-                  <HeartHandshake size={16} color="#D4AF37" /><span>Supermarket Samagri Friendly</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 1rem', borderRadius: '50px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  <HeartHandshake size={15} color="#D4AF37" /><span>Zero Samagri Stress</span>
                 </div>
               </div>
             </motion.div>
@@ -142,7 +151,9 @@ export default function Home({ onOpenGuide }) {
                     <select
                       value={bookingBarData.ritual}
                       onChange={e => setBookingBarData({ ...bookingBarData, ritual: e.target.value })}
-                      style={{ width: '100%', padding: '0.75rem 0.9rem', background: 'rgba(255,255,255,0.08)', border: '1px solid var(--accent-gold-border)', borderRadius: '10px', color: '#FFFDF5', fontSize: '0.88rem', outline: 'none' }}
+                      style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
+                      onFocus={e => e.target.style.borderColor = '#D4AF37'}
+                      onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                     >
                       {(quickBooking?.options || [
                         "Griha Pravesh & Vastu Shanti",
@@ -167,7 +178,9 @@ export default function Home({ onOpenGuide }) {
                         value={bookingBarData.location}
                         onChange={e => setBookingBarData({ ...bookingBarData, location: e.target.value })}
                         placeholder="e.g. USA (EST)"
-                        style={{ width: '100%', padding: '0.75rem 0.9rem', background: 'rgba(255,255,255,0.08)', border: '1px solid var(--accent-gold-border)', borderRadius: '10px', color: '#FFFDF5', fontSize: '0.85rem', outline: 'none' }}
+                        style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
+                        onFocus={e => e.target.style.borderColor = '#D4AF37'}
+                        onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                       />
                     </div>
                     <div>
@@ -176,7 +189,9 @@ export default function Home({ onOpenGuide }) {
                         type="date"
                         value={bookingBarData.date}
                         onChange={e => setBookingBarData({ ...bookingBarData, date: e.target.value })}
-                        style={{ width: '100%', padding: '0.75rem 0.9rem', background: 'rgba(255,255,255,0.08)', border: '1px solid var(--accent-gold-border)', borderRadius: '10px', color: '#FFFDF5', fontSize: '0.85rem', outline: 'none' }}
+                        style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
+                        onFocus={e => e.target.style.borderColor = '#D4AF37'}
+                        onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                       />
                     </div>
                   </div>

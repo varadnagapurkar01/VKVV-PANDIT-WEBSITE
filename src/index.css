@@ -38,10 +38,11 @@
   --radius-lg: 24px;
   --radius-xl: 32px;
   --shadow-sm: 0 4px 12px rgba(42, 14, 8, 0.04);
-  --shadow-md: 0 12px 36px rgba(42, 14, 8, 0.08);
-  --shadow-gold: 0 12px 40px rgba(212, 175, 55, 0.35);
+  --shadow-md: 0 8px 30px rgba(42, 14, 8, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-gold: 0 16px 45px -4px rgba(212, 175, 55, 0.18), 0 8px 16px -4px rgba(212, 175, 55, 0.1);
   --shadow-premium: 0 24px 60px -12px rgba(42, 14, 8, 0.25);
-  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
 }
 
 *, *::before, *::after {
@@ -66,8 +67,8 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--secondary);
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -114,39 +115,39 @@ button {
 
 /* ── Cards ── */
 .glass-header {
-  background: rgba(42, 14, 8, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--accent-gold-border);
+  background: rgba(42, 14, 8, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--border-gold);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
   border-radius: var(--radius-md);
-  transition: var(--transition-smooth);
+  transition: var(--transition-spring);
 }
 
 .glass-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-gold);
-  border-color: rgba(212, 175, 55, 0.7);
+  border-color: rgba(212, 175, 55, 0.45);
 }
 
 .dark-glass-card {
-  background: rgba(42, 14, 8, 0.8);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(42, 14, 8, 0.75);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
   border-radius: var(--radius-md);
   color: var(--text-light);
-  transition: var(--transition-smooth);
+  transition: var(--transition-spring);
 }
 
 .dark-glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(212, 175, 55, 0.8);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(212, 175, 55, 0.1);
 }
 
 /* ── Global Uncropped Image Utilities ── */
@@ -183,16 +184,17 @@ button {
 
 .sacred-card {
   background: #FFFFFF;
-  border: 1px solid var(--border-gold);
+  border: 1px solid rgba(212, 175, 55, 0.15);
   border-radius: var(--radius-md);
   padding: 1.75rem;
-  transition: var(--transition-smooth);
+  transition: var(--transition-spring);
+  box-shadow: var(--shadow-sm);
 }
 
 .sacred-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 40px rgba(42, 14, 8, 0.1);
-  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-md), var(--shadow-gold);
+  border-color: rgba(212, 175, 55, 0.4);
 }
 
 .sacred-card:hover .img-contain-fit {
@@ -200,16 +202,17 @@ button {
 }
 
 .sacred-card-dark {
-  background: rgba(42, 14, 8, 0.7);
-  border: 1px solid var(--accent-gold-border);
+  background: rgba(42, 14, 8, 0.75);
+  border: 1px solid rgba(212, 175, 55, 0.25);
   border-radius: var(--radius-md);
   padding: 1.75rem;
-  transition: var(--transition-smooth);
+  transition: var(--transition-spring);
 }
 
 .sacred-card-dark:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-gold);
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 8px 20px rgba(212, 175, 55, 0.12);
 }
 
 /* ── Grids ── */
@@ -261,14 +264,35 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38);
-  transition: var(--transition-smooth);
+  box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.45);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
   font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-gold-primary:hover::after {
+  left: 100%;
 }
 
 .btn-gold-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.55);
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 12px 32px -4px rgba(212, 175, 55, 0.6);
+}
+
+.btn-gold-primary:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .btn-saffron-primary {
@@ -281,18 +305,39 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  box-shadow: 0 6px 20px rgba(200, 75, 31, 0.38);
-  transition: var(--transition-smooth);
+  box-shadow: 0 8px 24px -6px rgba(200, 75, 31, 0.45);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
   font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-saffron-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-saffron-primary:hover::after {
+  left: 100%;
 }
 
 .btn-saffron-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 28px rgba(200, 75, 31, 0.55);
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 12px 32px -4px rgba(200, 75, 31, 0.6);
+}
+
+.btn-saffron-primary:active {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .btn-outline-gold {
-  border: 1.5px solid var(--accent-gold);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
   color: #FAF6F0;
   font-weight: 600;
   padding: 0.8rem 1.6rem;
@@ -300,14 +345,18 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  transition: var(--transition-smooth);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s ease, border-color 0.3s ease;
   font-size: 0.92rem;
 }
 
 .btn-outline-gold:hover {
-  background: rgba(212, 175, 55, 0.18);
+  background: rgba(212, 175, 55, 0.12);
   transform: translateY(-2px);
-  border-color: #FFFDF5;
+  border-color: rgba(212, 175, 55, 1);
+}
+
+.btn-outline-gold:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn {

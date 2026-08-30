@@ -104,21 +104,22 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
 
         <style>{`
           .site-header {
-            background: rgba(22, 11, 6, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(22, 11, 6, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             color: #FAF4EB;
             position: sticky;
             top: 0;
             z-index: 99999;
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.45);
-            border-bottom: 1px solid rgba(217, 119, 6, 0.28);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.15);
+            transition: all 0.4s ease;
           }
           .header-container {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 74px;
+            height: 78px;
             gap: 1.5rem;
             max-width: 1440px;
           }
