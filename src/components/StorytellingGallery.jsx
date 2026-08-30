@@ -332,13 +332,20 @@ export default function StorytellingGallery() {
         /* Category Filter Navigation */
         .category-nav-wrapper {
           display: flex;
-          justifyContent: center;
+          justify-content: center;
           margin-bottom: 2.5rem;
           position: sticky;
           top: 75px; /* Adjust for header */
           z-index: 20;
           padding: 0.5rem 0;
           background: linear-gradient(180deg, rgba(17,10,6,0.95) 0%, rgba(17,10,6,0) 100%);
+          width: 100%;
+        }
+        @media (max-width: 640px) {
+          .category-nav-wrapper {
+            justify-content: flex-start; /* Fix left-side clipping bug */
+            padding-left: 1rem;
+          }
         }
         .category-pill-track {
           display: inline-flex;
@@ -423,19 +430,22 @@ export default function StorytellingGallery() {
           }
         }
         @media (max-width: 640px) {
-          /* Pinterest Style Mobile Masonry */
+          /* Perfect Pinterest Mobile Masonry - No Horizontal Scroll */
           .storytelling-masonry-grid {
             columns: 2;
             column-gap: 0.75rem;
             display: block !important;
             width: 100%;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow-x: hidden !important; /* Block any left-to-right scrolling */
           }
           .masonry-item-card {
             break-inside: avoid !important;
             margin-bottom: 0.75rem !important;
             display: inline-block !important;
             width: 100% !important;
-            border-radius: 12px !important; /* Slightly smaller radius for mobile */
+            border-radius: 12px !important;
           }
         }
 
@@ -479,8 +489,9 @@ export default function StorytellingGallery() {
         .natural-story-image {
           width: 100%;
           height: auto !important;
+          max-height: 60vh; /* Prevent extremely tall images from taking over the screen */
           display: block;
-          object-fit: cover; /* Changed to cover for native feel without letterboxing */
+          object-fit: cover; /* Fill the netflix card beautifully */
           transition: filter 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .masonry-item-card:hover .natural-story-image {
