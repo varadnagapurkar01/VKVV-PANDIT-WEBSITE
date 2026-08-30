@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, Globe, ChevronDown, Sparkles, Calendar } from 'lucide-react';
 import VKVVLogo from './VKVVLogo';
@@ -14,6 +14,23 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
 
   const activeStyle = ({ isActive }) => 
     isActive ? "nav-link active" : "nav-link";
+
+  // Lock background scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      // Prevent mobile browser overscroll bounce
+      document.documentElement.style.overscrollBehavior = 'none';
+    } else {
+      document.body.style.overflow = '';
+      document.documentElement.style.overscrollBehavior = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overscrollBehavior = '';
+    };
+  }, [isOpen]);
 
   return (
     <>
