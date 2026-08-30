@@ -101,48 +101,6 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        {isOpen && (
-          <div className="mobile-nav-overlay animate-fade" onClick={() => setIsOpen(false)}>
-            <div className="mobile-nav animate-slide" onClick={(e) => e.stopPropagation()}>
-              
-              {/* Drawer Header with Close Button */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ color: '#D4AF37', fontWeight: 'bold', fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>VKVV Pandits</span>
-                <button onClick={() => setIsOpen(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#FFFDF5', borderRadius: '50%', padding: '0.4rem', display: 'flex', cursor: 'pointer' }}>
-                  <X size={20} />
-                </button>
-              </div>
-
-              <NavLink to="/" className={activeStyle} onClick={() => setIsOpen(false)} end>{navText.home}</NavLink>
-              <NavLink to="/ganpati" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ganeshFestival}</NavLink>
-              <NavLink to="/about" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ourTradition}</NavLink>
-              <NavLink to="/samagri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.samagri}</NavLink>
-              <NavLink to="/catalog" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.milestones}</NavLink>
-              <NavLink to="/contact" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.speakPandit}</NavLink>
-              
-              <button 
-                onClick={() => { setIsOpen(false); onOpenGuide(); }}
-                className="btn btn-gold"
-                style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center' }}
-              >
-                <Sparkles size={16} />
-                <span>{navText.askAI}</span>
-              </button>
-
-              <a 
-                href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual." 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn btn-whatsapp"
-                onClick={() => setIsOpen(false)}
-                style={{ width: '100%', justifyContent: 'center' }}
-              >
-                <span>{navText.whatsappChat}</span>
-              </a>
-            </div>
-          </div>
-        )}
 
         <style>{`
           .site-header {
@@ -465,6 +423,49 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           }
         `}</style>
       </header>
+      
+      {/* Mobile Navigation Drawer */}
+      {isOpen && (
+        <div className="mobile-nav-overlay animate-fade" onClick={() => setIsOpen(false)}>
+          <div className="mobile-nav animate-slide" onClick={(e) => e.stopPropagation()}>
+            
+            {/* Drawer Header with Close Button */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+              <span style={{ color: '#D4AF37', fontWeight: 'bold', fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>VKVV Pandits</span>
+              <button onClick={() => setIsOpen(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#FFFDF5', borderRadius: '50%', padding: '0.4rem', display: 'flex', cursor: 'pointer' }}>
+                <X size={20} />
+              </button>
+            </div>
+
+            <NavLink to="/" className={activeStyle} onClick={() => setIsOpen(false)} end>{navText.home}</NavLink>
+            <NavLink to="/ganpati" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ganeshFestival}</NavLink>
+            <NavLink to="/about" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ourTradition}</NavLink>
+            <NavLink to="/samagri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.samagri}</NavLink>
+            <NavLink to="/catalog" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.milestones}</NavLink>
+            <NavLink to="/contact" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.speakPandit}</NavLink>
+            
+            <button 
+              onClick={() => { setIsOpen(false); onOpenGuide(); }}
+              className="btn btn-gold"
+              style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center' }}
+            >
+              <Sparkles size={16} />
+              <span>{navText.askAI}</span>
+            </button>
+
+            <a 
+              href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual." 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn btn-whatsapp"
+              onClick={() => setIsOpen(false)}
+              style={{ width: '100%', justifyContent: 'center' }}
+            >
+              <span>{navText.whatsappChat}</span>
+            </a>
+          </div>
+        </div>
+      )}
     </>
   );
 }
