@@ -600,6 +600,7 @@ button {
   .vkvv-ai-fab-icon {
     font-size: 1.35rem;
   }
+}
 
 /* ══ AI GUIDE MOBILE UX ══ */
 .vkvv-ai-modal {
@@ -622,16 +623,9 @@ button {
   }
   
   .ai-quick-replies {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    flex-wrap: wrap !important;
+    overflow-x: hidden !important;
     max-width: 100%;
-  }
-  
-  .ai-quick-replies::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -656,15 +650,10 @@ button {
 
 @media (max-width: 768px) {
   .gallery-categories {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
-  }
-  .gallery-categories::-webkit-scrollbar {
-    display: none; /* Chrome/Safari */
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    overflow-x: hidden !important;
+    padding-bottom: 0 !important;
   }
   .gallery-categories button {
     flex-shrink: 0;
@@ -707,28 +696,16 @@ button {
   }
 }
 
-/* ══ SERVICES SECTION — NETFLIX HORIZONTAL SCROLL (mobile only) ══ */
+/* ══ SERVICES SECTION — VERTICAL STACK (mobile only) ══ */
 @media (max-width: 768px) {
   .services-scroll-track {
-    display: flex !important;
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    gap: 1rem !important;
-    padding: 0.5rem 0.5rem 1.5rem !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    /* Extend slightly past container edges for full bleed feel */
-    margin-left: -0.5rem !important;
-    margin-right: -0.5rem !important;
-  }
-  .services-scroll-track::-webkit-scrollbar {
-    display: none !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   .services-scroll-card {
-    flex: 0 0 220px !important;
-    min-width: 220px !important;
-    scroll-snap-align: start !important;
+    width: 100% !important;
   }
 }

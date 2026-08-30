@@ -343,13 +343,20 @@ export default function StorytellingGallery() {
         }
         @media (max-width: 640px) {
           .category-nav-wrapper {
-            justify-content: flex-start; /* Fix left-side clipping bug */
-            padding-left: 1rem;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+          }
+          .category-pill-track {
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            overflow-x: hidden !important;
+            border-radius: 16px !important;
           }
         }
         .category-pill-track {
           display: inline-flex;
           align-items: center;
+          flex-wrap: nowrap;
           gap: 0.4rem;
           background: rgba(26, 14, 8, 0.85);
           backdrop-filter: blur(20px);
