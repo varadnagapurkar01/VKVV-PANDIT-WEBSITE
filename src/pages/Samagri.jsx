@@ -62,15 +62,16 @@ export default function Samagri() {
           </p>
 
           {/* Category Filter Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap', marginTop: '2rem' }}>
+          <div className="samagri-chip-carousel" style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap', marginTop: '2rem' }}>
             {categoryList.map((cat, idx) => {
               const isActive = selectedCat === cat || (idx === 0 && selectedCat === categoriesObj.all);
               return (
                 <button
                   key={idx}
                   onClick={() => setSelectedCat(cat)}
+                  className="samagri-filter-chip"
                   style={{
-                    padding: '0.5rem 1.2rem',
+                    padding: '0.55rem 1.2rem',
                     borderRadius: '50px',
                     fontSize: '0.85rem',
                     fontWeight: '600',
@@ -79,7 +80,9 @@ export default function Samagri() {
                     color: isActive ? '#1A0B07' : 'var(--text-primary)',
                     boxShadow: isActive ? '0 4px 14px rgba(212, 175, 55, 0.3)' : 'none',
                     cursor: 'pointer',
-                    transition: 'all 0.3s ease'
+                    transition: 'all 0.3s ease',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0
                   }}
                 >
                   {cat}
@@ -158,6 +161,29 @@ export default function Samagri() {
 
       {/* ── SACRED CONTACT & SOCIAL TRUST SUITE ─────────────── */}
       <SacredContactSuite />
+
+      <style>{`
+        @media (max-width: 768px) {
+          .samagri-page {
+            padding: 2.5rem 0 0 !important;
+          }
+          .samagri-chip-carousel {
+            justify-content: flex-start !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 0.5rem;
+            margin-left: -1rem;
+            margin-right: -1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            scrollbar-width: none;
+          }
+          .samagri-chip-carousel::-webkit-scrollbar {
+            display: none;
+          }
+        }
+      `}</style>
     </main>
   );
 }

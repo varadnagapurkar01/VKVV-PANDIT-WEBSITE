@@ -7,12 +7,12 @@ export default function VKVVGuide({ isOpen, onClose }) {
   const [messages, setMessages] = useState([
     {
       sender: 'guide',
-      text: 'Namaste! I am your VKVV Vedic Guide (Pandit Mitra). How may I assist your family today?',
+      text: 'Namaste! I am your VKVV Vedic Guide (Pandit Mitra). How may I assist your family for Navratri & sacred Pujas today?',
       options: [
+        'How does Navratri Ghatasthapana work on live video?',
+        'Tell me about the 5-10 Min Live Sankalp + Saptashati Path.',
         'Which Puja should I perform for moving into a new home?',
-        'What household samagri do I need for Ganesh Sthapana?',
-        'Tell me about Nav Chandi Pooja for family protection.',
-        'How does live video guidance work for NRI families?'
+        'How does live video guidance work for NRI families abroad?'
       ]
     }
   ]);
@@ -60,21 +60,21 @@ export default function VKVVGuide({ isOpen, onClose }) {
 
       const query = userText.toLowerCase();
 
-      if (query.includes('home') || query.includes('griha') || query.includes('move') || query.includes('housewarming')) {
+      if (query.includes('navratri') || query.includes('ghatasthapana') || query.includes('durga') || query.includes('saptashati') || query.includes('sankalp') || query.includes('chandi')) {
+        replyText = "For Navratri, we offer 2 flexible ways: (1) Live 1-on-1 Video Guidance where Pandit ji guides your Ghatasthapana & daily Aarti step-by-step at home, OR (2) A brief 5-10 Min Live Video Sankalp with your family, after which our Pandits perform the complete Durga Saptashati Path on your behalf.";
+        replyOptions = ['Book Navratri Home Puja', 'Book 5-10 Min Live Sankalp & Path', 'Chat on WhatsApp (+91 8600671512)'];
+      } else if (query.includes('home') || query.includes('griha') || query.includes('move') || query.includes('housewarming')) {
         replyText = "For entering a new home, we recommend Griha Pravesh paired with Vastu Shanti. This purifies the threshold, balances Vastu energy, and establishes divine protection for your family before moving in.";
         replyOptions = ['Book Griha Pravesh Consultation', 'What samagri is needed for Griha Pravesh?'];
       } else if (query.includes('ganesh') || query.includes('bappa') || query.includes('sthapana')) {
-        replyText = "For Ganesh Utsav, we provide live 1-on-1 video guidance for Sthapana (Prana Pratishtha & Shodashopachara), Atharvashirsha recitation, and daily puja. Don't worry about rare items—simple supermarket flowers and modak ingredients work perfectly!";
-        replyOptions = ['Book Ganesh Festival Guidance', 'Chat on WhatsApp (+91 8600671512)'];
-      } else if (query.includes('nav chandi') || query.includes('durga') || query.includes('saptashati') || query.includes('protection')) {
-        replyText = "Nav Chandi Pooja & Durga Path invokes supreme Shakti energy. It is ideal during Navratri, major life transitions, or whenever your household seeks health, inner strength, and divine mother grace.";
-        replyOptions = ['Enquire about Nav Chandi Pooja', 'How long is the live session?'];
+        replyText = "We conduct authentic Ganesh Pujas with complete Prana Pratishtha and Shodashopachara Vidhi. Our Pandits provide simple supermarket item lists so there is zero stress.";
+        replyOptions = ['Enquire About Ganesh Puja', 'Chat on WhatsApp (+91 8600671512)'];
       } else if (query.includes('nri') || query.includes('samagri') || query.includes('video') || query.includes('how')) {
         replyText = "Our live video sessions connect your family directly with an experienced Vedic Pandit over HD video. We adjust to your local timezone (EST, PST, GMT, AEST) and provide simple grocery list substitutes so you never feel stressed.";
         replyOptions = ['Speak directly with Pandit on WhatsApp', 'See Available Ceremonies'];
       } else {
         replyText = "Thank you for asking! Every family ritual is coordinated with care according to your local schedule, family Gotra, and tradition. Would you like to connect directly with our Pandit on WhatsApp for personal advice?";
-        replyOptions = ['Chat on WhatsApp (+91 8600671512)', 'Explore All Ceremonies'];
+        replyOptions = ['Chat on WhatsApp (+91 8600671512)', 'Explore Navratri Ceremonies'];
       }
 
       const updated = [...newMessages, { sender: 'guide', text: replyText, options: replyOptions }];

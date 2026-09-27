@@ -1,7 +1,8 @@
 export default {
   nav: {
     home: "Home",
-    ganeshFestival: "Ganesh Festival",
+    navratriFestival: "Navratri Festival",
+    ganeshFestival: "Navratri Festival", // backwards-compatibility alias
     ourTradition: "Our Tradition",
     samagri: "Pooja Samagri",
     milestones: "Gallery",

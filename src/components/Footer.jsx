@@ -39,7 +39,7 @@ export default function Footer({ onOpenAdmin }) {
               <h4>{navText.home ? "Quick Links" : "Sacred Guidance"}</h4>
               <ul>
                 <li><Link to="/">{navText.home}</Link></li>
-                <li><Link to="/ganpati">{navText.ganeshFestival}</Link></li>
+                <li><Link to="/navratri">{navText.navratriFestival || navText.ganeshFestival}</Link></li>
                 <li><Link to="/about">{navText.ourTradition}</Link></li>
                 <li><Link to="/samagri">{navText.samagri}</Link></li>
                 <li><Link to="/catalog">{navText.milestones}</Link></li>

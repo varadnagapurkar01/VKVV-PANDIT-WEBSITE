@@ -1,5 +1,6 @@
 import enHome from './en/home.js';
 import enGanpati from './en/ganpati.js';
+import enNavratri from './en/navratri.js';
 import enRituals from './en/rituals.js';
 import enAbout from './en/about.js';
 import enContact from './en/contact.js';
@@ -10,6 +11,7 @@ import enContactSuite from './en/contactSuite.js';
 
 import hiHome from './hi/home.js';
 import hiGanpati from './hi/ganpati.js';
+import hiNavratri from './hi/navratri.js';
 import hiRituals from './hi/rituals.js';
 import hiAbout from './hi/about.js';
 import hiContact from './hi/contact.js';
@@ -20,6 +22,7 @@ import hiContactSuite from './hi/contactSuite.js';
 
 import mrHome from './mr/home.js';
 import mrGanpati from './mr/ganpati.js';
+import mrNavratri from './mr/navratri.js';
 import mrRituals from './mr/rituals.js';
 import mrAbout from './mr/about.js';
 import mrContact from './mr/contact.js';
@@ -38,6 +41,7 @@ export const getContent = (lang = 'en') => {
   if (lang === 'hi') {
     return {
       home: hiHome,
+      navratri: hiNavratri,
       ganpati: hiGanpati,
       rituals: hiRituals,
       about: hiAbout,
@@ -51,6 +55,7 @@ export const getContent = (lang = 'en') => {
   if (lang === 'mr') {
     return {
       home: mrHome,
+      navratri: mrNavratri,
       ganpati: mrGanpati,
       rituals: mrRituals,
       about: mrAbout,
@@ -63,6 +68,7 @@ export const getContent = (lang = 'en') => {
   }
   return {
     home: enHome,
+    navratri: enNavratri,
     ganpati: enGanpati,
     rituals: enRituals,
     about: enAbout,

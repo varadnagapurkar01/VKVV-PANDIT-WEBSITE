@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageSquare, ShieldCheck, HeartHandshake, Globe2, Sparkles, CheckCircle2, Calendar, ArrowRight } from 'lucide-react';
-import FeaturedGaneshUtsav from '../components/FeaturedGaneshUtsav';
+import FeaturedNavratriUtsav from '../components/FeaturedNavratriUtsav';
 import AboutUsHeritage from '../components/AboutUsHeritage';
 import SacredContactSuite from '../components/SacredContactSuite';
 
@@ -15,7 +15,7 @@ export default function Home({ onOpenGuide }) {
   const common = content.common;
 
   const [bookingBarData, setBookingBarData] = useState({
-    ritual: quickBooking?.options?.[3] || quickBooking?.options?.[0] || 'Ganesh Sthapana',
+    ritual: quickBooking?.options?.[0] || 'Navratri Ghatasthapana & Daily Puja',
     location: '',
     date: new Date().toISOString().split('T')[0]
   });
@@ -156,11 +156,12 @@ export default function Home({ onOpenGuide }) {
                       onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                     >
                       {(quickBooking?.options || [
+                        "Navratri Ghatasthapana & Daily Puja",
+                        "5-10 Min Live Sankalp + Durga Saptashati Path",
+                        "Nav Chandi Pooja & Maha Yagna",
                         "Griha Pravesh & Vastu Shanti",
                         "Shri Satyanarayan Puja & Katha",
-                        "Shri Rudrabhishek Puja",
-                        "Ganesh Sthapana",
-                        "Nav Chandi Pooja & Durga Path"
+                        "Shri Rudrabhishek Puja"
                       ]).map((opt, i) => (
                         <option key={i} value={opt} style={{ background: '#2A0E08' }}>{opt}</option>
                       ))}
@@ -344,8 +345,8 @@ export default function Home({ onOpenGuide }) {
         </div>
       </section>
 
-      {/* ── 3. FEATURED GANESH UTSAV SECTION ─────────────────────── */}
-      <FeaturedGaneshUtsav />
+      {/* ── 3. FEATURED NAVRATRI UTSAV SECTION ────────────────────── */}
+      <FeaturedNavratriUtsav />
 
       {/* ── 4. OUR SERVICES GRID ─────────────────────────────────── */}
       <section style={{ background: 'linear-gradient(180deg, #FDF8EF 0%, #FAF3E0 100%)', borderTop: '1px solid var(--border-gold)', padding: '5.5rem 0' }}>

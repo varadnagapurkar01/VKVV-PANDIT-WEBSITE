@@ -46,7 +46,7 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           {/* Center: Desktop Navigation Links with Balanced Gaps */}
           <nav className="desktop-nav">
             <NavLink to="/" className={activeStyle} end>{navText.home}</NavLink>
-            <NavLink to="/ganpati" className={activeStyle}>{navText.ganeshFestival}</NavLink>
+            <NavLink to="/navratri" className={activeStyle}>{navText.navratriFestival || navText.ganeshFestival}</NavLink>
             <NavLink to="/about" className={activeStyle}>{navText.ourTradition}</NavLink>
             <NavLink to="/samagri" className={activeStyle}>{navText.samagri}</NavLink>
             <NavLink to="/catalog" className={activeStyle}>{navText.milestones}</NavLink>
@@ -455,32 +455,66 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
               </button>
             </div>
 
+            {/* Language Selector Pills inside Mobile Drawer */}
+            <div style={{ marginTop: '0.5rem', padding: '0.75rem 0', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+              <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', color: '#D4AF37', fontWeight: 700, letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>Language / भाषा</span>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.4rem' }}>
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    disabled={!lang.active}
+                    onClick={() => {
+                      if (lang.active) {
+                        setLanguage(lang.code);
+                        setIsOpen(false);
+                      }
+                    }}
+                    style={{
+                      padding: '0.55rem 0.2rem',
+                      borderRadius: '8px',
+                      background: language === lang.code ? 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)' : 'rgba(255,255,255,0.06)',
+                      color: language === lang.code ? '#180D07' : '#FAF4EB',
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      border: language === lang.code ? 'none' : '1px solid rgba(255,255,255,0.12)',
+                      textAlign: 'center',
+                      opacity: lang.active ? 1 : 0.4
+                    }}
+                  >
+                    {lang.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <NavLink to="/" className={activeStyle} onClick={() => setIsOpen(false)} end>{navText.home}</NavLink>
-            <NavLink to="/ganpati" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ganeshFestival}</NavLink>
+            <NavLink to="/navratri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.navratriFestival || navText.ganeshFestival}</NavLink>
             <NavLink to="/about" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ourTradition}</NavLink>
             <NavLink to="/samagri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.samagri}</NavLink>
             <NavLink to="/catalog" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.milestones}</NavLink>
             <NavLink to="/contact" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.speakPandit}</NavLink>
             
-            <button 
-              onClick={() => { setIsOpen(false); onOpenGuide(); }}
-              className="btn btn-gold"
-              style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center' }}
-            >
-              <Sparkles size={16} />
-              <span>{navText.askAI}</span>
-            </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: '0.85rem' }}>
+              <button 
+                onClick={() => { setIsOpen(false); onOpenGuide(); }}
+                className="btn btn-gold"
+                style={{ width: '100%', justifyContent: 'center', minHeight: '46px' }}
+              >
+                <Sparkles size={16} />
+                <span>{navText.askAI}</span>
+              </button>
 
-            <a 
-              href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual." 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn btn-whatsapp"
-              onClick={() => setIsOpen(false)}
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              <span>{navText.whatsappChat}</span>
-            </a>
+              <a 
+                href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual." 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="btn btn-whatsapp"
+                onClick={() => setIsOpen(false)}
+                style={{ width: '100%', justifyContent: 'center', minHeight: '46px' }}
+              >
+                <span>{navText.whatsappChat}</span>
+              </a>
+            </div>
           </div>
         </div>
       )}

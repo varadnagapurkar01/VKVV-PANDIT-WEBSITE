@@ -584,21 +584,32 @@ button {
     transform: translateY(0) scale(1);
   }
 }
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .vkvv-ai-fab {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.8rem;
+  }
+}
 @media (max-width: 460px) {
   .vkvv-ai-fab {
-    bottom: 20px;
-    right: 16px;
-    width: 54px;
-    height: 54px;
-    padding: 0;
-    justify-content: center;
-    border-radius: 50%;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
   }
   .vkvv-ai-fab-label {
-    display: none;
+    display: none !important;
   }
   .vkvv-ai-fab-icon {
-    font-size: 1.35rem;
+    font-size: 1.25rem !important;
   }
 }
 

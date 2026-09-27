@@ -1,7 +1,8 @@
 export default {
   nav: {
     home: "होम",
-    ganeshFestival: "गणेश उत्सव",
+    navratriFestival: "नवरात्रि उत्सव",
+    ganeshFestival: "नवरात्रि उत्सव",
     ourTradition: "हमारी परंपरा",
     samagri: "पूजा सामग्री",
     milestones: "गैलरी",

@@ -3,13 +3,14 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-route
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Ganpati from './pages/Ganpati';
+import Navratri from './pages/Navratri';
 import Catalog from './pages/Catalog';
 import RitualDetail from './pages/RitualDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Samagri from './pages/Samagri';
 import VKVVGuide from './components/VKVVGuide';
+import MobileBottomBar from './components/MobileBottomBar';
 import AdminDashboard from './components/AdminDashboard';
 import LanguageSelector from './components/LanguageSelector';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
@@ -62,7 +63,8 @@ function AppContent() {
 
         <Routes>
           <Route path="/" element={<Home onOpenGuide={() => setIsGuideOpen(true)} />} />
-          <Route path="/ganpati" element={<Ganpati />} />
+          <Route path="/navratri" element={<Navratri />} />
+          <Route path="/ganpati" element={<Navigate to="/navratri" replace />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/samagri" element={<Samagri />} />
 
@@ -76,6 +78,9 @@ function AppContent() {
         </Routes>
 
         <Footer onOpenAdmin={() => setIsAdminOpen(true)} />
+
+        {/* ── Persistent Sticky Action Bar (Mobile Only) ── */}
+        <MobileBottomBar onOpenGuide={() => setIsGuideOpen(true)} />
 
         {/* ── Floating VKVV AI Guide Button (every page) ── */}
         {!isGuideOpen && (

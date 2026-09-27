@@ -1,61 +1,63 @@
 export default {
   meta: {
-    title: "VKVV Pandits | Traditional Vedic Rituals, Guided Live Online",
-    description: "Stay connected to your sacred traditions. Perform authentic Hindu Pujas at home under live, video-guided direction from authentic Vedic Pandits. Serving NRI families in USA, UK, Canada, Australia & worldwide."
+    title: "VKVV Pandits | Authentic Navratri Pooja & Live Vedic Rituals Worldwide",
+    description: "Celebrate Navratri Maha Utsav with authentic Vedic Pandits. Live video-guided Ghatasthapana at home, or 5-10 min video Sankalp with complete Durga Saptashati Path. Serving families in USA, UK, Canada, Australia & worldwide."
   },
   hero: {
-    badge: "Trusted Vedic Guidance for Families Worldwide",
-    title: "Stay Connected to Your Sacred Traditions — Wherever Life Takes You",
-    subtitle: "Perform authentic Hindu Pujas at home with real-time, live video guidance from experienced Vedic Pandits. Clear instructions, flexible timezones, and full peace of mind.",
-    ctaWhatsApp: "Talk to a Pandit on WhatsApp",
-    ctaMilestones: "Explore Life Occasions",
+    badge: "🔱 Navratri Maha Utsav 2026 Special Guidance",
+    title: "Celebrate Sacred Navratri with Pure Devotion — Wherever Life Takes You",
+    subtitle: "Perform authentic Navratri rituals at home with live 1-on-1 video guidance, or join on a 5-10 min video Sankalp to have the complete Durga Saptashati Path performed for your family by revered Pandits.",
+    ctaWhatsApp: "Book Navratri Puja on WhatsApp",
+    ctaMilestones: "Explore Navratri Rituals",
   },
   quickBooking: {
-    title: "Consult on Muhurat & Puja",
-    badge: "Live Guided",
+    title: "Consult on Navratri Muhurat & Puja",
+    badge: "Live Video / Sankalp",
     ceremonyLabel: "Ceremony",
     locationLabel: "Country / Timezone",
     dateLabel: "Date",
     submitBtn: "Check Auspicious Muhurat",
     successMsg: "✔ Opening WhatsApp with Acharya ji...",
     options: [
+      "Navratri Ghatasthapana & Daily Puja",
+      "5-10 Min Live Sankalp + Durga Saptashati Path",
+      "Nav Chandi Pooja & Maha Yagna",
+      "Maha Ashtami & Navami Havan",
       "Griha Pravesh & Vastu Shanti",
       "Shri Satyanarayan Puja & Katha",
-      "Shri Rudrabhishek Puja",
-      "Ganesh Sthapana",
-      "Nav Chandi Pooja & Durga Path"
+      "Shri Rudrabhishek Puja"
     ]
   },
   institutionStory: {
     title: "Vedic Purity Meets Modern Convenience",
     subtitle: "A trusted sanctuary for traditional Hindu ceremonies across the globe",
-    content: "VKVV Pandits was established to preserve the sacred sanctity of Hindu rituals for families living away from India. We believe every major milestone—from purchasing a home to welcoming a child—deserves authentic mantrik Vidhi conducted with reverence, patience, and clarity. Through high-definition live video sessions, our experienced pandits guide you step-by-step through every ritual using simple, locally available items, bringing the peace and blessings of a traditional home Puja directly into your living room.",
+    content: "VKVV Pandits was established to preserve the sacred sanctity of Hindu rituals for families living away from India. We believe every major festival and milestone deserves authentic mantrik Vidhi conducted with reverence, patience, and clarity. Through high-definition live video sessions, our experienced pandits guide you step-by-step through every ritual using simple, locally available items, or perform potent Saptashati recitations on your behalf after a personal family Sankalp.",
     ctaAbout: "Learn About Our Vedic Tradition",
     bullets: [
-      { title: "1-on-1 Personalized Guidance", desc: "Pandit leads every family member through Sankalp & mantras step-by-step" },
-      { title: "Zero Samagri Stress", desc: "Grocery substitute lists provided days before the ceremony" },
-      { title: "Gotra & Varna Vidhi", desc: "Ceremonies conducted per your ancestral lineage" }
+      { title: "Live Home Guidance or Video Sankalp", desc: "Choose between full live video guidance at home or a 5-10 min personalized Gotra Sankalp" },
+      { title: "Zero Samagri Stress", desc: "Supermarket substitute lists provided days before the ceremony" },
+      { title: "Gotra & Varna Vidhi", desc: "Ceremonies conducted per your ancestral lineage and family traditions" }
     ],
     experienceBadge: {
       years: "20+ Years",
       label: "Hereditary Pandit Lineage"
     }
   },
-  featuredGanesh: {
-    badge: "Sacred Festival Experience",
-    seasonTag: "🔱 Ganeshotsav 2026",
-    seasonSub: "Auspicious Sthapana & Aarti",
-    shloka: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
-    title: "Celebrate Ganesh Utsav with Authentic Vedic Lineage & Devotion",
-    story1: "Whether you are in India, living abroad, or an NRI away from home, VKVV Pandit helps your family perform Ganesh Utsav with complete scriptural authenticity, traditional swara chanting, and personalized vidhi.",
-    story2: "Experience the warmth of Home, Family, Tradition, Faith, and Connection as Lord Ganesha arrives at your threshold.",
+  featuredNavratri: {
+    badge: "🔱 Navratri Maha Utsav 2026",
+    seasonTag: "🌺 Sharad Navratri Special",
+    seasonSub: "Ghatasthapana • Durga Saptashati • Navchandi",
+    shloka: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+    title: "Invite Maa Durga's Supreme Grace into Your Home This Navratri",
+    story1: "Whether you are in India or living abroad in the USA, UK, Canada, or Australia, VKVV Pandit brings the divine energy of Navratri directly to your home with complete Vedic sanctity.",
+    story2: "Choose between Live 1-on-1 Video Guidance to perform Ghatasthapana and daily Aarti at home, OR connect for a 5-10 min Live Video Sankalp while our Pandits perform the complete Durga Saptashati Path on your family's behalf.",
     trustItems: [
-      "Complete Prana Pratishtha Vidhi",
-      "Pantry-Friendly Samagri Guidance",
-      "Global Timezone Adaptable"
+      "Live Video-Guided Ghatasthapana",
+      "5-10 Min Live Video Sankalp Option",
+      "Supermarket-Friendly Samagri Guide"
     ],
-    ctaEnquire: "Enquire About Ganesh Utsav",
-    ctaWhatsApp: "Talk on WhatsApp"
+    ctaEnquire: "Explore Navratri Services",
+    ctaWhatsApp: "Book on WhatsApp"
   },
   servicesSection: {
     badge: "Our Sacred Services",
@@ -64,24 +66,24 @@ export default {
     subtitle: "Every ritual performed with authentic Sanskrit vidhi. Consult directly on WhatsApp — we guide every step.",
     ctaCard: "Consult on WhatsApp",
     list: [
+      { name: "Navratri Pooja & Ghatasthapana", line1: "Nine nights of Devi worship & Ghatasthapana", line2: "Complete Shakti puja with live home guidance or daily Aarti", img: "/ritule-photo/Navratri pooja.png" },
+      { name: "Navchandi & Durga Saptashati Path", line1: "Complete 700 Shlokas Path & Maha Yagna", line2: "5-10 min live video Sankalp with full recitation for protection & victory", img: "/ritule-photo/Navchandi.png" },
+      { name: "Vastushanti & Griha Pravesh", line1: "Complete Vastu Shanti Havan & new home blessing", line2: "Purify your new home & invite positivity, peace and abundance", img: "/ritule-photo/Vastushanti.png" },
+      { name: "Satyanarayan Pooja", line1: "Vishnu Puja & Satyanarayan Katha with full vidhi", line2: "Ideal for family harmony, promotions & auspicious new beginnings", img: "/ritule-photo/Satynarayan.png" },
+      { name: "Mahashivratri & Rudrabhishek", line1: "Shiva Puja, Rudrabhishek & sacred Jaap", line2: "Powerful Vedic Abhishek to invoke Lord Mahadev's grace", img: "/ritule-photo/Mahashiv Ratri.png" },
+      { name: "Diwali Lakshmi Pooja", line1: "Lakshmi-Ganesh Puja on Amavasya night", line2: "Invite prosperity & light into your home this Diwali", img: "/ritule-photo/Diwali Pooja.png" },
       { name: "Ganesh Utsav", line1: "Ganesh Sthapana & Aarti Pooja Vidhi", line2: "Celebrate Bappa's arrival with complete pooja rituals", img: "/ritule-photo/Ganesh Uthsav.png" },
-      { name: "Diwali Pooja", line1: "Lakshmi-Ganesh Puja on Amavasya night", line2: "Invite prosperity & light into your home this Diwali", img: "/ritule-photo/Diwali Pooja.png" },
       { name: "Ganpati Atharva Shirsha Path", line1: "Sacred recitation of Ganapati Atharva Shirsha", line2: "Removes obstacles, grants wisdom & divine blessings", img: "/ritule-photo/Ganpati Atharva Shirsha Path.png" },
-      { name: "Gudhi Padwa", line1: "Marathi New Year with Gudhi Sthapana ceremony", line2: "Traditional vidhi to welcome the new year with joy", img: "/ritule-photo/Gudhi Padwa.png" },
+      { name: "Ram Raksha Path", line1: "Protective recitation of Shri Ram Raksha Stotra", line2: "Shields from all negative energies & evil influences", img: "/ritule-photo/Ram Raksha Path.png" },
       { name: "Hanuman Chalisa Path", line1: "Powerful recitation of Hanuman Chalisa 108 times", line2: "Destroys negativity, grants strength & protection", img: "/ritule-photo/Hanuman Chalisa Path.png" },
-      { name: "Holi", line1: "Holika Dahan & Rang Panchami rituals performed", line2: "Celebrate victory of good over evil with sacred fire", img: "/ritule-photo/Holi.png" },
       { name: "Janmotsav / Birthday Pooja", line1: "Personal birthday puja with Nakshatra Jaap", line2: "Divine blessings for health, success & long life", img: "/ritule-photo/Janmotsav  or BirthDay.png" },
       { name: "Krishna Janmashtami", line1: "Bal Gopal Puja, Midnight Aarti & Bhajan", line2: "Celebrate Lord Krishna's birth with authentic vidhi", img: "/ritule-photo/Krushna Janmasthami.png" },
-      { name: "Mahashivratri", line1: "Shiva Puja, Rudrabhishek & night-long Jaap", line2: "Most auspicious night to worship Lord Mahadev", img: "/ritule-photo/Mahashiv Ratri.png" },
-      { name: "Navchandi", line1: "Nine-form Devi Puja with Chandi Path Recitation", line2: "Immensely powerful ritual for protection & victory", img: "/ritule-photo/Navchandi.png" },
-      { name: "Navratri Pooja", line1: "Nine nights of Devi worship & Ghatasthapana", line2: "Complete Shakti puja with daily vidhi & aarti", img: "/ritule-photo/Navratri pooja.png" },
-      { name: "Pitru Tarpan", line1: "Ancestral tarpan, pind daan & shraddha karma", line2: "Bring peace to departed ancestors with proper vidhi", img: "/ritule-photo/Pitru Tarpan.png" },
+      { name: "Gudhi Padwa", line1: "Marathi New Year with Gudhi Sthapana ceremony", line2: "Traditional vidhi to welcome the new year with joy", img: "/ritule-photo/Gudhi Padwa.png" },
+      { name: "Holi & Holika Dahan", line1: "Holika Dahan & Rang Panchami rituals performed", line2: "Celebrate victory of good over evil with sacred fire", img: "/ritule-photo/Holi.png" },
       { name: "Pradnyvivardhan Stotra", line1: "Sacred stotra recitation to enhance intelligence", line2: "Ideal for students — sharpens mind & memory power", img: "/ritule-photo/Pradnyvivardhan stotra .png" },
-      { name: "Ram Raksha Path", line1: "Protective recitation of Shri Ram Raksha Stotra", line2: "Shields from all negative energies & evil influences", img: "/ritule-photo/Ram Raksha Path.png" },
-      { name: "Satyanarayan Pooja", line1: "Vishnu Puja & Satyanarayan Katha with full vidhi", line2: "Ideal for housewarming, promotions & new beginnings", img: "/ritule-photo/Satynarayan.png" },
-      { name: "Shanti Path", line1: "Vedic Shanti mantra recitation for peace & calm", line2: "Removes doshas, restores harmony in home & family", img: "/ritule-photo/Shanti Path.png" },
+      { name: "Pitru Tarpan", line1: "Ancestral tarpan, pind daan & shraddha karma", line2: "Bring peace to departed ancestors with proper vidhi", img: "/ritule-photo/Pitru Tarpan.png" },
       { name: "Shraddha", line1: "Ancestral rituals performed during Pitru Paksha", line2: "Fulfill your duties to ancestors with authentic karma", img: "/ritule-photo/Shraddha.png" },
-      { name: "Vastushanti", line1: "Complete Vastu Shanti Havan & Griha Pravesh puja", line2: "Purify your new home & invite positivity and peace", img: "/ritule-photo/Vastushanti.png" }
+      { name: "Shanti Path", line1: "Vedic Shanti mantra recitation for peace & calm", line2: "Removes doshas, restores harmony in home & family", img: "/ritule-photo/Shanti Path.png" }
     ]
   },
   heritageStory: {
