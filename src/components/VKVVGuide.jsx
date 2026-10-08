@@ -9,10 +9,11 @@ export default function VKVVGuide({ isOpen, onClose }) {
       sender: 'guide',
       text: 'Namaste! I am your VKVV Vedic Guide (Pandit Mitra). How may I assist your family for Navratri & sacred Pujas today?',
       options: [
+        'Tell me about the Annual Vedic Seva (वार्षिक वैदिक सेवा).',
         'How does Navratri Ghatasthapana work on live video?',
         'Tell me about the 5-10 Min Live Sankalp + Saptashati Path.',
-        'Which Puja should I perform for moving into a new home?',
-        'How does live video guidance work for NRI families abroad?'
+        'Upcoming Birthday Puja & Ayushya Homam.',
+        'Which Puja should I perform for moving into a new home?'
       ]
     }
   ]);
@@ -60,7 +61,13 @@ export default function VKVVGuide({ isOpen, onClose }) {
 
       const query = userText.toLowerCase();
 
-      if (query.includes('navratri') || query.includes('ghatasthapana') || query.includes('durga') || query.includes('saptashati') || query.includes('sankalp') || query.includes('chandi')) {
+      if (query.includes('annual') || query.includes('varshik') || query.includes('subscription') || query.includes('monthly') || query.includes('year') || query.includes('seva')) {
+        replyText = "Our 'Annual Vedic Seva' (वार्षिक वैदिक सेवा) provides your family with 12 months of continuous spiritual protection. Every month, sacred Abhishek (Ganpati/Shiva) and Path (Ramraksha/Saptashati) are performed in your family's Name and Gotra on flexible dates, with an annual consecrated Blessing Box (Shri Yantra, Bhasma, Kumkum, Prasad) delivered to your home!";
+        replyOptions = ['Explore Annual Seva Plans', 'Chat with Pandit on WhatsApp (+91 8600671512)'];
+      } else if (query.includes('birthday') || query.includes('janmotsav') || query.includes('vadhdivas') || query.includes('ayushya') || query.includes('nakshatra')) {
+        replyText = "Our upcoming Vedic Birthday Puja (जन्मोत्सव पूजा) celebrates your special day with authentic Ayushya Homam, Janma Nakshatra Shanti, Markandeya Puja, and protective Ramraksha chanting for health and longevity.";
+        replyOptions = ['Pre-Register Birthday on WhatsApp', 'Chat with Pandit (+91 8600671512)'];
+      } else if (query.includes('navratri') || query.includes('ghatasthapana') || query.includes('durga') || query.includes('saptashati') || query.includes('sankalp') || query.includes('chandi')) {
         replyText = "For Navratri, we offer 2 flexible ways: (1) Live 1-on-1 Video Guidance where Pandit ji guides your Ghatasthapana & daily Aarti step-by-step at home, OR (2) A brief 5-10 Min Live Video Sankalp with your family, after which our Pandits perform the complete Durga Saptashati Path on your behalf.";
         replyOptions = ['Book Navratri Home Puja', 'Book 5-10 Min Live Sankalp & Path', 'Chat on WhatsApp (+91 8600671512)'];
       } else if (query.includes('home') || query.includes('griha') || query.includes('move') || query.includes('housewarming')) {

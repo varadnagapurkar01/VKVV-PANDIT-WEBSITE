@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageSquare, ShieldCheck, HeartHandshake, Globe2, Sparkles, CheckCircle2, Calendar, ArrowRight } from 'lucide-react';
 import FeaturedNavratriUtsav from '../components/FeaturedNavratriUtsav';
+import FeaturedAnnualSeva from '../components/FeaturedAnnualSeva';
 import AboutUsHeritage from '../components/AboutUsHeritage';
 import SacredContactSuite from '../components/SacredContactSuite';
 
@@ -347,6 +348,9 @@ export default function Home({ onOpenGuide }) {
 
       {/* ── 3. FEATURED NAVRATRI UTSAV SECTION ────────────────────── */}
       <FeaturedNavratriUtsav />
+
+      {/* ── 3.5. FEATURED ANNUAL VEDIC SEVA SECTION ───────────────── */}
+      <FeaturedAnnualSeva />
 
       {/* ── 4. OUR SERVICES GRID ─────────────────────────────────── */}
       <section style={{ background: 'linear-gradient(180deg, #FDF8EF 0%, #FAF3E0 100%)', borderTop: '1px solid var(--border-gold)', padding: '5.5rem 0' }}>

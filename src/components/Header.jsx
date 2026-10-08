@@ -47,6 +47,15 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           <nav className="desktop-nav">
             <NavLink to="/" className={activeStyle} end>{navText.home}</NavLink>
             <NavLink to="/navratri" className={activeStyle}>{navText.navratriFestival || navText.ganeshFestival}</NavLink>
+            <NavLink to="/annual-seva" className={activeStyle} style={{ position: 'relative' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                <Sparkles size={12} style={{ color: '#F59E0B' }} />
+                {navText.annualSeva || "Annual Vedic Seva"}
+              </span>
+            </NavLink>
+            <NavLink to="/birthday" className={activeStyle}>
+              {navText.birthday || "Birthday Puja"}
+            </NavLink>
             <NavLink to="/about" className={activeStyle}>{navText.ourTradition}</NavLink>
             <NavLink to="/samagri" className={activeStyle}>{navText.samagri}</NavLink>
             <NavLink to="/catalog" className={activeStyle}>{navText.milestones}</NavLink>
@@ -489,6 +498,13 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
 
             <NavLink to="/" className={activeStyle} onClick={() => setIsOpen(false)} end>{navText.home}</NavLink>
             <NavLink to="/navratri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.navratriFestival || navText.ganeshFestival}</NavLink>
+            <NavLink to="/annual-seva" className={activeStyle} onClick={() => setIsOpen(false)}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Sparkles size={14} style={{ color: '#F59E0B' }} />
+                {navText.annualSeva || "Annual Vedic Seva"}
+              </span>
+            </NavLink>
+            <NavLink to="/birthday" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.birthday || "Birthday Puja"}</NavLink>
             <NavLink to="/about" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ourTradition}</NavLink>
             <NavLink to="/samagri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.samagri}</NavLink>
             <NavLink to="/catalog" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.milestones}</NavLink>

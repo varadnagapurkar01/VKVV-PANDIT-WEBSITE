@@ -3,6 +3,8 @@ export default {
     home: "होम",
     navratriFestival: "नवरात्रि उत्सव",
     ganeshFestival: "नवरात्रि उत्सव",
+    annualSeva: "वार्षिक वैदिक सेवा",
+    birthday: "जन्मोत्सव पूजा",
     ourTradition: "हमारी परंपरा",
     samagri: "पूजा सामग्री",
     milestones: "गैलरी",

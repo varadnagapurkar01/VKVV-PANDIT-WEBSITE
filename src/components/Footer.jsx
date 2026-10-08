@@ -40,6 +40,8 @@ export default function Footer({ onOpenAdmin }) {
               <ul>
                 <li><Link to="/">{navText.home}</Link></li>
                 <li><Link to="/navratri">{navText.navratriFestival || navText.ganeshFestival}</Link></li>
+                <li><Link to="/annual-seva" style={{ color: '#F59E0B', fontWeight: 600 }}>✨ {navText.annualSeva || "Annual Vedic Seva"}</Link></li>
+                <li><Link to="/birthday">{navText.birthday || "Birthday Puja"}</Link></li>
                 <li><Link to="/about">{navText.ourTradition}</Link></li>
                 <li><Link to="/samagri">{navText.samagri}</Link></li>
                 <li><Link to="/catalog">{navText.milestones}</Link></li>

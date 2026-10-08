@@ -9,6 +9,8 @@ import RitualDetail from './pages/RitualDetail';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Samagri from './pages/Samagri';
+import AnnualSeva from './pages/AnnualSeva';
+import Birthday from './pages/Birthday';
 import VKVVGuide from './components/VKVVGuide';
 import MobileBottomBar from './components/MobileBottomBar';
 import AdminDashboard from './components/AdminDashboard';
@@ -65,6 +67,10 @@ function AppContent() {
           <Route path="/" element={<Home onOpenGuide={() => setIsGuideOpen(true)} />} />
           <Route path="/navratri" element={<Navratri />} />
           <Route path="/ganpati" element={<Navigate to="/navratri" replace />} />
+          <Route path="/annual-seva" element={<AnnualSeva />} />
+          <Route path="/varshik-seva" element={<Navigate to="/annual-seva" replace />} />
+          <Route path="/birthday" element={<Birthday />} />
+          <Route path="/janmotsav" element={<Navigate to="/birthday" replace />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/samagri" element={<Samagri />} />
 

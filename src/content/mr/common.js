@@ -3,6 +3,8 @@ export default {
     home: "मुख्य पृष्ठ",
     navratriFestival: "नवरात्र उत्सव",
     ganeshFestival: "नवरात्र उत्सव",
+    annualSeva: "वार्षिक वैदिक सेवा",
+    birthday: "वाढदिवस पूजा",
     ourTradition: "आमची परंपरा",
     samagri: "पूजा साहित्य",
     milestones: "गॅलरी",

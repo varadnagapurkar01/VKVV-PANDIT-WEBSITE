@@ -8,6 +8,8 @@ import enCommon from './en/common.js';
 import enSamagri from './en/samagri.js';
 import enGallery from './en/gallery.js';
 import enContactSuite from './en/contactSuite.js';
+import enAnnualSeva from './en/annualSeva.js';
+import enBirthday from './en/birthday.js';
 
 import hiHome from './hi/home.js';
 import hiGanpati from './hi/ganpati.js';
@@ -19,6 +21,8 @@ import hiCommon from './hi/common.js';
 import hiSamagri from './hi/samagri.js';
 import hiGallery from './hi/gallery.js';
 import hiContactSuite from './hi/contactSuite.js';
+import hiAnnualSeva from './hi/annualSeva.js';
+import hiBirthday from './hi/birthday.js';
 
 import mrHome from './mr/home.js';
 import mrGanpati from './mr/ganpati.js';
@@ -30,6 +34,8 @@ import mrCommon from './mr/common.js';
 import mrSamagri from './mr/samagri.js';
 import mrGallery from './mr/gallery.js';
 import mrContactSuite from './mr/contactSuite.js';
+import mrAnnualSeva from './mr/annualSeva.js';
+import mrBirthday from './mr/birthday.js';
 
 export const languages = [
   { code: 'en', label: 'English', active: true },
@@ -49,7 +55,9 @@ export const getContent = (lang = 'en') => {
       common: hiCommon,
       samagri: hiSamagri,
       gallery: hiGallery,
-      contactSuite: hiContactSuite
+      contactSuite: hiContactSuite,
+      annualSeva: hiAnnualSeva,
+      birthday: hiBirthday
     };
   }
   if (lang === 'mr') {
@@ -63,7 +71,9 @@ export const getContent = (lang = 'en') => {
       common: mrCommon,
       samagri: mrSamagri,
       gallery: mrGallery,
-      contactSuite: mrContactSuite
+      contactSuite: mrContactSuite,
+      annualSeva: mrAnnualSeva,
+      birthday: mrBirthday
     };
   }
   return {
@@ -76,6 +86,9 @@ export const getContent = (lang = 'en') => {
     common: enCommon,
     samagri: enSamagri,
     gallery: enGallery,
-    contactSuite: enContactSuite
+    contactSuite: enContactSuite,
+    annualSeva: enAnnualSeva,
+    birthday: enBirthday
   };
 };
+
