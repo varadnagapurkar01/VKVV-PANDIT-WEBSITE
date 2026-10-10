@@ -1,4 +1,5 @@
 // VKVV Pandits Central Lead & Booking Management Service
+import { trackGenerateLead } from './analytics';
 
 const STORAGE_KEYS = {
   BOOKINGS: 'vkvv_bookings',
@@ -112,6 +113,14 @@ export const leadService = {
       message: `${newBooking.name} (${newBooking.location || 'Online'}) submitted a booking request.`,
       time: 'Just now',
       unread: true
+    });
+
+    // Track GA4 generate_lead conversion event
+    trackGenerateLead({
+      lead_type: 'booking_form_submission',
+      ritual_name: newBooking.ritual,
+      customer_name: newBooking.name,
+      customer_location: newBooking.location
     });
 
     return newBooking;

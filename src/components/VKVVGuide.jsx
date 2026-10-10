@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, MessageSquare, X, Send, Bot, Compass, CheckCircle2 } from 'lucide-react';
 import { db } from '../services/db';
+import { trackWhatsAppClick } from '../services/analytics';
 import { OmIcon } from './Motifs';
 
 export default function VKVVGuide({ isOpen, onClose }) {
@@ -170,7 +171,13 @@ export default function VKVVGuide({ isOpen, onClose }) {
                       key={optIdx}
                       onClick={() => {
                         if (opt.includes('WhatsApp')) {
-                          window.open('https://wa.me/918600671512?text=Namaste%20VKVV%20Pandits%2C%20I%20am%20chatting%20with%20VKVV%20Guide%20and%20need%20assistance.', '_blank');
+                          const waUrl = 'https://wa.me/918600671512?text=Namaste%20VKVV%20Pandits%2C%20I%20am%20chatting%20with%20VKVV%20Guide%20and%20need%20assistance.';
+                          trackWhatsAppClick({
+                            link_url: waUrl,
+                            link_text: opt,
+                            button_location: 'vkvv_ai_guide_dialog'
+                          });
+                          window.open(waUrl, '_blank');
                         } else {
                           handleSend(opt);
                         }

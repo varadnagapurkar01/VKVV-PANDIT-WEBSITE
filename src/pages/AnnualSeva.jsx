@@ -4,6 +4,7 @@ import { Sparkles, CheckCircle2, MessageSquare, ShieldCheck, HeartHandshake, Pac
 import SacredContactSuite from '../components/SacredContactSuite';
 import { useLanguage } from '../context/LanguageContext';
 import { leadService } from '../services/leadService';
+import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 export default function AnnualSeva() {
   const { content, language } = useLanguage();
@@ -23,6 +24,15 @@ export default function AnnualSeva() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    trackGenerateLead({
+      lead_type: 'booking_form_submission',
+      form_name: 'annual_seva_enrollment_form',
+      ritual_name: `Annual Seva: ${formData.plan}`,
+      customer_name: formData.name,
+      customer_phone: formData.phone,
+      customer_location: formData.city
+    });
+
     leadService.addBooking({
       name: formData.name,
       ritual: `Annual Seva: ${formData.plan}`,
@@ -32,9 +42,15 @@ export default function AnnualSeva() {
     setSubmitted(true);
 
     const message = `Namaste VKVV Panditji. I would like to enroll our family in the Annual Vedic Seva plan: *${formData.plan}*.\n\n👤 *Yajman Name:* ${formData.name}\n📞 *Phone:* ${formData.phone}\n📜 *Gotra:* ${formData.gotra || 'Not Known'}\n📍 *City / Address:* ${formData.city}\n📝 *Family Details:* ${formData.notes || 'None'}\n\nPlease guide me with the enrollment process.`;
+    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
 
     setTimeout(() => {
-      window.open(`https://wa.me/918600671512?text=${encodeURIComponent(message)}`, '_blank');
+      trackWhatsAppClick({
+        link_url: waUrl,
+        link_text: `Register & Connect on WhatsApp (${formData.plan})`,
+        button_location: 'annual_seva_registration_form'
+      });
+      window.open(waUrl, '_blank');
     }, 400);
   };
 

@@ -14,6 +14,7 @@ import { MarigoldDivider } from './Motifs';
 import SacredContactSuite from './SacredContactSuite';
 import { useLanguage } from '../context/LanguageContext';
 import { db } from '../services/db';
+import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 const renderRitualIcon = (id) => {
   switch (id) {
@@ -38,12 +39,27 @@ export default function RitualPageTemplate({ ritual }) {
 
   const handleBookingSubmit = (e) => {
     e.preventDefault();
+    trackGenerateLead({
+      lead_type: 'booking_form_submission',
+      form_name: 'ritual_detail_booking_form',
+      ritual_name: ritual.title,
+      customer_name: bookingName,
+      customer_location: bookingTimezone
+    });
+
     db.saveBooking({
       ritual: ritual.title,
       name: bookingName,
       timezone: bookingTimezone
     });
     setBookingSaved(true);
+
+    trackWhatsAppClick({
+      link_url: whatsappUrl,
+      link_text: `Inquire on WhatsApp (${ritual.title})`,
+      button_location: 'ritual_detail_page'
+    });
+
     window.open(whatsappUrl, '_blank');
   };
 

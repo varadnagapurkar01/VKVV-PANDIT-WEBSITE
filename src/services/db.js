@@ -1,4 +1,5 @@
 // Client-side Database Service for VKVV Pandits using localStorage
+import { trackGenerateLead } from './analytics';
 
 const STORAGE_KEYS = {
   BOOKINGS: 'vkvv_bookings',
@@ -37,6 +38,15 @@ export const db = {
     };
     bookings.unshift(newBooking);
     setStorageItem(STORAGE_KEYS.BOOKINGS, bookings);
+
+    // Track GA4 generate_lead conversion event
+    trackGenerateLead({
+      lead_type: 'booking_form_submission',
+      ritual_name: newBooking.ritual,
+      customer_name: newBooking.name,
+      customer_location: newBooking.timezone
+    });
+
     return newBooking;
   },
 

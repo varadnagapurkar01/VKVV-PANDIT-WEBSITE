@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Send, CheckCircle, MessageSquare } from 'lucide-react';
 import contactContent from '../content/en/contact';
 import { leadService } from '../services/leadService';
+import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -25,6 +26,15 @@ export default function ContactForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    trackGenerateLead({
+      lead_type: 'booking_form_submission',
+      form_name: 'contact_booking_form',
+      ritual_name: formData.ritual || 'Contact Form Inquiry',
+      customer_name: formData.name,
+      customer_phone: formData.phone,
+      customer_location: formData.timezone
+    });
+
     // Save lead to local database & trigger admin notification
     leadService.addBooking({
       name: formData.name,
@@ -45,7 +55,15 @@ export default function ContactForm() {
       `I would like to enquire about guiding our family ritual live over video.`;
 
     const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/918600671512?text=${encodedMessage}`, '_blank');
+    const waUrl = `https://wa.me/918600671512?text=${encodedMessage}`;
+
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: 'Submit & Consult on WhatsApp',
+      button_location: 'contact_booking_form'
+    });
+
+    window.open(waUrl, '_blank');
   };
 
   return (
