@@ -24,13 +24,25 @@ export default function AnnualSeva() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const message = `Namaste VKVV Panditji. I would like to enroll our family in the Annual Vedic Seva plan: *${formData.plan}*.\n\n👤 *Yajman Name:* ${formData.name}\n📞 *Phone:* ${formData.phone}\n📜 *Gotra:* ${formData.gotra || 'Not Known'}\n📍 *City / Address:* ${formData.city}\n📝 *Family Details:* ${formData.notes || 'None'}\n\nPlease guide me with the enrollment process.`;
+    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
+
+    // Fire events BEFORE redirect with transport_type: 'beacon'
     trackGenerateLead({
       lead_type: 'booking_form_submission',
       form_name: 'annual_seva_enrollment_form',
       ritual_name: `Annual Seva: ${formData.plan}`,
       customer_name: formData.name,
       customer_phone: formData.phone,
-      customer_location: formData.city
+      customer_location: formData.city,
+      transport_type: 'beacon'
+    });
+
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: `Register & Connect on WhatsApp (${formData.plan})`,
+      button_location: 'annual_seva_registration_form',
+      transport_type: 'beacon'
     });
 
     leadService.addBooking({
@@ -41,15 +53,7 @@ export default function AnnualSeva() {
     });
     setSubmitted(true);
 
-    const message = `Namaste VKVV Panditji. I would like to enroll our family in the Annual Vedic Seva plan: *${formData.plan}*.\n\n👤 *Yajman Name:* ${formData.name}\n📞 *Phone:* ${formData.phone}\n📜 *Gotra:* ${formData.gotra || 'Not Known'}\n📍 *City / Address:* ${formData.city}\n📝 *Family Details:* ${formData.notes || 'None'}\n\nPlease guide me with the enrollment process.`;
-    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
-
     setTimeout(() => {
-      trackWhatsAppClick({
-        link_url: waUrl,
-        link_text: `Register & Connect on WhatsApp (${formData.plan})`,
-        button_location: 'annual_seva_registration_form'
-      });
       window.open(waUrl, '_blank');
     }, 400);
   };

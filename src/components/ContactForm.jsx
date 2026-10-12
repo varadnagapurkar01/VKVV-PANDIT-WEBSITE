@@ -32,7 +32,8 @@ export default function ContactForm() {
       ritual_name: formData.ritual || 'Contact Form Inquiry',
       customer_name: formData.name,
       customer_phone: formData.phone,
-      customer_location: formData.timezone
+      customer_location: formData.timezone,
+      transport_type: 'beacon'
     });
 
     // Save lead to local database & trigger admin notification
@@ -60,7 +61,8 @@ export default function ContactForm() {
     trackWhatsAppClick({
       link_url: waUrl,
       link_text: 'Submit & Consult on WhatsApp',
-      button_location: 'contact_booking_form'
+      button_location: 'contact_booking_form',
+      transport_type: 'beacon'
     });
 
     window.open(waUrl, '_blank');

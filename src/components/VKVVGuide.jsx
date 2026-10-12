@@ -175,7 +175,8 @@ export default function VKVVGuide({ isOpen, onClose }) {
                           trackWhatsAppClick({
                             link_url: waUrl,
                             link_text: opt,
-                            button_location: 'vkvv_ai_guide_dialog'
+                            button_location: 'vkvv_ai_guide_dialog',
+                            transport_type: 'beacon'
                           });
                           window.open(waUrl, '_blank');
                         } else {

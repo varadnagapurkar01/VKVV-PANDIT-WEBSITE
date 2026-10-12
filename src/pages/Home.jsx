@@ -25,11 +25,24 @@ export default function Home({ onOpenGuide }) {
 
   const handleQuickBooking = (e) => {
     e.preventDefault();
+    const waUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(
+      bookingBarData.ritual
+    )}%20for%20${encodeURIComponent(bookingBarData.location)}%20on%20${bookingBarData.date}%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`;
+
+    // Fire events BEFORE redirect with transport_type: 'beacon'
     trackGenerateLead({
       lead_type: 'booking_form_submission',
       form_name: 'home_quick_booking',
       ritual_name: bookingBarData.ritual,
-      customer_location: bookingBarData.location
+      customer_location: bookingBarData.location,
+      transport_type: 'beacon'
+    });
+
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: 'Check Auspicious Muhurat (Quick Booking)',
+      button_location: 'home_hero_quick_bar',
+      transport_type: 'beacon'
     });
 
     leadService.addBooking({
@@ -40,16 +53,7 @@ export default function Home({ onOpenGuide }) {
     });
     setSubmittedQuickBar(true);
 
-    const waUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(
-      bookingBarData.ritual
-    )}%20for%20${encodeURIComponent(bookingBarData.location)}%20on%20${bookingBarData.date}%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`;
-
     setTimeout(() => {
-      trackWhatsAppClick({
-        link_url: waUrl,
-        link_text: 'Check Auspicious Muhurat (Quick Booking)',
-        button_location: 'home_hero_quick_bar'
-      });
       window.open(waUrl, '_blank');
     }, 400);
   };

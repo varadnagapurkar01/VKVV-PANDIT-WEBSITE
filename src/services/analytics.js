@@ -28,6 +28,7 @@ function isDuplicate(key, windowMs = 400) {
 export function trackEvent(eventName, eventParams = {}) {
   try {
     const params = {
+      transport_type: 'beacon',
       page_location: typeof window !== 'undefined' ? window.location.href : '',
       page_path: typeof window !== 'undefined' ? window.location.pathname : '',
       timestamp: new Date().toISOString(),
@@ -54,13 +55,14 @@ export function trackEvent(eventName, eventParams = {}) {
 
 /**
  * Custom Event: whatsapp_click
- * Fires whenever any WhatsApp link or button is clicked.
+ * Fires whenever any WhatsApp link or button is clicked BEFORE redirect.
  */
 export function trackWhatsAppClick(customParams = {}) {
   const dedupKey = `whatsapp_${customParams.link_url || ''}_${customParams.link_text || ''}`;
   if (isDuplicate(dedupKey)) return;
 
   trackEvent('whatsapp_click', {
+    transport_type: 'beacon',
     event_category: 'engagement',
     event_label: customParams.link_text || customParams.label || 'WhatsApp Click',
     link_url: customParams.link_url || 'https://wa.me/918600671512',
@@ -72,13 +74,14 @@ export function trackWhatsAppClick(customParams = {}) {
 
 /**
  * Custom Event: generate_lead
- * Fires whenever a booking form is submitted OR a booking link is clicked.
+ * Fires whenever a booking form is submitted OR a booking link is clicked BEFORE redirect.
  */
 export function trackGenerateLead(customParams = {}) {
   const dedupKey = `lead_${customParams.lead_type || ''}_${customParams.ritual_name || ''}_${customParams.link_text || ''}_${customParams.form_name || ''}`;
   if (isDuplicate(dedupKey)) return;
 
   trackEvent('generate_lead', {
+    transport_type: 'beacon',
     event_category: 'conversion',
     event_label: customParams.ritual_name || customParams.link_text || customParams.form_name || 'Booking Lead',
     lead_type: customParams.lead_type || 'booking_submission',

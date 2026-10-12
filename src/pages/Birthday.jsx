@@ -21,12 +21,24 @@ export default function Birthday() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const message = `Namaste VKVV Panditji. I would like to pre-register / inquire for a *Vedic Birthday Puja (जन्मोत्सव पूजा)*.\n\n👤 *Person's Name:* ${formData.name}\n🎂 *Birth Date:* ${formData.dob}\n📞 *WhatsApp:* ${formData.phone}\n👥 *Relation:* ${formData.relation}\n📝 *Special Wishes:* ${formData.notes || 'Ayushya Homam & Blessings'}\n\nPlease guide me on the upcoming availability and muhurat.`;
+    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
+
+    // Fire events BEFORE redirect with transport_type: 'beacon'
     trackGenerateLead({
       lead_type: 'booking_form_submission',
       form_name: 'birthday_preregistration_form',
       ritual_name: 'Birthday / Janmotsav Puja (Pre-Registration)',
       customer_name: formData.name,
-      customer_phone: formData.phone
+      customer_phone: formData.phone,
+      transport_type: 'beacon'
+    });
+
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: 'Pre-Register & Inquire on WhatsApp',
+      button_location: 'birthday_registration_form',
+      transport_type: 'beacon'
     });
 
     leadService.addBooking({
@@ -37,15 +49,7 @@ export default function Birthday() {
     });
     setSubmitted(true);
 
-    const message = `Namaste VKVV Panditji. I would like to pre-register / inquire for a *Vedic Birthday Puja (जन्मोत्सव पूजा)*.\n\n👤 *Person's Name:* ${formData.name}\n🎂 *Birth Date:* ${formData.dob}\n📞 *WhatsApp:* ${formData.phone}\n👥 *Relation:* ${formData.relation}\n📝 *Special Wishes:* ${formData.notes || 'Ayushya Homam & Blessings'}\n\nPlease guide me on the upcoming availability and muhurat.`;
-    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
-
     setTimeout(() => {
-      trackWhatsAppClick({
-        link_url: waUrl,
-        link_text: 'Pre-Register & Inquire on WhatsApp',
-        button_location: 'birthday_registration_form'
-      });
       window.open(waUrl, '_blank');
     }, 400);
   };

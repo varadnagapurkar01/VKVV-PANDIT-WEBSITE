@@ -44,7 +44,8 @@ export default function RitualPageTemplate({ ritual }) {
       form_name: 'ritual_detail_booking_form',
       ritual_name: ritual.title,
       customer_name: bookingName,
-      customer_location: bookingTimezone
+      customer_location: bookingTimezone,
+      transport_type: 'beacon'
     });
 
     db.saveBooking({
@@ -57,7 +58,8 @@ export default function RitualPageTemplate({ ritual }) {
     trackWhatsAppClick({
       link_url: whatsappUrl,
       link_text: `Inquire on WhatsApp (${ritual.title})`,
-      button_location: 'ritual_detail_page'
+      button_location: 'ritual_detail_page',
+      transport_type: 'beacon'
     });
 
     window.open(whatsappUrl, '_blank');
