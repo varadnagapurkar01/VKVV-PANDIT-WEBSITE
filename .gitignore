@@ -34,3 +34,5 @@ public/videos/
 *.rar
 *.7z
 ezyZip.zip
+.vercel
+.env*
