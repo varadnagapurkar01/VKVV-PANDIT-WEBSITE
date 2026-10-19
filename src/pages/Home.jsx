@@ -329,16 +329,44 @@ export default function Home({ onOpenGuide }) {
             >
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--accent-gold-light)', color: '#7A5B0B', padding: '0.35rem 0.9rem', borderRadius: '50px', fontSize: '0.82rem', fontWeight: '700', marginBottom: '1rem' }}>
                 <HeartHandshake size={15} color="#D4AF37" />
-                <span>{institutionStory.subtitle}</span>
+                <span>{institutionStory.badge || institutionStory.subtitle}</span>
               </div>
 
               <h2 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)', color: 'var(--secondary)', marginBottom: '1rem', fontFamily: 'var(--font-heading)', lineHeight: '1.3' }}>
                 {institutionStory.title}
               </h2>
 
-              <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1.25rem' }}>
-                {institutionStory.content}
-              </p>
+              {institutionStory.para1 ? (
+                <>
+                  <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '0.75rem' }}>
+                    {institutionStory.para1}
+                  </p>
+                  <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1.1rem' }}>
+                    {institutionStory.para2}
+                  </p>
+                </>
+              ) : (
+                <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1.25rem' }}>
+                  {institutionStory.content}
+                </p>
+              )}
+
+              {institutionStory.validityQuote && (
+                <div style={{
+                  margin: '1.1rem 0 1.5rem',
+                  padding: '1rem 1.25rem',
+                  background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(180, 83, 9, 0.05) 100%)',
+                  borderLeft: '4px solid #D4AF37',
+                  borderRadius: '0 12px 12px 0',
+                  color: '#2A0E08',
+                  fontStyle: 'italic',
+                  fontSize: '0.96rem',
+                  lineHeight: '1.65',
+                  fontWeight: '500'
+                }}>
+                  "{institutionStory.validityQuote}"
+                </div>
+              )}
 
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', marginBottom: '1.75rem', padding: 0 }}>
                 {(institutionStory?.bullets || [
@@ -353,10 +381,32 @@ export default function Home({ onOpenGuide }) {
                 ))}
               </ul>
 
-              <Link to="/about" className="btn-gold-primary">
-                <span>{institutionStory.ctaAbout}</span>
-                <ArrowRight size={16} />
-              </Link>
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <a
+                  href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20about%20booking%20an%20authentic%20Vedic%20puja."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold-primary"
+                  onClick={() => {
+                    trackWhatsAppClick({
+                      link_url: 'https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20about%20booking%20an%20authentic%20Vedic%20puja.',
+                      link_text: institutionStory.ctaWhatsApp || 'Book on WhatsApp',
+                      button_location: 'home_trust_section',
+                      transport_type: 'beacon'
+                    });
+                  }}
+                >
+                  <MessageSquare size={17} />
+                  <span>{institutionStory.ctaWhatsApp || 'Book on WhatsApp'}</span>
+                </a>
+
+                {institutionStory.ctaAbout && (
+                  <Link to="/about" className="btn-outline-gold" style={{ color: 'var(--secondary)', borderColor: 'rgba(212,175,55,0.5)', background: 'transparent' }}>
+                    <span>{institutionStory.ctaAbout}</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
+              </div>
             </motion.div>
 
           </div>

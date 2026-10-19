@@ -29,12 +29,16 @@ export default {
     ]
   },
   institutionStory: {
-    title: "Vedic Purity Meets Modern Convenience",
-    subtitle: "A trusted sanctuary for traditional Hindu ceremonies across the globe",
-    content: "VKVV Pandits was established to preserve the sacred sanctity of Hindu rituals for families living away from India. We believe every major festival and milestone deserves authentic mantrik Vidhi conducted with reverence, patience, and clarity. Through high-definition live video sessions, our experienced pandits guide you step-by-step through every ritual using simple, locally available items, or perform potent Saptashati recitations on your behalf after a personal family Sankalp.",
-    ctaAbout: "Learn About Our Vedic Tradition",
+    badge: "Who We Are • Living Vedic Lineage",
+    subtitle: "A trusted family sanctuary for traditional Hindu ceremonies across the globe",
+    title: "A Family Tradition of Sacred Vedic Vidhi",
+    para1: "For more than 20 years, our family has dedicated its life to the practice of authentic Vedic rituals, Sanskrit mantras, and Shastric ceremonies passed down through generations.",
+    para2: "What began as hereditary service in Maharashtra is now guided live by Pandit ji [Pandit Kishorji Vyas] together with Varad for families across India, the USA, UK, Canada, Australia, and worldwide.",
+    validityQuote: "Online puja is fully valid: the same mantras and vidhi, guided live by us, performed by you at home.",
+    ctaWhatsApp: "Book on WhatsApp",
+    ctaAbout: "Learn About Our Vedic Lineage",
     bullets: [
-      { title: "Live Home Guidance or Video Sankalp", desc: "Choose between full live video guidance at home or a 5-10 min personalized Gotra Sankalp" },
+      { title: "Live 1-on-1 Guidance or Video Sankalp", desc: "Choose between full live video guidance at home or a 5-10 min personalized Gotra Sankalp" },
       { title: "Zero Samagri Stress", desc: "Supermarket substitute lists provided days before the ceremony" },
       { title: "Gotra & Varna Vidhi", desc: "Ceremonies conducted per your ancestral lineage and family traditions" }
     ],
