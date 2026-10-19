@@ -225,9 +225,9 @@ export default function Footer({ onOpenAdmin }) {
             font-weight: 500;
             margin: 0;
           }
-          @media (max-width: 640px) {
+          @media (max-width: 768px) {
             .site-footer {
-              padding: 2.5rem 0 1.5rem;
+              padding: 2.5rem 0 calc(2rem + 75px + env(safe-area-inset-bottom, 0px));
             }
             .footer-bottom-flex {
               flex-direction: column;

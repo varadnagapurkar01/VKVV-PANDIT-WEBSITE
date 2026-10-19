@@ -2,9 +2,11 @@ import React from 'react';
 import { MessageSquare, Calendar, Phone, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function MobileBottomBar({ onOpenGuide }) {
+export default function MobileBottomBar({ onOpenGuide, isGuideOpen }) {
   const { content } = useLanguage();
   const navText = content?.common?.nav || {};
+
+  if (isGuideOpen) return null;
 
   return (
     <div className="mobile-sticky-bottom-bar" aria-label="Mobile quick action bar">

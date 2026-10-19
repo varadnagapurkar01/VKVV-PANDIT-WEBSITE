@@ -86,7 +86,10 @@ function AppContent() {
         <Footer onOpenAdmin={() => setIsAdminOpen(true)} />
 
         {/* ── Persistent Sticky Action Bar (Mobile Only) ── */}
-        <MobileBottomBar onOpenGuide={() => setIsGuideOpen(true)} />
+        <MobileBottomBar 
+          onOpenGuide={() => setIsGuideOpen(true)} 
+          isGuideOpen={isGuideOpen}
+        />
 
         {/* ── Floating VKVV AI Guide Button (every page) ── */}
         {!isGuideOpen && (
