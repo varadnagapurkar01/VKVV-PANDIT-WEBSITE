@@ -87,6 +87,14 @@ export default function Contact() {
                 </div>
 
                 <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
+                  <Phone size={15} color="#A8A29E" />
+                  <div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Alternate number (if the above is unreachable):</div>
+                    <span style={{ color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.88rem' }}>+91 94222 11645</span>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
                   <Mail size={18} color="#D4AF37" />
                   <div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Sanctum Email</div>

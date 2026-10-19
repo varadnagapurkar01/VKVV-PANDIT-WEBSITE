@@ -66,12 +66,15 @@ export default function Footer({ onOpenAdmin }) {
                   <span>Primary / WhatsApp: +91 8600671512</span>
                 </a>
                 <a 
-                  href="tel:+9194222211645" 
+                  href="tel:+918600671512" 
                   className="footer-contact-item"
                 >
-                  <Phone size={16} style={{ color: '#D4AF37' }} />
-                  <span>Alternative Line: +91 94222211645</span>
+                  <Phone size={16} style={{ color: '#25D366' }} />
+                  <span>Call: +91 8600671512</span>
                 </a>
+                <div className="footer-contact-item" style={{ fontSize: '0.82rem', opacity: 0.85 }}>
+                  <span style={{ color: '#D4AF37' }}>Alternate number (if the above is unreachable): +91 94222 11645</span>
+                </div>
                 <div className="footer-contact-item">
                   <Mail size={16} className="mail-orange" />
                   <span>vkvvpandit@gmail.com</span>

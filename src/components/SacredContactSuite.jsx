@@ -99,7 +99,7 @@ export default function SacredContactSuite() {
             </div>
           </motion.div>
 
-          {/* Card 2: Alternate Line */}
+          {/* Card 2: Direct Phone Support */}
           <motion.div 
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -110,15 +110,15 @@ export default function SacredContactSuite() {
             <div className="card-icon-halo phone-halo">
               <Phone size={24} />
             </div>
-            <span className="contact-role-tag">{cs.secondaryLine.tag}</span>
-            <h3 className="contact-number-display">+91 94222211645</h3>
+            <span className="contact-role-tag">{cs.secondaryLine?.tag || "Direct Phone Support"}</span>
+            <h3 className="contact-number-display">+91 8600671512</h3>
             <p className="contact-card-desc">
-              {cs.secondaryLine.desc}
+              {cs.secondaryLine?.desc || "Speak directly with our Vedic Acharyas for immediate ritual queries and Muhurat guidance."}
             </p>
             <div className="card-action-btns">
-              <a href="tel:+9194222211645" className="suite-btn-call full-width">
+              <a href="tel:+918600671512" className="suite-btn-call full-width">
                 <Phone size={15} />
-                <span>{cs.secondaryLine.btnCall}</span>
+                <span>{cs.secondaryLine?.btnCall || "Call Directly"}</span>
               </a>
             </div>
           </motion.div>

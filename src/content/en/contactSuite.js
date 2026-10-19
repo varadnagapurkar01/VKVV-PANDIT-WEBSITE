@@ -11,9 +11,9 @@ export default {
     btnWhatsApp: "Message on WhatsApp"
   },
   secondaryLine: {
-    tag: "Secondary / Alternative Line",
-    desc: "If the primary line is busy or unreachable, please connect directly on this alternative number.",
-    btnCall: "Call Alternative Line"
+    tag: "Direct Phone Support",
+    desc: "Speak directly with our Vedic Acharyas for immediate ritual queries and Muhurat guidance.",
+    btnCall: "Call +91 8600671512"
   },
   emailSanctum: {
     tag: "Sanctum Email",
