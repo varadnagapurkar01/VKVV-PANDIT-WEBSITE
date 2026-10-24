@@ -180,7 +180,7 @@ export default function About() {
               <span className="mission-tag">{ab.commitments?.missionTag || "Official Sacred Vow"}</span>
               <img
                 src="/Photos/VKVV PANDIT MISSION.png"
-                alt="VKVV Pandits — Our Sacred Mission"
+                alt="VKVV Pandit — Our Sacred Mission"
                 className="mission-img-element"
               />
             </motion.div>

@@ -1,16 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Globe, ChevronDown, Sparkles, Calendar } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Globe, ChevronDown, Sparkles, Calendar, MessageSquare, ChevronRight } from 'lucide-react';
 import VKVVLogo from './VKVVLogo';
 import { languages } from '../content';
 import { useLanguage } from '../context/LanguageContext';
+import { trackWhatsAppClick } from '../services/analytics';
+
+const ritualsList = [
+  { id: 'diwali', path: '/diwali', title: { en: 'Diwali Lakshmi Puja', mr: 'दिवाळी लक्ष्मी पूजा', hi: 'दिवाली लक्ष्मी पूजा' } },
+  { id: 'vastu-shanti', path: '/ritual/vastu-shanti', title: { en: 'Vastu Shanti Puja', mr: 'वास्तुशांती पूजा', hi: 'वास्तु शांति पूजा' } },
+  { id: 'satyanarayan', path: '/ritual/satyanarayan', title: { en: 'Satyanarayan Puja & Katha', mr: 'सत्यनारायण पूजा व कथा', hi: 'सत्यनारायण पूजा एवं कथा' } },
+  { id: 'shanti-paat', path: '/ritual/shanti-paat', title: { en: 'Shanti Paat', mr: 'शांती पाठ', hi: 'शांति पाठ' } },
+  { id: 'janmotsav', path: '/ritual/janmotsav', title: { en: 'Janmotsav / Birthday Puja', mr: 'जन्मोत्सव / वाढदिवस पूजा', hi: 'जन्मोत्सव पूजा' } },
+  { id: 'ram-stotra', path: '/ritual/ram-stotra', title: { en: 'Shri Ram Stotra Paat', mr: 'श्री राम स्तोत्र पाठ', hi: 'श्री राम स्तोत्र पाठ' } },
+  { id: 'hanuman-paat', path: '/ritual/hanuman-paat', title: { en: 'Hanuman Paat', mr: 'हनुमान पाठ', hi: 'हनुमान पाठ' } },
+  { id: 'prdnya-vivardhan', path: '/ritual/prdnya-vivardhan', title: { en: 'Prdnya Vivardhan Stotram', mr: 'प्रज्ञा विवर्धन स्तोत्र', hi: 'प्रज्ञा विवर्धन स्तोत्र' } },
+  { id: 'shraddha', path: '/ritual/shraddha', title: { en: 'Shraddha Ritual', mr: 'श्राद्ध विधी', hi: 'श्राद्ध विधि' } },
+  { id: 'pitru-tarpan', path: '/ritual/pitru-tarpan', title: { en: 'Pitru Tarpan', mr: 'पितृतर्पण', hi: 'पितृ तर्पण' } }
+];
 
 export default function Header({ onOpenGuide, onOpenAdmin }) {
   const { language, setLanguage, content } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [showLangDropdown, setShowLangDropdown] = useState(false);
+  const location = useLocation();
 
-  const navText = content.common.nav;
+  const navText = content?.common?.nav || {};
 
   const activeStyle = ({ isActive }) => 
     isActive ? "nav-link active" : "nav-link";
@@ -19,7 +34,6 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      // Prevent mobile browser overscroll bounce
       document.documentElement.style.overscrollBehavior = 'none';
     } else {
       document.body.style.overflow = '';
@@ -31,6 +45,32 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
       document.documentElement.style.overscrollBehavior = '';
     };
   }, [isOpen]);
+
+  // Close on Escape key press
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    if (isOpen) window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
+  // Close on route change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  const handleWhatsAppMenuClick = () => {
+    const waUrl = "https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20about%20booking%20a%20sacred%20ritual%20with%20live%20video%20guidance.";
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: "Mobile Drawer WhatsApp",
+      button_location: "mobile_drawer",
+      transport_type: "beacon"
+    });
+    setIsOpen(false);
+    window.open(waUrl, "_blank");
+  };
 
   return (
     <>
@@ -45,8 +85,8 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
 
           {/* Center: Desktop Navigation Links with Balanced Gaps */}
           <nav className="desktop-nav">
-            <NavLink to="/" className={activeStyle} end>{navText.home}</NavLink>
-            <NavLink to="/navratri" className={activeStyle}>{navText.navratriFestival || navText.ganeshFestival}</NavLink>
+            <NavLink to="/" className={activeStyle} end>{navText.home || "Home"}</NavLink>
+            <NavLink to="/diwali" className={activeStyle}>{navText.diwaliPuja || "Diwali Puja"}</NavLink>
             <NavLink to="/annual-seva" className={activeStyle} style={{ position: 'relative' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                 <Sparkles size={12} style={{ color: '#F59E0B' }} />
@@ -56,10 +96,11 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             <NavLink to="/birthday" className={activeStyle}>
               {navText.birthday || "Birthday Puja"}
             </NavLink>
-            <NavLink to="/about" className={activeStyle}>{navText.ourTradition}</NavLink>
-            <NavLink to="/samagri" className={activeStyle}>{navText.samagri}</NavLink>
-            <NavLink to="/catalog" className={activeStyle}>{navText.milestones}</NavLink>
-            <NavLink to="/contact" className={activeStyle}>{navText.speakPandit}</NavLink>
+            <NavLink to="/pricing" className={activeStyle}>Pricing</NavLink>
+            <NavLink to="/how-it-works" className={activeStyle}>How It Works</NavLink>
+            <NavLink to="/about" className={activeStyle}>{navText.ourTradition || "Tradition"}</NavLink>
+            <NavLink to="/catalog" className={activeStyle}>{navText.milestones || "Rituals"}</NavLink>
+            <NavLink to="/contact" className={activeStyle}>{navText.speakPandit || "Contact"}</NavLink>
           </nav>
 
           {/* Right Corner: Harmonized Actions & Book Ritual CTA */}
@@ -69,10 +110,10 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             <button 
               onClick={onOpenGuide}
               className="header-ai-btn"
-              aria-label="Open Vedic Assistant"
+              aria-label="Open VKVV AI Guide"
             >
               <Sparkles size={14} className="sparkle-gold" />
-              <span>{navText.askAI}</span>
+              <span>{navText.askAI || "VKVV AI"}</span>
             </button>
 
             {/* Language Selector Dropdown */}
@@ -117,20 +158,25 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
               className="header-book-cta"
             >
               <Calendar size={14} />
-              <span>{navText.bookRitual}</span>
+              <span>{navText.bookRitual || "Book Ritual"}</span>
             </a>
 
-            {/* Mobile Menu Toggle */}
-            <button className="mobile-menu-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+            {/* Mobile Menu Toggle with Visible "Menu" Label */}
+            <button 
+              className="mobile-menu-toggle" 
+              onClick={() => setIsOpen(!isOpen)} 
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              <span className="menu-btn-label">{isOpen ? "Close" : "Menu"}</span>
             </button>
           </div>
         </div>
 
-
         <style>{`
           .site-header {
-            background: rgba(22, 11, 6, 0.85);
+            background: rgba(22, 11, 6, 0.88);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             color: #FAF4EB;
@@ -138,7 +184,7 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             top: 0;
             z-index: 99999;
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
-            border-bottom: 1px solid rgba(217, 119, 6, 0.15);
+            border-bottom: 1px solid rgba(217, 119, 6, 0.2);
             transition: all 0.4s ease;
           }
           .header-container {
@@ -162,7 +208,7 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           .desktop-nav {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.3rem;
             margin: 0;
           }
           .nav-link {
@@ -335,27 +381,41 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             color: #0E0704;
           }
 
-          /* Mobile Menu Toggle */
+          /* Mobile Menu Toggle with "Menu" label */
           .mobile-menu-toggle {
             display: none;
-            background: transparent;
-            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             color: #FAF4EB;
             cursor: pointer;
-            padding: 0.4rem;
-            border-radius: 8px;
+            padding: 0.4rem 0.75rem;
+            border-radius: 20px;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            min-height: 38px;
+            transition: all 0.2s ease;
+          }
+          .mobile-menu-toggle:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #F59E0B;
+            color: #FFFDF5;
+          }
+          .menu-btn-label {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
           }
 
           /* Responsive Breakpoints */
           @media (max-width: 1240px) {
             .desktop-nav {
-              gap: 1.1rem;
+              gap: 1rem;
             }
             .nav-link {
-              font-size: 0.86rem;
-            }
-            .header-container {
-              gap: 1rem;
+              font-size: 0.85rem;
             }
           }
 
@@ -365,8 +425,6 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             }
             .mobile-menu-toggle {
               display: flex;
-              align-items: center;
-              justify-content: center;
             }
           }
 
@@ -375,17 +433,11 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
               display: none;
             }
             .header-book-cta {
-              padding: 0 0.85rem;
-              font-size: 0.78rem;
+              display: none;
             }
           }
 
-          /* ── Small phone: give the hamburger room to breathe ── */
-          /* Hides CTA text, collapses lang selector to icon-only */
           @media (max-width: 460px) {
-            .header-book-cta {
-              display: none;
-            }
             .lang-selector-btn span {
               display: none;
             }
@@ -396,141 +448,468 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             }
           }
           
+          /* ═══════════════════════════════════════════════════
+             REDESIGNED MOBILE NAVIGATION DRAWER
+             Z-INDEX: 1000000 (ABOVE ALL FIXED HEADERS & BARS)
+             ═══════════════════════════════════════════════════ */
           .mobile-nav-overlay {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(10, 5, 3, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 9999;
+            background: rgba(10, 4, 2, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 1000000;
             display: flex;
             justify-content: flex-end;
+            animation: fadeInOverlay 0.25s ease-out;
           }
-          .mobile-nav {
-            background: #180D07;
-            width: 300px;
+          @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+          }
+
+          .mobile-nav-drawer {
+            background: #180C07;
+            width: 340px;
+            max-width: 88vw;
             height: 100%;
-            border-left: 1.5px solid rgba(217, 119, 6, 0.35);
-            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
-            padding: 2rem 1.6rem;
+            height: 100dvh;
+            border-left: 1.5px solid rgba(212, 175, 55, 0.35);
+            box-shadow: -15px 0 50px rgba(0, 0, 0, 0.85);
             display: flex;
             flex-direction: column;
-            gap: 1.1rem;
-            overflow-y: auto;
-            animation: slideNavFromRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+            overflow: hidden;
+            animation: slideDrawerRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
           }
-          @keyframes slideNavFromRight {
+          @keyframes slideDrawerRight {
             from { transform: translateX(100%); }
             to { transform: translateX(0); }
           }
-          .mobile-nav .nav-link {
-            font-size: 1.05rem;
-            padding: 0.65rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            color: #FAF4EB;
-            word-break: break-word;
-            white-space: normal;
-            line-height: 1.4;
+
+          .mobile-drawer-header {
+            flex-shrink: 0;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #240E07 0%, #170A05 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
           }
-          .mobile-nav .nav-link.active {
+
+          .mobile-drawer-close-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #FFFDF5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+          }
+          .mobile-drawer-close-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.05);
+          }
+
+          .mobile-drawer-scrollable {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 1rem 1.15rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+          }
+
+          .mobile-drawer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+          }
+
+          .drawer-section-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #D4AF37;
+            padding: 0 0.5rem;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+          }
+
+          .drawer-link {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.65rem 0.85rem;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: rgba(255, 253, 245, 0.9);
+            text-decoration: none;
+            background: transparent;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            touch-action: manipulation;
+          }
+          .drawer-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #FFFDF5;
+          }
+          .drawer-link.active {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
             color: #F59E0B;
             font-weight: 700;
           }
-          /* Ensure buttons in mobile nav handle long Marathi text */
-          .mobile-nav .btn {
-            white-space: normal;
-            word-break: break-word;
-            text-align: center;
-            line-height: 1.4;
-            height: auto;
+          .drawer-link-inner {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          /* Language Selector Switcher in Drawer */
+          .drawer-lang-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.45rem;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+          }
+          .drawer-lang-btn {
             min-height: 44px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+          }
+          .drawer-lang-btn.active {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: #170A05;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+          }
+          .drawer-lang-btn.inactive {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.75);
+          }
+          .drawer-lang-btn.inactive:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFDF5;
+          }
+
+          /* Bottom Fixed Action Block */
+          .mobile-drawer-bottom-cta {
+            flex-shrink: 0;
+            padding: 1rem 1.15rem calc(1rem + env(safe-area-inset-bottom, 0px));
+            background: linear-gradient(180deg, rgba(24, 12, 7, 0.8) 0%, #160A05 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+          }
+
+          .drawer-whatsapp-btn {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s ease;
+            width: 100%;
+          }
+          .drawer-whatsapp-btn:hover {
+            transform: translateY(-1px);
+          }
+
+          .drawer-ai-btn {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #F59E0B;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+          }
+          .drawer-ai-btn:hover {
+            background: rgba(212, 175, 55, 0.22);
+            color: #FFFDF5;
           }
         `}</style>
       </header>
       
-      {/* Mobile Navigation Drawer */}
+      {/* ════════════════════════════════════════════════════════════════
+          FULL-HEIGHT SLIDE-IN MOBILE NAVIGATION DRAWER
+          Z-INDEX: 1000000 (INTERACTION GUARANTEED OVER ALL FIXED BARS)
+          ════════════════════════════════════════════════════════════════ */}
       {isOpen && (
-        <div className="mobile-nav-overlay animate-fade" onClick={() => setIsOpen(false)}>
-          <div className="mobile-nav animate-slide" onClick={(e) => e.stopPropagation()}>
+        <div 
+          className="mobile-nav-overlay" 
+          onClick={() => setIsOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation Menu Drawer"
+        >
+          <div 
+            className="mobile-nav-drawer" 
+            onClick={(e) => e.stopPropagation()}
+          >
             
-            {/* Drawer Header with Close Button */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-              <span style={{ color: '#D4AF37', fontWeight: 'bold', fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>VKVV Pandits</span>
-              <button onClick={() => setIsOpen(false)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#FFFDF5', borderRadius: '50%', padding: '0.4rem', display: 'flex', cursor: 'pointer' }}>
+            {/* Drawer Header with Sacred Brand and Close Button */}
+            <div className="mobile-drawer-header">
+              <Link to="/" onClick={() => setIsOpen(false)} style={{ textDecoration: 'none' }}>
+                <VKVVLogo className="h-8" showText={true} />
+              </Link>
+              <button 
+                onClick={() => setIsOpen(false)} 
+                className="mobile-drawer-close-btn"
+                aria-label="Close navigation drawer"
+              >
                 <X size={20} />
               </button>
             </div>
 
-            {/* Language Selector Pills inside Mobile Drawer */}
-            <div style={{ marginTop: '0.5rem', padding: '0.75rem 0', borderTop: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-              <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', color: '#D4AF37', fontWeight: 700, letterSpacing: '0.05em', display: 'block', marginBottom: '0.5rem' }}>Language / भाषा</span>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.4rem' }}>
-                {languages.map((lang) => (
-                  <button
-                    key={lang.code}
-                    disabled={!lang.active}
-                    onClick={() => {
-                      if (lang.active) {
-                        setLanguage(lang.code);
-                        setIsOpen(false);
-                      }
-                    }}
-                    style={{
-                      padding: '0.55rem 0.2rem',
-                      borderRadius: '8px',
-                      background: language === lang.code ? 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)' : 'rgba(255,255,255,0.06)',
-                      color: language === lang.code ? '#180D07' : '#FAF4EB',
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                      border: language === lang.code ? 'none' : '1px solid rgba(255,255,255,0.12)',
-                      textAlign: 'center',
-                      opacity: lang.active ? 1 : 0.4
-                    }}
-                  >
-                    {lang.label}
-                  </button>
-                ))}
+            {/* Scrollable Content Container */}
+            <div className="mobile-drawer-scrollable">
+
+              {/* 1. Language Switcher (EN / हिं / मर) */}
+              <div className="mobile-drawer-section">
+                <span className="drawer-section-title">
+                  <Globe size={13} />
+                  <span>Language / भाषा</span>
+                </span>
+                <div className="drawer-lang-grid">
+                  {languages.map((lang) => (
+                    <button
+                      key={lang.code}
+                      disabled={!lang.active}
+                      onClick={() => {
+                        if (lang.active) {
+                          setLanguage(lang.code);
+                        }
+                      }}
+                      className={`drawer-lang-btn ${language === lang.code ? 'active' : 'inactive'}`}
+                      aria-label={`Switch language to ${lang.label}`}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              {/* 2. Main High-Priority Pages */}
+              <div className="mobile-drawer-section">
+                <span className="drawer-section-title">Main Pages</span>
+                <NavLink 
+                  to="/" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)} 
+                  end
+                >
+                  <div className="drawer-link-inner">
+                    <span>🏠</span>
+                    <span>{navText.home || "Home"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/diwali" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>🪔</span>
+                    <span>{navText.diwaliPuja || "Diwali Lakshmi Puja"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/pricing" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>💰</span>
+                    <span>Transparent Pricing</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/how-it-works" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>✨</span>
+                    <span>How It Works</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+              </div>
+
+              {/* 3. Sacred Rituals (Individually Listed) */}
+              <div className="mobile-drawer-section">
+                <span className="drawer-section-title">Sacred Vedic Rituals</span>
+                
+                {ritualsList.map((r) => {
+                  const title = r.title[language] || r.title.en;
+                  return (
+                    <NavLink
+                      key={r.id}
+                      to={r.path}
+                      className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <div className="drawer-link-inner">
+                        <span style={{ color: '#D4AF37', fontSize: '0.8rem' }}>•</span>
+                        <span>{title}</span>
+                      </div>
+                      <ChevronRight size={15} opacity={0.4} />
+                    </NavLink>
+                  );
+                })}
+
+                <NavLink 
+                  to="/catalog" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                  style={{ background: 'rgba(212, 175, 55, 0.08)', border: '1px dashed rgba(212, 175, 55, 0.35)', marginTop: '0.25rem' }}
+                >
+                  <div className="drawer-link-inner">
+                    <span>📜</span>
+                    <span style={{ color: '#FCD34D' }}>{navText.milestones || "View All Rituals Catalog"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.7} />
+                </NavLink>
+              </div>
+
+              {/* 4. Devotional Offerings & Heritage */}
+              <div className="mobile-drawer-section">
+                <span className="drawer-section-title">Offerings & Heritage</span>
+                
+                <NavLink 
+                  to="/annual-seva" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <Sparkles size={16} style={{ color: '#F59E0B' }} />
+                    <span>{navText.annualSeva || "Annual Vedic Seva"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/birthday" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>🎂</span>
+                    <span>{navText.birthday || "Birthday Puja"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/samagri" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>🌿</span>
+                    <span>{navText.samagri || "Pooja Samagri"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/about" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>🛕</span>
+                    <span>{navText.ourTradition || "Our Vedic Tradition"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+
+                <NavLink 
+                  to="/contact" 
+                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <div className="drawer-link-inner">
+                    <span>📞</span>
+                    <span>{navText.speakPandit || "Contact & Consultation"}</span>
+                  </div>
+                  <ChevronRight size={16} opacity={0.6} />
+                </NavLink>
+              </div>
+
             </div>
 
-            <NavLink to="/" className={activeStyle} onClick={() => setIsOpen(false)} end>{navText.home}</NavLink>
-            <NavLink to="/navratri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.navratriFestival || navText.ganeshFestival}</NavLink>
-            <NavLink to="/annual-seva" className={activeStyle} onClick={() => setIsOpen(false)}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <Sparkles size={14} style={{ color: '#F59E0B' }} />
-                {navText.annualSeva || "Annual Vedic Seva"}
-              </span>
-            </NavLink>
-            <NavLink to="/birthday" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.birthday || "Birthday Puja"}</NavLink>
-            <NavLink to="/about" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.ourTradition}</NavLink>
-            <NavLink to="/samagri" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.samagri}</NavLink>
-            <NavLink to="/catalog" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.milestones}</NavLink>
-            <NavLink to="/contact" className={activeStyle} onClick={() => setIsOpen(false)}>{navText.speakPandit}</NavLink>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: '0.85rem' }}>
+            {/* Bottom Fixed Action Block: Prominent WhatsApp CTA & VKVV AI */}
+            <div className="mobile-drawer-bottom-cta">
               <button 
-                onClick={() => { setIsOpen(false); onOpenGuide(); }}
-                className="btn btn-gold"
-                style={{ width: '100%', justifyContent: 'center', minHeight: '46px' }}
+                onClick={handleWhatsAppMenuClick}
+                className="drawer-whatsapp-btn"
+                aria-label="Chat with VKVV Pandit on WhatsApp"
               >
-                <Sparkles size={16} />
-                <span>{navText.askAI}</span>
+                <MessageSquare size={18} />
+                <span>Chat on WhatsApp (+91 8600671512)</span>
               </button>
 
-              <a 
-                href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual." 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn btn-whatsapp"
-                onClick={() => setIsOpen(false)}
-                style={{ width: '100%', justifyContent: 'center', minHeight: '46px' }}
+              <button 
+                onClick={() => { setIsOpen(false); onOpenGuide(); }}
+                className="drawer-ai-btn"
+                aria-label="Open VKVV AI Assistant"
               >
-                <span>{navText.whatsappChat}</span>
-              </a>
+                <Sparkles size={16} />
+                <span>Ask VKVV AI (Pandit Mitra)</span>
+              </button>
             </div>
+
           </div>
         </div>
       )}

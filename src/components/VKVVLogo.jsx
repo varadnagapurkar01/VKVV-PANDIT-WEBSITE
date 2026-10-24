@@ -5,7 +5,7 @@ export default function VKVVLogo({ className = "h-12", showText = false, isLight
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.85rem', cursor: 'pointer' }}>
       <img 
         src="/vkvv-logo.png" 
-        alt="VKVV Pandits Logo" 
+        alt="VKVV Pandit Logo" 
         className={className} 
         style={{ 
           height: '52px',

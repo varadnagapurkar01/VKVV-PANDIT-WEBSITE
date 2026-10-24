@@ -1,13 +1,15 @@
 import React from 'react';
-import { MessageSquare, Phone, Mail, CheckCircle2, Globe2, Sparkles } from 'lucide-react';
+import { MessageSquare, Phone, Mail, CheckCircle2, Globe2, Sparkles, MapPin, Clock } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import { MarigoldDivider } from '../components/Motifs';
 import SacredContactSuite from '../components/SacredContactSuite';
+import PujaTimeConverter from '../components/PujaTimeConverter';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Contact() {
   const { content } = useLanguage();
   const { title, subtitle, whatsappCard, formCard } = content.contact;
+  const [selectedCity, setSelectedCity] = React.useState('');
 
   return (
     <main className="contact-page animate-fade">
@@ -27,6 +29,9 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* ── PUJA TIME ZONE CONVERTER ── */}
+      <PujaTimeConverter onSelectLocation={(city) => setSelectedCity(city)} />
+
       {/* ── CONTENT GRID ─────────────────────────────────── */}
       <section className="section-padding" style={{ background: '#FAF6F0' }}>
         <div className="container contact-grid">
@@ -40,7 +45,7 @@ export default function Contact() {
               {formCard.description}
             </p>
             <MarigoldDivider className="mb-6" />
-            <ContactForm />
+            <ContactForm initialTimezone={selectedCity} />
           </div>
 
           {/* Sidebar Column */}
@@ -97,8 +102,16 @@ export default function Contact() {
                 <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
                   <Mail size={18} color="#D4AF37" />
                   <div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Sanctum Email</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Sanctum Email (Primary)</div>
                     <a href="mailto:vkvvpandit@gmail.com" style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '0.95rem' }}>vkvvpandit@gmail.com</a>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
+                  <Mail size={15} color="#A8A29E" />
+                  <div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Secondary Email</div>
+                    <a href="mailto:varadnagapurkar01@gmail.com" style={{ color: 'var(--text-secondary)', fontWeight: '600', fontSize: '0.88rem' }}>varadnagapurkar01@gmail.com</a>
                   </div>
                 </div>
 
@@ -107,6 +120,25 @@ export default function Contact() {
                   <div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Global Operations</div>
                     <div style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>Serving USA, UK, Canada, Australia, UAE &amp; Worldwide</div>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start' }}>
+                  <MapPin size={18} color="#D4AF37" style={{ flexShrink: 0, marginTop: '3px' }} />
+                  <div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Registered Operating Office</div>
+                    <div style={{ color: 'var(--text-primary)', fontSize: '0.88rem', lineHeight: '1.45' }}>
+                      <strong>Varad Nagapurkar (trading as VKVV Pandit)</strong><br />
+                      5/26/11 Ajab Nagar, Kranti Chowk, Chhatrapati Sambhaji Nagar, Maharashtra, India
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
+                  <Clock size={18} color="#D4AF37" />
+                  <div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Operating Hours</div>
+                    <div style={{ color: 'var(--text-primary)', fontSize: '0.88rem' }}>Daily: 7:00 AM – 9:00 PM IST (Video sessions 24/7)</div>
                   </div>
                 </div>
               </div>

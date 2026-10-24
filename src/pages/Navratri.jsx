@@ -104,7 +104,7 @@ export default function Navratri() {
               <span>Flexible Puja Delivery</span>
             </div>
             <h2 style={{ fontSize: '2.4rem', color: 'var(--secondary)', marginBottom: '0.75rem', fontFamily: 'var(--font-heading)' }}>
-              {serviceModes?.title || "Two Ways to Celebrate Navratri with VKVV Pandits"}
+              {serviceModes?.title || "Two Ways to Celebrate Navratri with VKVV Pandit"}
             </h2>
             <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', maxWidth: '680px', margin: '0 auto' }}>
               {serviceModes?.subtitle || "Designed specially for NRI families, working professionals, and devotees living away from hometown."}
@@ -252,7 +252,7 @@ export default function Navratri() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.75rem' }}>
             {(ritualsCovered?.items || [
               { name: "Ghatasthapana & Kalash Sthapana", day: "Day 1 (Pratipada)", desc: "Invoking Maa Durga into the sacred Kalash and planting auspicious Jau seeds." },
-              { name: "Durga Saptashati Path (13 Chapters)", day: "All 9 Days / Ashtami", desc: "Recitation of 700 verses from Markandeya Purana for protection & health." },
+              { name: "Durga Saptashati Path (13 Chapters)", day: "All 9 Days / Ashtami", desc: "Recitation of 700 verses from Markandeya Purana in devotion to Maa Durga." },
               { name: "Navchandi Maha Yagna & Havan", day: "Maha Ashtami / Navami", desc: "Sacred fire offerings with pure Ghee and Chandi mantras." },
               { name: "Kanya Pujan Vidhi", day: "Ashtami / Navami", desc: "Reverent worship of nine young girls embodying the 9 forms of Navdurga." },
               { name: "Daily 9-Night Stotra & Aarti Guidance", day: "Throughout Navratri", desc: "Recitation guidance for Durga Chalisa, Argala Stotram, and Devi Kavach." },
@@ -305,7 +305,7 @@ export default function Navratri() {
               { step: "1", title: "Choose Your Ritual & Date", desc: "Select between Home Video Puja or 5-10 Min Live Sankalp + Saptashati Path." },
               { step: "2", title: "Receive Muhurat & Checklist", desc: "Acharya ji shares the exact auspicious Muhurat for your timezone and prep checklist." },
               { step: "3", title: "Connect Live on Video", desc: "Join on Day 1 for Ghatasthapana or your 5-10 min personalized family Sankalp." },
-              { step: "4", title: "Receive Divine Blessings", desc: "Experience peace and protection with complete ritual photos and WhatsApp support." }
+              { step: "4", title: "Receive Divine Blessings", desc: "Experience authentic rituals with complete ceremonial photos and WhatsApp support." }
             ]).map((step, index) => (
               <div 
                 key={index} 

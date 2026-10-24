@@ -17,7 +17,7 @@ export default {
   },
   emailSanctum: {
     tag: "Sanctum Email",
-    desc: "For multi-day rituals, detailed astrological charts, and formal institutional inquiries.",
+    desc: "For multi-day rituals, custom ceremonial schedules, and formal institutional inquiries.",
     btnEmail: "Email Sanctum"
   },
   socialTag: "Sacred Video Archives & Community Channels",

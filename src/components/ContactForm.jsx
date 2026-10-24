@@ -1,18 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle, MessageSquare } from 'lucide-react';
 import contactContent from '../content/en/contact';
-import { leadService } from '../services/leadService';
+import { useLanguage } from '../context/LanguageContext';
+import { leadService, sendLeadNotification, openWhatsApp } from '../services/leadService';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
-export default function ContactForm() {
+export default function ContactForm({ initialTimezone = '' }) {
+  const { language } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     ritual: '',
-    timezone: '',
+    timezone: initialTimezone || '',
     notes: ''
   });
+
+  useEffect(() => {
+    if (initialTimezone) {
+      setFormData(prev => ({
+        ...prev,
+        timezone: initialTimezone
+      }));
+    }
+  }, [initialTimezone]);
 
   const { fields } = contactContent.formCard;
 
@@ -23,7 +34,7 @@ export default function ContactForm() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     trackGenerateLead({
@@ -46,7 +57,7 @@ export default function ContactForm() {
       notes: formData.notes
     });
 
-    const message = `Namaste VKVV Pandits!\n\n` +
+    const message = `Namaste VKVV Pandit!\n\n` +
       `My Name: ${formData.name}\n` +
       `Email: ${formData.email}\n` +
       `WhatsApp Phone: ${formData.phone}\n` +
@@ -65,14 +76,26 @@ export default function ContactForm() {
       transport_type: 'beacon'
     });
 
-    window.open(waUrl, '_blank');
+    // Send Web3Forms email notification (max 4 sec timeout)
+    await sendLeadNotification({
+      name: formData.name,
+      phone: formData.phone,
+      country: formData.timezone || 'Not Specified',
+      ritual: formData.ritual || 'Contact Form Inquiry',
+      preferredLanguage: language || 'en',
+      dateTime: new Date().toLocaleString(),
+      message: `Email: ${formData.email} | Notes/Dates: ${formData.notes || 'N/A'}`,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+    });
+
+    openWhatsApp(waUrl);
   };
 
   return (
     <form className="contact-form" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', '@media(max-width: 768px)': { gridTemplateColumns: '1fr' } }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
         {/* Name */}
-        <div className="form-group" style={{ margin: 0 }}>
+        <div className="form-group" style={{ margin: 0, minWidth: 0 }}>
           <label className="form-label" htmlFor="form-name" style={{ fontWeight: '600', color: 'var(--secondary)' }}>{fields.name.label}</label>
           <input
             id="form-name"
@@ -83,12 +106,12 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             required
-            style={{ width: '100%', padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
+            style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
           />
         </div>
 
         {/* Email */}
-        <div className="form-group" style={{ margin: 0 }}>
+        <div className="form-group" style={{ margin: 0, minWidth: 0 }}>
           <label className="form-label" htmlFor="form-email" style={{ fontWeight: '600', color: 'var(--secondary)' }}>{fields.email.label}</label>
           <input
             id="form-email"
@@ -99,14 +122,14 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             required
-            style={{ width: '100%', padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
+            style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
           />
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
         {/* Phone */}
-        <div className="form-group" style={{ margin: 0 }}>
+        <div className="form-group" style={{ margin: 0, minWidth: 0 }}>
           <label className="form-label" htmlFor="form-phone" style={{ fontWeight: '600', color: 'var(--secondary)' }}>{fields.phone.label}</label>
           <input
             id="form-phone"
@@ -117,12 +140,12 @@ export default function ContactForm() {
             value={formData.phone}
             onChange={handleChange}
             required
-            style={{ width: '100%', padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
+            style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
           />
         </div>
 
         {/* Timezone */}
-        <div className="form-group" style={{ margin: 0 }}>
+        <div className="form-group" style={{ margin: 0, minWidth: 0 }}>
           <label className="form-label" htmlFor="form-timezone" style={{ fontWeight: '600', color: 'var(--secondary)' }}>{fields.timezone.label}</label>
           <input
             id="form-timezone"
@@ -133,7 +156,7 @@ export default function ContactForm() {
             value={formData.timezone}
             onChange={handleChange}
             required
-            style={{ width: '100%', padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
+            style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.8rem', border: '1px solid #D1D5DB', borderRadius: '8px', fontSize: '0.95rem' }}
           />
         </div>
       </div>

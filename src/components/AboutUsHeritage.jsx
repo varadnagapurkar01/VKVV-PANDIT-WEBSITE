@@ -36,8 +36,8 @@ export default function AboutUsHeritage() {
           >
             <div className="heritage-image-frame">
               <img
-                src="/Photos/Own self/photo_2026-08-03_05-51-59.jpg"
-                alt="Acharya Ji studying Vedic scriptures and ritual Vidhi"
+                src="/Photos/Own self/photo_2026-08-03_05-51-45.jpg"
+                alt="VKVV Pandit in devotional dhyana and Vedic puja sanctuary"
                 className="heritage-master-image"
               />
               <div className="heritage-experience-badge">

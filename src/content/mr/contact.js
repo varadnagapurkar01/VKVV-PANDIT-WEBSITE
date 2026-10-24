@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: "गुरुजींशी बोला | VKVV Pandits",
-    description: "तुमच्या कुटुंबाच्या पूजेच्या गरजा, वेळेची उपलब्धता आणि थेट व्हिडिओ पूजा मार्गदर्शनाबाबत चर्चा करण्यासाठी VKVV Pandits शी संपर्क साधा. WhatsApp: +91 8600671512."
+    title: "गुरुजींशी बोला | VKVV Pandit",
+    description: "तुमच्या कुटुंबाच्या पूजेच्या गरजा, वेळेची उपलब्धता आणि थेट व्हिडिओ पूजा मार्गदर्शनाबाबत चर्चा करण्यासाठी VKVV Pandit शी संपर्क साधा. WhatsApp: +91 8600671512."
   },
   title: "आम्ही तुमच्या कुटुंबाच्या मदतीसाठी येथे आहोत",
   subtitle: "साहित्य, शुभ मुहूर्त किंवा थेट व्हिडिओ सेटअपबद्दल काही प्रश्न आहेत? आमच्याशी थेट बोला.",
@@ -10,7 +10,7 @@ export default {
     description: "त्वरित मार्गदर्शनासाठी, WhatsApp वर आमच्याशी चॅट करण्यासाठी खाली क्लिक करा. आम्ही सहसा तुमच्या पूजेच्या गरजांवर चर्चा करण्यासाठी काही मिनिटांत प्रतिसाद देतो.",
     phoneDisplay: "+91 8600671512",
     buttonText: "आता WhatsApp वर चॅट करा",
-    link: "https://wa.me/918600671512?text=Namaste%20VKVV%20Pandits%2C%20I%20would%20like%20to%20enquire%20about%20guiding%20our%20family%20ritual."
+    link: "https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit%2C%20I%20would%20like%20to%20enquire%20about%20guiding%20our%20family%20ritual."
   },
   formCard: {
     title: "पूजा मार्गदर्शनाची विनंती करा",

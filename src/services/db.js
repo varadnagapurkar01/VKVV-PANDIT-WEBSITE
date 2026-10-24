@@ -1,4 +1,4 @@
-// Client-side Database Service for VKVV Pandits using localStorage
+// Client-side Database Service for VKVV Pandit using localStorage
 import { trackGenerateLead } from './analytics';
 
 const STORAGE_KEYS = {

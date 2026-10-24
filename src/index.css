@@ -722,7 +722,14 @@ button {
 
   /* Clear space for fixed MobileBottomBar so content is never obscured */
   .site-wrapper {
-    padding-bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(85px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ══ Anti-Price-Flash Styling ══ */
+.price-detect-lock {
+  display: inline-block;
+  transition: opacity 0.15s ease-in;
+}
+
 

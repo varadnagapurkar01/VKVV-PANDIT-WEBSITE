@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: "Vedic Birthday Puja & Ayushya Homam | VKVV Pandits",
+    title: "Vedic Birthday Puja & Ayushya Homam | VKVV Pandit",
     description: "Celebrate birthdays with sacred Vedic blessings. Ayushya Homam, Nakshatra Shanti, Markandeya Puja, and personalized Gotra Sankalp for health and longevity."
   },
   comingSoonBadge: "🌟 Coming Soon • Special Feature",
@@ -14,22 +14,22 @@ export default {
     {
       icon: "🔥",
       title: "Ayushya Homam & Havana",
-      desc: "Sacred fire ritual dedicated to invoking long life, vitality, and freedom from ailments."
+      desc: "Sacred fire ritual dedicated to traditional Vedic prayers for well-being and positive life energy."
     },
     {
       icon: "⭐",
       title: "Janma Nakshatra Shanti",
-      desc: "Honoring the birth constellation and planetary deities for good fortune and peace."
+      desc: "Honoring the birth constellation according to traditional Vedic calendar customs."
     },
     {
       icon: "🪔",
       title: "Markandeya & Chiranjivi Puja",
-      desc: "Invocations of the seven immortals (Chiranjivis) for strength, resilience, and wisdom."
+      desc: "Traditional invocations of the seven Chiranjivis honoring family heritage and wisdom."
     },
     {
       icon: "📿",
-      title: "11 Ramraksha & Deepdaan",
-      desc: "Protective shield chanting and holy lamp lighting with personalized family blessings."
+      title: "11 Shri Ram Stotra & Deepdaan",
+      desc: "Devotional stotra recitation and holy lamp lighting with personalized family Gotra blessings."
     }
   ],
   whatsappText: "Namaste VKVV Pandit. I would like to pre-register / inquire about an upcoming Vedic Birthday Puja for our family member. Please share details."

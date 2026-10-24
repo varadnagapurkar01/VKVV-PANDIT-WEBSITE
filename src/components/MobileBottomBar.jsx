@@ -25,10 +25,10 @@ export default function MobileBottomBar({ onOpenGuide, isGuideOpen }) {
         <button
           onClick={onOpenGuide}
           className="bottom-bar-icon-btn"
-          aria-label="Ask Vedic AI Guide"
+          aria-label="Ask VKVV AI Guide"
         >
           <Sparkles size={18} className="gold-sparkle" />
-          <span>Vedic AI</span>
+          <span>VKVV AI</span>
         </button>
 
         {/* Primary High-Converting WhatsApp CTA Button */}

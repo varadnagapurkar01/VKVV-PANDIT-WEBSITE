@@ -102,7 +102,7 @@ export function NavChandiIcon({ className = "w-8 h-8", color = "#E05A2B" }) {
   );
 }
 
-// 🏡 Vastu Shanti — Sacred Havan Kund & Yantra Icon
+// 🏡 Vastu Shanti — Sacred Havan Kund & Mandala Icon
 export function VastuShantiIcon({ className = "w-8 h-8", color = "#D4AF37" }) {
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">

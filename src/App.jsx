@@ -11,11 +11,18 @@ import Contact from './pages/Contact';
 import Samagri from './pages/Samagri';
 import AnnualSeva from './pages/AnnualSeva';
 import Birthday from './pages/Birthday';
+import Diwali from './pages/Diwali';
+import Pricing from './pages/Pricing';
+import Terms from './pages/Terms';
+import Privacy from './pages/Privacy';
+import RefundPolicy from './pages/RefundPolicy';
+import HowItWorks from './pages/HowItWorks';
 import VKVVGuide from './components/VKVVGuide';
 import MobileBottomBar from './components/MobileBottomBar';
 import AdminDashboard from './components/AdminDashboard';
 import LanguageSelector from './components/LanguageSelector';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { PricingProvider } from './context/PricingContext';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -76,10 +83,20 @@ function AppContent() {
 
           {/* Legacy redirect for old Saptashati Path URL to Nav Chandi Pooja */}
           <Route path="/ritual/saptashati-path" element={<Navigate to="/ritual/nav-chandi-pooja" replace />} />
+          <Route path="/diwali" element={<Diwali />} />
+          <Route path="/diwali-lakshmi-puja" element={<Navigate to="/diwali" replace />} />
+          <Route path="/ritual/diwali-pooja" element={<Navigate to="/diwali" replace />} />
+          {/* Legacy redirect for old Ram Raksha URL to Ram Stotra */}
+          <Route path="/ritual/ram-raksha" element={<Navigate to="/ritual/ram-stotra" replace />} />
           <Route path="/ritual/:id" element={<RitualDetail />} />
 
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="*" element={<Home onOpenGuide={() => setIsGuideOpen(true)} />} />
         </Routes>
 
@@ -96,7 +113,7 @@ function AppContent() {
           <button
             onClick={() => setIsGuideOpen(true)}
             className="vkvv-ai-fab"
-            aria-label="Open VKVV Vedic AI Guide"
+            aria-label="Open VKVV AI Guide"
             title="Ask VKVV AI Guide"
           >
             <span className="vkvv-ai-fab-icon">✨</span>
@@ -124,7 +141,10 @@ export default function App() {
 
   return (
     <LanguageProvider initialLanguage={initialLanguage}>
-      <AppContent />
+      <PricingProvider>
+        <AppContent />
+      </PricingProvider>
     </LanguageProvider>
   );
 }
+

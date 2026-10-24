@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: "Pooja Samagri & Preparation Guide | VKVV Pandits",
+    title: "Pooja Samagri & Preparation Guide | VKVV Pandit",
     description: "Complete checklist of authentic Vedic Puja Samagri with everyday supermarket substitutes for NRI households."
   },
   header: {

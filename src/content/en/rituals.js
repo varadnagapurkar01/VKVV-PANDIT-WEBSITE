@@ -1,11 +1,11 @@
 export default {
   meta: {
-    title: "Sacred Milestones & Ritual Offerings | VKVV Pandits",
+    title: "Sacred Milestones & Ritual Offerings | VKVV Pandit",
     description: "Explore traditional Vedic rituals guided live via video call by authentic pandits. From Griha Pravesh to Satyanarayan, Vastu Shanti, Rudrabhishek, and Nav Chandi Pooja."
   },
   title: "Sacred Milestones",
   subtitle: "Authentic Vedic Vidhi tailored for your home, schedule, and life occasion",
-  whatsappEnquiryMessage: "Namaste VKVV Pandits! I would like to inquire about guiding our family through the {PujaName} ceremony.",
+  whatsappEnquiryMessage: "Namaste VKVV Pandit! I would like to inquire about guiding our family through the {PujaName} ceremony.",
   lifeEvents: [
     {
       id: "new-home",
@@ -21,14 +21,14 @@ export default {
       title: "Welcoming a child or a family milestone",
       subtitle: "Gratitude & Child Blessings",
       description: "Express heart-felt gratitude, seek health for mother and child, and invoke divine grace.",
-      recommendedIds: ["janmotsav", "shanti-paat", "ram-raksha", "hanuman-paat"]
+      recommendedIds: ["janmotsav", "shanti-paat", "ram-stotra", "hanuman-paat"]
     },
     {
       id: "new-job",
       icon: "💼",
       title: "Got a new job",
-      subtitle: "Removing Obstacles & Invoking Growth",
-      description: "Ensure your new career journey begins with auspicious blessings and success.",
+      subtitle: "Auspicious Beginnings & Traditional Guidance",
+      description: "Begin your new career journey with traditional prayers, Gotra Sankalpa, and sacred blessings.",
       recommendedIds: ["shanti-paat", "prdnya-vivardhan"]
     },
     {
@@ -41,15 +41,39 @@ export default {
     }
   ],
   items: {
+    // ---- DIWALI LAKSHMI PUJA ----
+    "diwali-lakshmi-puja": {
+      id: "diwali-lakshmi-puja",
+      title: "Diwali Lakshmi Pooja & Chopda Pujan",
+      imageUrl: "/ritule-photo/Diwali Pooja.png",
+      tagline: "Traditional Diwali worship for Mahalakshmi, Ganesh & Kuber.",
+      description: "Authentic Vedic Diwali Lakshmi Puja and Chopda Pujan conducted on Amavasya night with Shodashopachara Vidhi, Shri Suktam chanting, and family blessings for your household.",
+      hook: "Perform Diwali Lakshmi Puja and Chopda Pujan at home with pure Vedic Vidhi and live guidance.",
+      whatsRequired: "Lakshmi & Ganesh idols/photos, flowers, fruits, sweets (prasad), ghee diya, coins, new account books/notebook (for Chopda Pujan), kumkum, and akshata.",
+      whyNeeded: "Amavasya during Diwali is the traditional night to perform Lakshmi Puja, recite Shri Suktam, and sanctify account books with family participation.",
+      sessionFlow: "Live 1-on-1 HD video call where VKVV Pandit leads your family step-by-step through Deepa Pujan, Gauri-Ganesh Pujan, Lakshmi Avahana, 16 Upacharas, Shri Suktam, Chopda Pujan, and Maha Aarti."
+    },
+    "diwali-pooja": {
+      id: "diwali-pooja",
+      title: "Diwali Lakshmi Pooja & Chopda Pujan",
+      imageUrl: "/ritule-photo/Diwali Pooja.png",
+      tagline: "Traditional Diwali worship for Mahalakshmi, Ganesh & Kuber.",
+      description: "Authentic Vedic Diwali Lakshmi Puja and Chopda Pujan conducted on Amavasya night with Shodashopachara Vidhi, Shri Suktam chanting, and family blessings for your household.",
+      hook: "Perform Diwali Lakshmi Puja and Chopda Pujan at home with pure Vedic Vidhi and live guidance.",
+      whatsRequired: "Lakshmi & Ganesh idols/photos, flowers, fruits, sweets (prasad), ghee diya, coins, new account books/notebook (for Chopda Pujan), kumkum, and akshata.",
+      whyNeeded: "Amavasya during Diwali is the traditional night to perform Lakshmi Puja, recite Shri Suktam, and sanctify account books with family participation.",
+      sessionFlow: "Live 1-on-1 HD video call where VKVV Pandit leads your family step-by-step through Deepa Pujan, Gauri-Ganesh Pujan, Lakshmi Avahana, 16 Upacharas, Shri Suktam, Chopda Pujan, and Maha Aarti."
+    },
+
     // ---- MOVING TO A NEW HOME ----
     "vastu-shanti": {
       id: "vastu-shanti",
       title: "Vastu Shanti Puja",
       imageUrl: "/ritule-photo/Vastushanti.png",
-      tagline: "Purifying your new home with cosmic energy.",
-      description: "Aligning your living space with universal energies.",
-      hook: "Cleansing stagnant energy to bring peace into your household.",
-      whatsRequired: "Copper plate/bowl, coconut, akshata (rice), kumkum, flowers, ghee diya, and Vastu yantra image.",
+      tagline: "Traditional Vedic blessings for your new residence.",
+      description: "Aligning your living space with traditional Vedic rituals.",
+      hook: "Performing authentic Vastu Purusha pujan and sacred Griha Pravesh rituals.",
+      whatsRequired: "Copper plate/bowl, coconut, akshata (rice), kumkum, flowers, ghee diya, and Vastu mandala image.",
     },
     "satyanarayan": {
       id: "satyanarayan",
@@ -80,13 +104,13 @@ export default {
       hook: "Celebrating the birth of a child with joyous prayers.",
       whatsRequired: "New clothes, sweets, flowers, diya.",
     },
-    "ram-raksha": {
-      id: "ram-raksha",
-      title: "Ram Raksha Paat",
-      imageUrl: "/ritule-photo/Ram Raksha Path.png",
-      tagline: "Seeking the divine protection of Lord Rama.",
-      description: "Chanting the protective shield of Rama.",
-      hook: "Reciting the Ram Raksha stotra for ultimate protection.",
+    "ram-stotra": {
+      id: "ram-stotra",
+      title: "Shri Ram Stotra Paat",
+      imageUrl: "/ritule-photo/Ram Stotra Path.png",
+      tagline: "Devotional recitation of Shri Ram Stotra.",
+      description: "Chanting the sacred Ram Stotra in devotion to Lord Rama.",
+      hook: "Reciting the Ram Stotra with step-by-step Vedic guidance.",
       whatsRequired: "Lord Rama photo, diya, incense, flowers.",
     },
     "hanuman-paat": {
@@ -104,9 +128,9 @@ export default {
       id: "prdnya-vivardhan",
       title: "Prdnya Vivardhan Stotram Paat",
       imageUrl: "/ritule-photo/Pradnyvivardhan stotra .png",
-      tagline: "Enhancing wisdom and intellect.",
-      description: "Sacred chanting for intellectual growth and career success.",
-      hook: "Chanting for intellect and career advancement.",
+      tagline: "Devotional chanting for focus and wisdom.",
+      description: "Sacred chanting for learning focus and student dedication.",
+      hook: "Traditional recitation of Pradnya Vivardhan Stotra for students.",
       whatsRequired: "Saraswati photo, diya, yellow flowers.",
     },
 

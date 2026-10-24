@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { Sparkles, Calendar, MessageSquare, Flame, Star, Gift, CheckCircle2, HeartHandshake, ArrowRight, Clock } from 'lucide-react';
 import SacredContactSuite from '../components/SacredContactSuite';
 import { useLanguage } from '../context/LanguageContext';
-import { leadService } from '../services/leadService';
+import { leadService, sendLeadNotification, openWhatsApp } from '../services/leadService';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 export default function Birthday() {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
   const bday = content.birthday || {};
 
   const [formData, setFormData] = useState({
@@ -19,7 +19,7 @@ export default function Birthday() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const message = `Namaste VKVV Panditji. I would like to pre-register / inquire for a *Vedic Birthday Puja (जन्मोत्सव पूजा)*.\n\n👤 *Person's Name:* ${formData.name}\n🎂 *Birth Date:* ${formData.dob}\n📞 *WhatsApp:* ${formData.phone}\n👥 *Relation:* ${formData.relation}\n📝 *Special Wishes:* ${formData.notes || 'Ayushya Homam & Blessings'}\n\nPlease guide me on the upcoming availability and muhurat.`;
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
@@ -44,14 +44,24 @@ export default function Birthday() {
     leadService.addBooking({
       name: formData.name,
       ritual: 'Birthday / Janmotsav Puja (Pre-Registration)',
-      location: 'Online / Doorstep',
+      location: 'Online Live Video',
       notes: `DOB: ${formData.dob} | Relation: ${formData.relation} | Phone: ${formData.phone} | Notes: ${formData.notes}`
     });
     setSubmitted(true);
 
-    setTimeout(() => {
-      window.open(waUrl, '_blank');
-    }, 400);
+    // Send Web3Forms email notification (max 4 sec timeout)
+    await sendLeadNotification({
+      name: formData.name,
+      phone: formData.phone,
+      country: 'Not Specified',
+      ritual: 'Birthday / Janmotsav Puja',
+      preferredLanguage: language || 'en',
+      dateTime: formData.dob ? `DOB: ${formData.dob}` : new Date().toLocaleString(),
+      message: `DOB: ${formData.dob} | Relation: ${formData.relation} | Special Wishes: ${formData.notes || 'None'}`,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+    });
+
+    openWhatsApp(waUrl);
   };
 
   return (

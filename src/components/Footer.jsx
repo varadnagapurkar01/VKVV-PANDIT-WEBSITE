@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MessageCircle, ShieldCheck, Phone } from 'lucide-react';
+import { Mail, MessageCircle, ShieldCheck, Phone, MapPin, Clock, FileText } from 'lucide-react';
 import { MarigoldDivider } from './Motifs';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -16,40 +16,64 @@ export default function Footer({ onOpenAdmin }) {
           <MarigoldDivider className="mb-8" />
           
           <div className="footer-grid">
-            {/* Brand Information */}
+            {/* 1. Brand Information */}
             <div className="footer-brand-sec">
               <Link to="/" className="footer-logo">
                 <img 
                   src="/vkvv-logo.png" 
-                  alt="VKVV Pandits Logo" 
+                  alt="VKVV Pandit Logo" 
                   style={{ height: '58px', objectFit: 'contain', filter: 'drop-shadow(0 2px 10px rgba(212, 175, 55, 0.4))' }} 
                 />
               </Link>
               <p className="footer-tagline">
                 "Preserving authentic Vedic ritual Vidhi for NRI Hindu families worldwide. Perform sacred ceremonies at home with real live pandit guidance."
               </p>
-              <div className="footer-meta-trust">
-                <ShieldCheck size={18} className="trust-icon" />
-                <span>Vedic Authenticity, Patient Guidance &amp; Timezone Flexibility</span>
+              
+              <div style={{ marginTop: '1.25rem', fontSize: '0.82rem', color: 'rgba(255, 255, 255, 0.72)', lineHeight: '1.5' }}>
+                <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'flex-start', marginBottom: '0.4rem' }}>
+                  <MapPin size={15} color="#D4AF37" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span>
+                    <strong>Registered Sanctum:</strong> 5/26/11 Ajab Nagar, Kranti Chowk, Chhatrapati Sambhaji Nagar, Maharashtra, India
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+                  <Clock size={15} color="#D4AF37" style={{ flexShrink: 0 }} />
+                  <span>
+                    <strong>Hours:</strong> Daily 7:00 AM – 9:00 PM IST (Video sessions 24/7)
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* Navigation */}
+            {/* 2. Sacred Ceremonies */}
             <div className="footer-links-sec">
-              <h4>{navText.home ? "Quick Links" : "Sacred Guidance"}</h4>
+              <h4>{navText.home ? "Ritual Guidance" : "Sacred Guidance"}</h4>
               <ul>
                 <li><Link to="/">{navText.home}</Link></li>
-                <li><Link to="/navratri">{navText.navratriFestival || navText.ganeshFestival}</Link></li>
+                <li><Link to="/diwali">{navText.diwaliPuja || "Diwali Puja"}</Link></li>
+                <li><Link to="/navratri">Navratri Maha Utsav</Link></li>
                 <li><Link to="/annual-seva" style={{ color: '#F59E0B', fontWeight: 600 }}>✨ {navText.annualSeva || "Annual Vedic Seva"}</Link></li>
                 <li><Link to="/birthday">{navText.birthday || "Birthday Puja"}</Link></li>
-                <li><Link to="/about">{navText.ourTradition}</Link></li>
-                <li><Link to="/samagri">{navText.samagri}</Link></li>
-                <li><Link to="/catalog">{navText.milestones}</Link></li>
-                <li><Link to="/contact">{navText.speakPandit}</Link></li>
+                <li><Link to="/catalog">{navText.milestones || "Puja Catalog"}</Link></li>
+                <li><Link to="/samagri">{navText.samagri || "Samagri Checklist"}</Link></li>
               </ul>
             </div>
 
-            {/* Direct Contact */}
+            {/* 3. Trust & Compliance */}
+            <div className="footer-links-sec">
+              <h4>Trust &amp; Transparency</h4>
+              <ul>
+                <li><Link to="/how-it-works">How It Works (4 Steps)</Link></li>
+                <li><Link to="/pricing" style={{ color: '#F59E0B', fontWeight: 600 }}>Transparent Pricing</Link></li>
+                <li><Link to="/about">{navText.ourTradition || "About Our Lineage"}</Link></li>
+                <li><Link to="/contact">{navText.speakPandit || "Contact Us"}</Link></li>
+                <li><Link to="/terms">Terms &amp; Conditions</Link></li>
+                <li><Link to="/privacy">Privacy Policy</Link></li>
+                <li><Link to="/refund-policy">Refund &amp; Cancellation</Link></li>
+              </ul>
+            </div>
+
+            {/* 4. Direct Contact */}
             <div className="footer-contact-sec">
               <h4>Direct Pandit Contact</h4>
               <p className="footer-contact-desc" style={{ color: '#F59E0B', fontWeight: 600, fontSize: '0.85rem' }}>
@@ -72,12 +96,16 @@ export default function Footer({ onOpenAdmin }) {
                   <Phone size={16} style={{ color: '#25D366' }} />
                   <span>Call: +91 8600671512</span>
                 </a>
-                <div className="footer-contact-item" style={{ fontSize: '0.82rem', opacity: 0.85 }}>
-                  <span style={{ color: '#D4AF37' }}>Alternate number (if the above is unreachable): +91 94222 11645</span>
+                <div className="footer-contact-item" style={{ fontSize: '0.8rem', opacity: 0.85 }}>
+                  <span style={{ color: '#D4AF37' }}>Alternate: +91 94222 11645</span>
                 </div>
                 <div className="footer-contact-item">
                   <Mail size={16} className="mail-orange" />
                   <span>vkvvpandit@gmail.com</span>
+                </div>
+                <div className="footer-contact-item" style={{ fontSize: '0.8rem', opacity: 0.85 }}>
+                  <Mail size={14} style={{ color: '#D4AF37' }} />
+                  <span>varadnagapurkar01@gmail.com</span>
                 </div>
                 
                 {/* Social Quick Connect */}
@@ -96,14 +124,31 @@ export default function Footer({ onOpenAdmin }) {
             </div>
           </div>
 
+          {/* ── MANDATORY COMPLIANCE DISCLAIMER BANNER ── */}
+          <div className="footer-compliance-banner">
+            <p>
+              <strong>Disclaimer:</strong> Our sessions provide ritual guidance and education based on tradition. We do not guarantee any specific outcomes.
+            </p>
+          </div>
+
           <div className="footer-bottom">
             <div className="footer-bottom-flex">
               <p className="copyright">
-                &copy; {currentYear} VKVV Pandits. All rights reserved. •{' '}
-                <button onClick={onOpenAdmin} style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}>
-                  Admin Console (Shift+A)
-                </button>
+                &copy; {currentYear} Varad Nagapurkar (trading as VKVV Pandit). All rights reserved.
               </p>
+              
+              <div className="footer-legal-links">
+                <Link to="/terms">Terms</Link>
+                <span>•</span>
+                <Link to="/privacy">Privacy Policy</Link>
+                <span>•</span>
+                <Link to="/refund-policy">Refund Policy</Link>
+                <span>•</span>
+                <Link to="/pricing">Pricing</Link>
+                <span>•</span>
+                <Link to="/how-it-works">How It Works</Link>
+              </div>
+
               <p className="trust-badge">Serving Families in USA, UK, Canada, Australia &amp; Worldwide</p>
             </div>
           </div>
@@ -118,17 +163,17 @@ export default function Footer({ onOpenAdmin }) {
           }
           .footer-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1.5fr;
-            gap: 4rem;
-            margin-bottom: 3.5rem;
+            grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
           }
-          @media (max-width: 992px) {
+          @media (max-width: 1024px) {
             .footer-grid {
               grid-template-columns: 1fr 1fr;
               gap: 2.5rem;
             }
           }
-          @media (max-width: 768px) {
+          @media (max-width: 640px) {
             .footer-grid {
               grid-template-columns: 1fr;
               gap: 2.5rem;
@@ -140,29 +185,17 @@ export default function Footer({ onOpenAdmin }) {
           }
           .footer-tagline {
             color: rgba(255, 255, 255, 0.75);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             line-height: 1.6;
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.75rem;
             font-style: italic;
-          }
-          .footer-meta-trust {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #D4AF37;
-            font-size: 0.85rem;
-            font-weight: 500;
-          }
-          .trust-icon {
-            color: #D4AF37;
-            flex-shrink: 0;
           }
           .footer-links-sec h4,
           .footer-contact-sec h4 {
             color: #FFFDF5;
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-family: var(--font-heading);
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
           }
           .footer-links-sec ul {
             list-style: none;
@@ -170,11 +203,11 @@ export default function Footer({ onOpenAdmin }) {
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
+            gap: 0.55rem;
           }
           .footer-links-sec a {
             color: rgba(255, 255, 255, 0.75);
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             transition: color 0.2s;
             text-decoration: none;
           }
@@ -184,14 +217,14 @@ export default function Footer({ onOpenAdmin }) {
           .footer-contact-details {
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.75rem;
           }
           .footer-contact-item {
             display: flex;
             align-items: center;
             gap: 0.6rem;
             color: rgba(255, 255, 255, 0.85);
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             text-decoration: none;
           }
           .footer-contact-item:hover {
@@ -203,8 +236,25 @@ export default function Footer({ onOpenAdmin }) {
           .mail-orange {
             color: #EA580C;
           }
+          .footer-compliance-banner {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+          }
+          .footer-compliance-banner p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            line-height: 1.55;
+          }
+          .footer-compliance-banner strong {
+            color: #F59E0B;
+          }
           .footer-bottom {
-            padding-top: 2rem;
+            padding-top: 1.75rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
           }
           .footer-bottom-flex {
@@ -214,25 +264,44 @@ export default function Footer({ onOpenAdmin }) {
             flex-wrap: wrap;
             gap: 1rem;
           }
+          .footer-legal-links {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+          }
+          .footer-legal-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          }
+          .footer-legal-links a:hover {
+            color: #D4AF37;
+          }
+          .footer-legal-links span {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.75rem;
+          }
           .copyright {
             color: rgba(255, 255, 255, 0.6);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             margin: 0;
           }
           .trust-badge {
             color: #D4AF37;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 500;
             margin: 0;
           }
           @media (max-width: 768px) {
             .site-footer {
-              padding: 2.5rem 0 calc(2rem + 75px + env(safe-area-inset-bottom, 0px));
+              padding: 2.5rem 0 calc(2rem + 85px + env(safe-area-inset-bottom, 0px));
             }
             .footer-bottom-flex {
               flex-direction: column;
               text-align: center;
-              gap: 0.5rem;
+              gap: 0.75rem;
             }
           }
         `}</style>

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Sparkles, CheckCircle2, MessageSquare, ShieldCheck, HeartHandshake, Package, Calendar, ArrowRight, HelpCircle, ChevronDown, Award, BellRing, Gift, Star, PhoneCall, Shield, Flame } from 'lucide-react';
 import SacredContactSuite from '../components/SacredContactSuite';
 import { useLanguage } from '../context/LanguageContext';
-import { leadService } from '../services/leadService';
+import { leadService, sendLeadNotification, openWhatsApp } from '../services/leadService';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 export default function AnnualSeva() {
@@ -22,7 +22,7 @@ export default function AnnualSeva() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const message = `Namaste VKVV Panditji. I would like to enroll our family in the Annual Vedic Seva plan: *${formData.plan}*.\n\n👤 *Yajman Name:* ${formData.name}\n📞 *Phone:* ${formData.phone}\n📜 *Gotra:* ${formData.gotra || 'Not Known'}\n📍 *City / Address:* ${formData.city}\n📝 *Family Details:* ${formData.notes || 'None'}\n\nPlease guide me with the enrollment process.`;
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
@@ -53,9 +53,19 @@ export default function AnnualSeva() {
     });
     setSubmitted(true);
 
-    setTimeout(() => {
-      window.open(waUrl, '_blank');
-    }, 400);
+    // Send Web3Forms email notification (max 4 sec timeout)
+    await sendLeadNotification({
+      name: formData.name,
+      phone: formData.phone,
+      country: formData.city || 'Not Specified',
+      ritual: `Annual Seva: ${formData.plan}`,
+      preferredLanguage: language || 'en',
+      dateTime: new Date().toLocaleString(),
+      message: `Plan: ${formData.plan} | Gotra: ${formData.gotra || 'Not Known'} | City / Address: ${formData.city} | Family Details: ${formData.notes || 'None'}`,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+    });
+
+    openWhatsApp(waUrl);
   };
 
   const hero = seva.hero || {};
@@ -64,49 +74,49 @@ export default function AnnualSeva() {
   const steps = seva.howItWorks?.steps || [];
   const faqs = seva.faq?.items || [];
 
-  // High-converting Prasad Box Items
+  // Annual Vedic Seva Features
   const prasadItems = language === 'mr' ? [
-    { icon: "🪙", title: "सिद्ध श्री यंत्र / रक्षा नाणे", desc: "घरात सुख, समृद्धी आणि वास्तुदोष निवारणासाठी" },
-    { icon: "📿", title: "सिद्ध रक्षासूत्र व भस्म", desc: "१२ महिन्यांच्या सलग रुद्राभिषेकातून अभिमंत्रित" },
-    { icon: "🌺", title: "पवित्र कुंकुम व चंदन", desc: "देवी सप्तशती व गणपती पूजेचा पावन प्रसाद" },
-    { icon: "📜", title: "सगोत्र वैदिक आशीर्वचन पत्र", desc: "कुटुंबातील सर्व सदस्यांच्या नावे गुरुजींचे विशेष पत्र" }
+    { icon: "📜", title: "सगोत्र वैदिक संकल्प", desc: "कुटुंबातील सर्व सदस्यांच्या नावे दरमहा शास्त्रोक्त संकल्प" },
+    { icon: "🪔", title: "थेट पूजा मार्गदर्शन", desc: "लाईव्ह व्हिडिओ व सुलभ देवघर मांडणी मार्गदर्शन" },
+    { icon: "📋", title: "स्थानिक साहित्य यादी", desc: "स्थानिक बाजारपेठेत सहज उपलब्ध पूजा तयारी चेकलिस्ट" },
+    { icon: "🙏", title: "सगोत्र वैदिक आशीर्वचन", desc: "कुटुंबातील सर्व सदस्यांच्या नावे गुरुजींचे विशेष आशीर्वचन" }
   ] : language === 'hi' ? [
-    { icon: "🪙", title: "सिद्ध श्री यंत्र / रक्षा सिक्का", desc: "घर में सुख, समृद्धि और वास्तु शांति हेतु" },
-    { icon: "📿", title: "सिद्ध रक्षासूत्र व भस्म", desc: "१२ माह के निरंतर रुद्राभिषेक से अभिमंत्रित" },
-    { icon: "🌺", title: "पवित्र कुमकुम व चंदन", desc: "देवी सप्तशती व गणपति पूजा का पावन प्रसाद" },
-    { icon: "📜", title: "सगोत्र वैदिक आशीर्वचन पत्र", desc: "परिवार के सभी सदस्यों के नाम से आचार्य जी का विशेष पत्र" }
+    { icon: "📜", title: "सगोत्र वैदिक संकल्प", desc: "परिवार के सभी सदस्यों के नाम से प्रतिमाह विधिवत संकल्प" },
+    { icon: "🪔", title: "लाइव पूजा मार्गदर्शन", desc: "लाइव वीडियो व आसान पूजा वेदी तैयारी मार्गदर्शन" },
+    { icon: "📋", title: "स्थानिक सामग्री सूची", desc: "आसानी से मिलने वाली सामग्री की तैयारी चेकलिस्ट" },
+    { icon: "🙏", title: "सगोत्र वैदिक आशीर्वचन", desc: "परिवार के सभी सदस्यों के नाम से आचार्य जी का आशीर्वचन" }
   ] : [
-    { icon: "🪙", title: "Siddha Shri Yantra / Coin", desc: "Energized for family prosperity, peace and positive energy" },
-    { icon: "📿", title: "Sanctified Raksha Sutra & Bhasma", desc: "Consecrated during 12 months of sacred Rudrabhishek" },
-    { icon: "🌺", title: "Holy Kumkum & Sandalwood", desc: "Blessed from monthly Devi Saptashati & Ganpati rituals" },
-    { icon: "📜", title: "Vedic Gotra Ashirvachan Letter", desc: "Personal blessing certificate with your family's Gotra" }
+    { icon: "📜", title: "Personalized Gotra Sankalpa", desc: "Sacred monthly invocation with your family's exact names and Gotra" },
+    { icon: "🪔", title: "Live Guided Ritual Session", desc: "Step-by-step altar setup and interactive video guidance" },
+    { icon: "📋", title: "Pantry-Friendly Prep Checklist", desc: "Simple supermarket substitute list provided days before each puja" },
+    { icon: "🙏", title: "Vedic Gotra Ashirvachan", desc: "Personal blessing and spiritual guidance for your entire family" }
   ];
 
   // 12-Month Divine Cycle
   const monthlyCycle = language === 'mr' ? [
     { month: "महिना १", title: "श्री गणपती अभिषेक", desc: "विघ्नहर्त्यांचा अभिषेक व कौटुंबिक संकल्प" },
-    { month: "महिना २", title: "पावन रुद्राभिषेक", desc: "महादेवांचा अभिषेक आरोग्य व शांतीसाठी" },
-    { month: "महिना ३", title: "११ रामरक्षा पाठ", desc: "सर्व संकटांपासून संरक्षण कवच" },
-    { month: "महिना ४", title: "मारुती अभिषेक", desc: "नकारात्मकतेचा नाश व शक्ती प्राप्ती" },
+    { month: "महिना २", title: "पावन रुद्राभिषेक", desc: "महादेवांचा अभिषेक व शांती प्रार्थना" },
+    { month: "महिना ३", title: "११ श्रीराम स्तोत्र पाठ", desc: "पारंपरिक श्रीराम स्तोत्र पठण व प्रार्थना" },
+    { month: "महिना ४", title: "मारुती अभिषेक", desc: "हनुमान चालीसा पाठ व मारुती अभिषेक" },
     { month: "महिना ५", title: "देवी सप्तशती पाठ", desc: "कुटुंबाच्या सुख-समृद्धीसाठी पाठ" },
     { month: "महिना ६-११", title: "अविरत मासिक अभिषेक", desc: "प्रत्येक महिन्याला सगोत्र संकल्प व विधी" },
-    { month: "महिना १२", title: "वार्षिक प्रसाद पेटी", desc: "सिद्ध महाप्रसाद बॉक्स थेट तुमच्या घरी" }
+    { month: "महिना १२", title: "वार्षिक सेवा सांगता", desc: "विशेष सांगता प्रार्थना व पारिवारिक आशीर्वाद" }
   ] : language === 'hi' ? [
     { month: "माह १", title: "श्री गणपति अभिषेक", desc: "विघ्नहर्ता का अभिषेक व पारिवारिक संकल्प" },
-    { month: "माह २", title: "पावन रुद्राभिषेक", desc: "महादेव का अभिषेक आरोग्य व शांति हेतु" },
-    { month: "माह ३", title: "११ रामरक्षा पाठ", desc: "समस्त संकटों से सुरक्षा कवच" },
-    { month: "माह ४", title: "मारुति अभिषेक", desc: "नकारात्मकता का नाश व शक्ति प्राप्ति" },
+    { month: "माह २", title: "पावन रुद्राभिषेक", desc: "महादेव का अभिषेक व शांति प्रार्थना" },
+    { month: "माह ३", title: "११ श्रीराम स्तोत्र पाठ", desc: "पारंपरिक श्रीराम स्तोत्र पाठ व मंगल प्रार्थना" },
+    { month: "माह ४", title: "मारुति अभिषेक", desc: "हनुमान चालीसा पाठ व मारुति अभिषेक" },
     { month: "माह ५", title: "देवी सप्तशती पाठ", desc: "परिवार की सुख-समृद्धि हेतु पाठ" },
     { month: "माह ६-११", title: "निरंतर मासिक अभिषेक", desc: "प्रतिमाह सगोत्र संकल्प व अनुष्ठान" },
-    { month: "माह १२", title: "वार्षिक प्रसाद पेटी", desc: "सिद्ध महाप्रसाद बॉक्स सीधे आपके द्वार" }
+    { month: "माह १२", title: "वार्षिक सेवा पूर्णता", desc: "विशेष पूर्णाहूति प्रार्थना व पारिवारिक आशीर्वाद" }
   ] : [
-    { month: "Month 1", title: "Shri Ganpati Abhishek", desc: "Obstacle removal & Gotra Sankalpa" },
-    { month: "Month 2", title: "Shiva Rudrabhishek", desc: "Vitality, peace and divine health" },
-    { month: "Month 3", title: "11 Ram Raksha Stotra", desc: "Protective spiritual shield" },
-    { month: "Month 4", title: "Maruti Abhishek", desc: "Strength and overcoming fears" },
-    { month: "Month 5", title: "Devi Saptashati Path", desc: "Prosperity and divine protection" },
+    { month: "Month 1", title: "Shri Ganpati Abhishek", desc: "Auspicious invocation & Gotra Sankalpa" },
+    { month: "Month 2", title: "Shiva Rudrabhishek", desc: "Vitality, peace and sacred chants" },
+    { month: "Month 3", title: "11 Shri Ram Stotra", desc: "Classical devotional chanting session" },
+    { month: "Month 4", title: "Maruti Abhishek", desc: "Devotional Hanuman Chalisa & abhishek" },
+    { month: "Month 5", title: "Devi Saptashati Path", desc: "Devi worship and traditional chanting" },
     { month: "Month 6-11", title: "Continuous Seva", desc: "Monthly abhishek & video updates" },
-    { month: "Month 12", title: "Grand Blessing Kit", desc: "Doorstep delivery of sacred Prasad box" }
+    { month: "Month 12", title: "Annual Seva Consecration", desc: "Annual concluding prayer and family blessings" }
   ];
 
   return (
@@ -153,7 +163,7 @@ export default function AnnualSeva() {
                   textShadow: '0 4px 20px rgba(0,0,0,0.5)'
                 }}
               >
-                {hero.title || "Year-Round Spiritual Protection & Blessings for Your Entire Family"}
+                {hero.title || "Year-Round Vedic Guidance & Rituals for Your Entire Family"}
               </motion.h1>
 
               <motion.p
@@ -296,27 +306,27 @@ export default function AnnualSeva() {
         </div>
       </section>
 
-      {/* ── 3. WHAT'S IN THE ANNUAL BLESSING BOX (CONVERSION BOOSTER) ── */}
+      {/* ── 3. ANNUAL SEVA INCLUSIONS & FEATURES ── */}
       <section style={{ padding: '5rem 0', background: 'radial-gradient(ellipse at center, #261108 0%, #160A04 100%)', color: '#FFFDF5', borderBottom: '1px solid rgba(212,175,55,0.3)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3rem' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#F59E0B', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', marginBottom: '0.6rem' }}>
               <Gift size={16} />
-              <span>{language === 'mr' ? "वार्षिक महाप्रसाद पेटी" : language === 'hi' ? "वार्षिक महाप्रसाद पेटी" : "Annual Doorstep Delivery"}</span>
+              <span>{language === 'mr' ? "वार्षिक सेवा वैशिष्ट्ये" : language === 'hi' ? "वार्षिक सेवा विशेषताएं" : "Annual Seva Inclusions"}</span>
             </div>
             <h2 style={{ fontSize: 'clamp(1.9rem, 3.2vw, 2.7rem)', color: '#FFFDF5', fontFamily: 'var(--font-heading)', marginBottom: '0.85rem' }}>
-              {language === 'mr' ? "प्रसाद पेटीत तुमच्या घरी काय पाठवले जाईल?" : language === 'hi' ? "प्रसाद पेटी में आपके घर क्या भेजा जाएगा?" : "What You Receive in the Annual Consecrated Blessing Box"}
+              {language === 'mr' ? "वार्षिक सेवेमध्ये काय समाविष्ट आहे?" : language === 'hi' ? "वार्षिक सेवा में क्या शामिल है?" : "What Is Included in Your Annual Seva"}
             </h2>
             <p style={{ fontSize: '1.02rem', color: 'rgba(255,255,255,0.82)', lineHeight: '1.7' }}>
-              {language === 'mr' ? "वर्षभर होणाऱ्या १२ मासिक विधींमधून अभिमंत्रित केलेल्या अत्यंत पवित्र आणि सिद्ध वस्तू वर्षातून एकदा तुमच्या घरपोच पाठवल्या जातात." : language === 'hi' ? "वर्षभर होने वाले १२ मासिक अनुष्ठानों से अभिमंत्रित अत्यंत पावन सिद्ध वस्तुएं साल में एक बार आपके घर भेजी जाती हैं।" : "Consecrated items energized through twelve months of continuous Vedic Abhishek and chanting, dispatched securely to your home address."}
+              {language === 'mr' ? "वर्षभर होणाऱ्या १२ मासिक विधींमध्ये आपल्या कुटुंबासाठी सगोत्र संकल्प, थेट लाईव्ह दर्शन आणि विधी तयारी मार्गदर्शिका समाविष्ट आहे." : language === 'hi' ? "वर्षभर होने वाले १२ मासिक अनुष्ठानों में आपके परिवार के लिए सगोत्र संकल्प, लाइव दर्शन और पूजा तैयारी मार्गदर्शिका शामिल है।" : "Complete spiritual guidance across twelve months of Vedic rituals, including personalized Gotra Sankalp, live session access, and prep checklists."}
             </p>
           </div>
 
-          {/* Master Blessing Box Showcase Image */}
+          {/* Master Seva Showcase Image */}
           <div style={{ maxWidth: '860px', margin: '0 auto 3rem', borderRadius: '24px', overflow: 'hidden', border: '2px solid rgba(245,158,11,0.5)', boxShadow: '0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(245,158,11,0.18)' }}>
             <img 
               src="/Photos/annual_vedic_prasad_kit.jpg" 
-              alt="Consecrated Annual Vedic Prasad Kit with Shri Yantra and Vibhuti"
+              alt="Annual Vedic Ritual and Chanting Guidance"
               style={{ width: '100%', maxHeight: '420px', objectFit: 'cover', display: 'block' }}
             />
           </div>
@@ -362,7 +372,7 @@ export default function AnnualSeva() {
               {seva.plansSection?.title || "Choose Your Family's Annual Seva Plan"}
             </h2>
             <p style={{ fontSize: '1.05rem', color: '#6B4C2A', lineHeight: '1.7', maxWidth: '640px', margin: '0 auto' }}>
-              {seva.plansSection?.subtitle || "Select the spiritual offering that best resonates with your family's aspirations. All plans include personal Gotra Sankalp and annual Prasad delivery."}
+              {seva.plansSection?.subtitle || "Select the spiritual offering that best resonates with your family's aspirations. All plans include personal Gotra Sankalp and live ritual guidance."}
             </p>
           </div>
 
@@ -374,7 +384,7 @@ export default function AnnualSeva() {
               const planImg = plan.id === 'abhishek' 
                 ? '/ritule-photo/Mahashiv Ratri.png'
                 : plan.id === 'path'
-                ? '/ritule-photo/Ram Raksha Path.png'
+                ? '/ritule-photo/Ram Stotra Path.png'
                 : '/ritule-photo/Navchandi.png';
 
               return (
@@ -686,7 +696,7 @@ export default function AnnualSeva() {
                     type="text"
                     value={formData.city}
                     onChange={e => setFormData({ ...formData, city: e.target.value })}
-                    placeholder="e.g. Pune, India / New Jersey, USA"
+                    placeholder="e.g. Mumbai, India / New Jersey, USA"
                     style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.92rem', outline: 'none' }}
                   />
                 </div>
@@ -701,9 +711,9 @@ export default function AnnualSeva() {
                   onChange={e => setFormData({ ...formData, plan: e.target.value })}
                   style={{ width: '100%', padding: '0.85rem 1rem', background: '#231109', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.92rem', outline: 'none' }}
                 >
-                  <option value="Sampoorna Kul-Kalyan Maha Seva">⭐ Sampoorna Kul-Kalyan Maha Seva (All-in-One + Prasad Box)</option>
+                  <option value="Sampoorna Kul-Kalyan Maha Seva">⭐ Sampoorna Kul-Kalyan Maha Seva (All-in-One Annual Seva)</option>
                   <option value="Shiva-Ganesh Kripa Seva">🚩 Shiva-Ganesh Kripa Seva (Monthly Abhishek)</option>
-                  <option value="Raksha & Arogya Seva">📿 Raksha & Arogya Seva (Monthly Path & Stotra)</option>
+                  <option value="Stotra & Arogya Seva">📿 Stotra & Arogya Seva (Monthly Path & Stotra)</option>
                 </select>
               </div>
 

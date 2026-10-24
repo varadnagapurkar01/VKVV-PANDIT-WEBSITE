@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: "Ganesh Utsav Live Puja Guidance | VKVV Pandits",
+    title: "Ganesh Utsav Live Puja Guidance | VKVV Pandit",
     description: "Celebrate Ganesh Chaturthi with live video guidance from authentic Vedic pandits. Sthapana and Shodashopachara Vidhi for families in USA, UK, Canada, Australia & worldwide."
   },
   hero: {

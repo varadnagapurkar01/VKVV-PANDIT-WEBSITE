@@ -85,7 +85,23 @@ export function trackGenerateLead(customParams = {}) {
     event_category: 'conversion',
     event_label: customParams.ritual_name || customParams.link_text || customParams.form_name || 'Booking Lead',
     lead_type: customParams.lead_type || 'booking_submission',
-    currency: 'INR',
+    ...(customParams.currency ? { currency: customParams.currency } : {}),
+    ...customParams
+  });
+}
+
+/**
+ * Custom Event: timezone_convert
+ * Fires whenever a user converts/calculates a puja time across time zones.
+ */
+export function trackTimezoneConvert(customParams = {}) {
+  trackEvent('timezone_convert', {
+    event_category: 'engagement',
+    event_label: `${customParams.city || 'Unknown'} - ${customParams.mode || 'convert'}`,
+    target_city: customParams.city || '',
+    target_timezone: customParams.timezone || '',
+    conversion_mode: customParams.mode || '',
+    ritual_name: customParams.ritual_name || '',
     ...customParams
   });
 }

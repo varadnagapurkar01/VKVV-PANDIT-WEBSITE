@@ -12,8 +12,12 @@ import {
 } from './RitualIcons';
 import { MarigoldDivider } from './Motifs';
 import SacredContactSuite from './SacredContactSuite';
+import PujaTimeConverter from './PujaTimeConverter';
 import { useLanguage } from '../context/LanguageContext';
+import { usePricing } from '../context/PricingContext';
 import { db } from '../services/db';
+
+import { sendLeadNotification, openWhatsApp } from '../services/leadService';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 const renderRitualIcon = (id) => {
@@ -31,13 +35,21 @@ const renderRitualIcon = (id) => {
 
 export default function RitualPageTemplate({ ritual }) {
   const { language } = useLanguage();
-  const whatsappUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandits%2C%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(ritual.title)}%20ceremony.`;
+  const { countryData } = usePricing();
+  const whatsappUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(ritual.title)}%20ceremony%20(${countryData.name}%20-%20${countryData.displayPrice}).`;
+
+  const sessionGuideLabels = {
+    en: 'One live video-guided session, guided by VKVV Pandit',
+    mr: 'VKVV पंडित यांच्या थेट मार्गदर्शनाखाली १ सत्र',
+    hi: 'VKVV पंडित के लाइव मार्गदर्शन में १ सत्र'
+  };
+  const sessionGuideLabel = sessionGuideLabels[language] || sessionGuideLabels.en;
 
   const [bookingName, setBookingName] = useState('');
   const [bookingTimezone, setBookingTimezone] = useState('');
   const [bookingSaved, setBookingSaved] = useState(false);
 
-  const handleBookingSubmit = (e) => {
+  const handleBookingSubmit = async (e) => {
     e.preventDefault();
     trackGenerateLead({
       lead_type: 'booking_form_submission',
@@ -62,7 +74,19 @@ export default function RitualPageTemplate({ ritual }) {
       transport_type: 'beacon'
     });
 
-    window.open(whatsappUrl, '_blank');
+    // Send Web3Forms email notification (max 4 sec timeout)
+    await sendLeadNotification({
+      name: bookingName || 'Ritual Visitor',
+      phone: 'Provided on WhatsApp',
+      country: bookingTimezone || 'Not Specified',
+      ritual: ritual.title,
+      preferredLanguage: language || 'en',
+      dateTime: new Date().toLocaleString(),
+      message: `Direct inquiry for ${ritual.title} from country/timezone: ${bookingTimezone || 'Not specified'}`,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+    });
+
+    openWhatsApp(whatsappUrl);
   };
 
   const t = {
@@ -140,6 +164,12 @@ export default function RitualPageTemplate({ ritual }) {
         </div>
       </section>
 
+      {/* Puja Time Zone Converter */}
+      <PujaTimeConverter 
+        ritualName={ritual.title}
+        onSelectLocation={(locStr) => setBookingTimezone(locStr)}
+      />
+
       {/* Core details layout */}
       <section className="ritual-body section-padding" style={{ background: '#FAF6F0' }}>
         <div className="container ritual-body-grid">
@@ -191,9 +221,32 @@ export default function RitualPageTemplate({ ritual }) {
               <h3 style={{ fontSize: '1.4rem', color: '#FFFDF5', fontFamily: 'var(--font-heading)', marginBottom: '0.5rem' }}>
                 {t.bookTitle}
               </h3>
-              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.92rem', marginBottom: '1.5rem', lineHeight: '1.55' }}>
+              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.92rem', marginBottom: '1.25rem', lineHeight: '1.55' }}>
                 {t.bookSub}
               </p>
+
+              {/* Warm Regional Pricing Indicator */}
+              <div 
+                style={{ 
+                  background: 'rgba(212,175,55,0.12)', 
+                  border: '1px solid rgba(212,175,55,0.3)', 
+                  borderRadius: '12px', 
+                  padding: '0.9rem 1rem', 
+                  marginBottom: '1.25rem' 
+                }}
+              >
+                <div style={{ fontSize: '0.8rem', color: '#FCD34D', fontWeight: '700', marginBottom: '0.35rem' }}>
+                  {sessionGuideLabel}
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span className="price-detect-lock" style={{ fontSize: '1.4rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)' }}>
+                    {countryData.displayPrice}
+                  </span>
+                  <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)' }}>
+                    / session ({countryData.name})
+                  </span>
+                </div>
+              </div>
               
               <form onSubmit={handleBookingSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem', background: 'rgba(255,255,255,0.05)', padding: '1.5rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>

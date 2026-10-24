@@ -84,7 +84,7 @@ export default function ReelShortsSection({ title = "Watch Before You Book", sub
         }}>
           <div style={{ maxWidth: '520px' }}>
             <h3 style={{ fontSize: '1.25rem', color: '#FFFDF5', fontFamily: 'var(--font-heading)', margin: 0, marginBottom: '0.3rem' }}>
-              Connect with VKVV Pandits Directly
+              Connect with VKVV Pandit Directly
             </h3>
             <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.8)', margin: 0 }}>
               Join thousands of Hindu families receiving daily Vedic shlokas, festival muhurat alerts, and live puja highlights.

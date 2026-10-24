@@ -18,7 +18,7 @@ const ritualVisuals = {
   },
   'vastu-shanti': {
     img: "/Photos/Vastushanti/photo_2026-08-03_05-51-19.jpg",
-    deityBadge: "Vastu Yantra & Agni"
+    deityBadge: "Vastu Purusha & Agni"
   },
   'satyanarayan': {
     img: "/Photos/Vastushanti/photo_2026-08-03_05-52-36.jpg",

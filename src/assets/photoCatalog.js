@@ -1,4 +1,4 @@
-// Comprehensive & Dynamic Photo Asset Catalog for VKVV Pandits
+// Comprehensive & Dynamic Photo Asset Catalog for VKVV Pandit
 // Automatically indexes and categorizes authentic ceremony photos from /Photos
 
 export const photoCategories = [
@@ -78,7 +78,7 @@ export const allPhotoAssets = [
     id: 'vs-8',
     src: '/Photos/Vastushanti/photo_2026-08-03_05-53-04.jpg',
     category: 'vastushanti',
-    title: 'Family Ashirwad & Raksha Sutra',
+    title: 'Family Ashirwad & Vedic Blessings',
     location: 'Vedic Tradition',
     aspect: 'landscape',
     featured: false
@@ -136,10 +136,10 @@ export const allPhotoAssets = [
     id: 'st-1',
     src: '/Photos/Satkar/Kishorji Vyas 1.jpg',
     category: 'satkar',
-    title: 'Acharya Kishorji Vyas & Vedic Lineage',
-    location: 'Pujya Acharya Recognition',
+    title: 'VKVV Pandit Vedic Lineage at Spiritual Sabha',
+    location: 'Vedic Honor & Sabha',
     aspect: 'portrait',
-    featured: true
+    featured: false
   },
   {
     id: 'st-2',
@@ -148,7 +148,7 @@ export const allPhotoAssets = [
     title: 'Spiritual Felicitation & Shawl Offering',
     location: 'Community Ceremony',
     aspect: 'landscape',
-    featured: false
+    featured: true
   },
   {
     id: 'st-3',

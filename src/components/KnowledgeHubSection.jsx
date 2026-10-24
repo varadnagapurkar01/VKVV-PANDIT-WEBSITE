@@ -23,7 +23,7 @@ const knowledgeTopics = [
     videoId: 'vid-vastu-shanti',
     description: 'Before moving into a new residence, Vastu Purusha Mandal Sthapana and Agni Homa harmonize the 5 natural elements (Pancha Bhoota) to dispel stagnant construction energy.',
     keyTakeaways: [
-      'Cleanses leftover energy from previous occupants or construction',
+      'Sanctifies the living space with traditional Vedic chants',
       'Invokes Lord Vastu Purusha and 9 planetary deities for peace',
       'Provides sacred copper Kalash placement'
     ]
@@ -33,7 +33,7 @@ const knowledgeTopics = [
     title: 'Ganesh Festival Sthapana Vidhi',
     subtitle: 'Welcoming & Honoring Lord Ganesha',
     videoId: 'vid-ganesh-invitation',
-    description: 'Ganesha Sthapana brings the remover of obstacles into your household. Reciting Atharva Shirsha 21 times bestows intellect, career success, and family joy.',
+    description: 'Ganesha Sthapana invokes the sacred presence of Lord Ganesha in your household. Reciting Atharva Shirsha 21 times is a revered tradition celebrating wisdom and devotion.',
     keyTakeaways: [
       'Live video guidance for Pranpratishtha & Murti Sthapana',
       '21 Durva grass and Modak Archana offerings',
@@ -45,11 +45,11 @@ const knowledgeTopics = [
     title: 'Significance of Maha Rudrabhishek',
     subtitle: 'Health, Peace & Lord Shiva’s Grace',
     videoId: 'vid-rudrabhishek',
-    description: 'Bathing the Shiva Lingam with milk, honey, ghee, and bilva leaves while chanting Laghurudra mantras destroys negative omens and brings inner tranquility.',
+    description: 'Bathing the Shiva Lingam with milk, honey, ghee, and bilva leaves while chanting Laghurudra mantras is a sacred tradition fostering inner tranquility and devotion.',
     keyTakeaways: [
-      'Bestows mental clarity, health, and spiritual protection',
+      'Deeply meditative Vedic chanting session for inner peace',
       'Chanted by hereditary Brahmins with Sanskrit phonetics',
-      'Ideal for birthdays, planetary dosha, and health prayers'
+      'Ideal for birthdays, family milestones, and auspicious observances'
     ]
   }
 ];

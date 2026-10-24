@@ -10,6 +10,7 @@ import enGallery from './en/gallery.js';
 import enContactSuite from './en/contactSuite.js';
 import enAnnualSeva from './en/annualSeva.js';
 import enBirthday from './en/birthday.js';
+import enDiwali from './en/diwali.js';
 
 import hiHome from './hi/home.js';
 import hiGanpati from './hi/ganpati.js';
@@ -23,6 +24,7 @@ import hiGallery from './hi/gallery.js';
 import hiContactSuite from './hi/contactSuite.js';
 import hiAnnualSeva from './hi/annualSeva.js';
 import hiBirthday from './hi/birthday.js';
+import hiDiwali from './hi/diwali.js';
 
 import mrHome from './mr/home.js';
 import mrGanpati from './mr/ganpati.js';
@@ -36,6 +38,7 @@ import mrGallery from './mr/gallery.js';
 import mrContactSuite from './mr/contactSuite.js';
 import mrAnnualSeva from './mr/annualSeva.js';
 import mrBirthday from './mr/birthday.js';
+import mrDiwali from './mr/diwali.js';
 
 export const languages = [
   { code: 'en', label: 'English', active: true },
@@ -47,6 +50,7 @@ export const getContent = (lang = 'en') => {
   if (lang === 'hi') {
     return {
       home: hiHome,
+      diwali: hiDiwali,
       navratri: hiNavratri,
       ganpati: hiGanpati,
       rituals: hiRituals,
@@ -63,6 +67,7 @@ export const getContent = (lang = 'en') => {
   if (lang === 'mr') {
     return {
       home: mrHome,
+      diwali: mrDiwali,
       navratri: mrNavratri,
       ganpati: mrGanpati,
       rituals: mrRituals,
@@ -78,6 +83,7 @@ export const getContent = (lang = 'en') => {
   }
   return {
     home: enHome,
+    diwali: enDiwali,
     navratri: enNavratri,
     ganpati: enGanpati,
     rituals: enRituals,

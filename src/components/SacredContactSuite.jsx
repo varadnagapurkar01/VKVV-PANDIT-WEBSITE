@@ -99,29 +99,6 @@ export default function SacredContactSuite() {
             </div>
           </motion.div>
 
-          {/* Card 2: Direct Phone Support */}
-          <motion.div 
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="contact-suite-card"
-          >
-            <div className="card-icon-halo phone-halo">
-              <Phone size={24} />
-            </div>
-            <span className="contact-role-tag">{cs.secondaryLine?.tag || "Direct Phone Support"}</span>
-            <h3 className="contact-number-display">+91 8600671512</h3>
-            <p className="contact-card-desc">
-              {cs.secondaryLine?.desc || "Speak directly with our Vedic Acharyas for immediate ritual queries and Muhurat guidance."}
-            </p>
-            <div className="card-action-btns">
-              <a href="tel:+918600671512" className="suite-btn-call full-width">
-                <Phone size={15} />
-                <span>{cs.secondaryLine?.btnCall || "Call Directly"}</span>
-              </a>
-            </div>
-          </motion.div>
 
           {/* Card 3: Email Sanctum */}
           <motion.div 

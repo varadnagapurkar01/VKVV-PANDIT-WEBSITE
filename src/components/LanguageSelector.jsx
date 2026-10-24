@@ -41,7 +41,7 @@ export default function LanguageSelector({ onSelect }) {
         >
           <img 
             src="/vkvv-logo.png" 
-            alt="VKVV Pandits — Sacred Vedic Lineage" 
+            alt="VKVV Pandit — Sacred Vedic Lineage" 
             className="entry-actual-logo"
           />
         </motion.div>

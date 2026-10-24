@@ -1,4 +1,4 @@
-// Centralized Video Ecosystem Database for VKVV Pandits
+// Centralized Video Ecosystem Database for VKVV Pandit
 // Maps all 13 brand videos to specific services, ritual pages, and educational categories.
 
 export const videoCategories = [
@@ -98,8 +98,8 @@ export const videoCatalog = [
     videoUrl: '/videos/vkvv-pandit-trust.mp4',
     poster: '/Photos/Own self/photo_2026-08-03_05-51-45.jpg',
     duration: '1:00',
-    description: 'Meet Pandit Kishorji Vyas and our team of respected Vedic scholars dedicated to upholding authentic Sanskrit vidhi.',
-    socialCTA: 'Follow Pandit Ji on Instagram'
+    description: 'Meet the VKVV Pandit team of respected Vedic scholars dedicated to upholding authentic Sanskrit vidhi.',
+    socialCTA: 'Follow VKVV Pandit on Instagram'
   },
   {
     id: 'vid-pandit-felicitation',
@@ -107,14 +107,14 @@ export const videoCatalog = [
     category: 'Pandit Heritage',
     ritualId: 'heritage',
     videoUrl: '/videos/pandit-felicitation.mp4',
-    poster: '/Photos/Satkar/Kishorji Vyas 1.jpg',
+    poster: '/Photos/Satkar/photo_2026-08-03_05-53-15.jpg',
     duration: '1:10',
-    description: 'Recognition conferred upon our pandit lineage for decades of authentic priest practice and family service.',
+    description: 'Recognition conferred upon VKVV Pandit for decades of authentic priest practice and family service.',
     socialCTA: 'View Felicitation Gallery'
   },
   {
     id: 'vid-brand-intro',
-    title: 'VKVV Pandits Brand Overview & Sacred Mission',
+    title: 'VKVV Pandit Brand Overview & Sacred Mission',
     category: 'Watch Before Booking',
     ritualId: 'about',
     videoUrl: '/videos/brand-intro.mp4',

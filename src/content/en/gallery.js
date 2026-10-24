@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: "Sacred Vedic Gallery | VKVV Pandits",
+    title: "Sacred Vedic Gallery | VKVV Pandit",
     description: "Explore genuine moments of devotion, Vedic ceremonies, Griha Pravesh Havans, and Ganeshotsav celebrations from families worldwide."
   },
   hero: {

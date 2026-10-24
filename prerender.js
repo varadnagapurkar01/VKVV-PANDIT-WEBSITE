@@ -30,93 +30,133 @@ globalThis.window = {
 const routes = [
   {
     path: '/',
-    title: 'VKVV Pandits | Navratri Puja, Ghatasthapana & Durga Saptashati Path Worldwide',
-    description: 'Celebrate Navratri with authentic Vedic Pandits. Live video-guided Ghatasthapana at home, or 5-10 min video Sankalp with complete Durga Saptashati Path performed for families in USA, UK, Canada, Australia & worldwide.'
+    title: 'VKVV Pandit | Diwali Lakshmi Puja & Live Vedic Rituals Worldwide',
+    description: 'Perform Diwali Lakshmi Puja at home with live video guidance from a pandit, wherever you live (USA, UK, Canada). Complete Vedic Vidhi, Chopda Pujan & Kuber Aradhana.'
+  },
+  {
+    path: '/diwali',
+    title: 'Diwali Lakshmi Puja, live from home | VKVV Pandit',
+    description: 'Perform authentic Diwali Lakshmi Puja & Chopda Pujan at home with 1-on-1 live video guidance from VKVV Pandit, wherever you live (USA, UK, Canada).'
   },
   {
     path: '/navratri',
-    title: 'Navratri Puja & Ghatasthapana Booking 2026 | VKVV Pandits',
+    title: 'Navratri Puja & Ghatasthapana Booking 2026 | VKVV Pandit',
     description: 'Book authentic Navratri Puja, Ghatasthapana & Durga Saptashati Path guided by Vedic Pandits online worldwide.'
   },
   {
     path: '/catalog',
-    title: 'Sacred Vedic Rituals & Gallery | VKVV Pandits',
+    title: 'Sacred Vedic Rituals & Gallery | VKVV Pandit',
     description: 'Explore authentic Vedic rituals, Griha Pravesh, Satyanarayan, Vastu Shanti, and sacred celebrations guided live via video call.'
   },
   {
     path: '/about',
-    title: 'About VKVV Pandits | Authentic Vedic Heritage & Gurukul Tradition',
-    description: 'Learn about VKVV Pandits, our lineage of Vedic scholars, Sanskrit Gurukul tradition, and mission to serve global Hindu families.'
+    title: 'About VKVV Pandit | Authentic Vedic Heritage & Gurukul Tradition',
+    description: 'Learn about VKVV Pandit, our lineage of Vedic scholars, Sanskrit Gurukul tradition, and mission to serve global Hindu families.'
   },
   {
     path: '/contact',
-    title: 'Contact VKVV Pandits | WhatsApp & Direct Puja Booking',
-    description: 'Get in touch with VKVV Pandits on WhatsApp or phone for personalized Puja consultation, Muhurat guidance, and ritual bookings.'
+    title: 'Contact VKVV Pandit | WhatsApp & Direct Puja Booking',
+    description: 'Get in touch with VKVV Pandit on WhatsApp or phone for personalized Puja consultation, Muhurat guidance, and ritual bookings.'
+  },
+  {
+    path: '/pricing',
+    title: 'Transparent Pricing & Dakshina | VKVV Pandit',
+    description: 'Transparent pricing list for live video-guided Hindu ritual sessions and Annual Family Seva.'
+  },
+  {
+    path: '/how-it-works',
+    title: 'How It Works | 4-Step Live Video Ritual Guidance | VKVV Pandit',
+    description: 'Learn how live video ritual guidance works: select ritual and Muhurat, get supermarket prep checklist, connect on HD video, and receive blessings.'
+  },
+  {
+    path: '/terms',
+    title: 'Terms & Conditions | VKVV Pandit',
+    description: 'Terms and Conditions governing live video-guided Vedic ritual services, scheduling, and devotional facilitations.'
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy | VKVV Pandit',
+    description: 'Privacy Policy regarding confidential Sankalpa details, secure payment processing, and protection of family information.'
+  },
+  {
+    path: '/refund-policy',
+    title: 'Refund & Cancellation Policy | VKVV Pandit',
+    description: 'Fair rescheduling and cancellation policy with clear refund timelines for online Hindu ritual sessions.'
   },
   {
     path: '/samagri',
-    title: 'Puja Samagri List & Preparation Guide | VKVV Pandits',
+    title: 'Puja Samagri List & Preparation Guide | VKVV Pandit',
     description: 'Complete list of required Puja Samagri and household items for Vedic ceremonies at home.'
   },
   {
     path: '/annual-seva',
-    title: 'Annual Family Seva | Year-Round Vedic Blessings | VKVV Pandits',
-    description: 'Enroll in Annual Family Seva for monthly pujas, birthday sankalps, and spiritual protection throughout the year.'
+    title: 'Annual Family Seva | Year-Round Vedic Guidance | VKVV Pandit',
+    description: 'Enroll in Annual Family Seva for monthly pujas, birthday sankalps, and authentic Vedic guidance throughout the year.'
   },
   {
     path: '/birthday',
-    title: 'Janmotsav & Birthday Vedic Puja | VKVV Pandits',
+    title: 'Janmotsav & Birthday Vedic Puja | VKVV Pandit',
     description: 'Celebrate your birthday with sacred Vedic Ayushya Sukta chanting, Nakshatra Shanti, and divine blessings.'
   },
   {
     path: '/ritual/vastu-shanti',
-    title: 'Vastu Shanti Puja & Hawan | VKVV Pandits',
-    description: 'Purify your new home and cleanse negative energies with authentic Vastu Shanti Puja guided live by Vedic Pandits.'
+    title: 'Vastu Shanti Puja & Hawan | VKVV Pandit',
+    description: 'Sanctify your new home with authentic Vastu Shanti Puja guided live via video call by Vedic Pandits.'
   },
   {
     path: '/ritual/satyanarayan',
-    title: 'Shree Satyanarayan Puja & Katha | VKVV Pandits',
+    title: 'Shree Satyanarayan Puja & Katha | VKVV Pandit',
     description: 'Express family gratitude and invoke Lord Vishnu\'s blessings with Shree Satyanarayan Puja guided live via video call.'
   },
   {
     path: '/ritual/shanti-paat',
-    title: 'Vedic Shanti Paat Chanting | VKVV Pandits',
-    description: 'Invoke deep peace and remove household disharmony with Vedic Shanti Paat chanted by learned Brahmans.'
+    title: 'Vedic Shanti Paat Chanting | VKVV Pandit',
+    description: 'Invoke deep peace with traditional Vedic Shanti Paat chanted by learned Pandits.'
   },
   {
     path: '/ritual/janmotsav',
-    title: 'Janmotsav Ayushya Sukta Puja | VKVV Pandits',
+    title: 'Janmotsav Ayushya Sukta Puja | VKVV Pandit',
     description: 'Celebrate birthdays and welcoming new children with auspicious Vedic Nakshatra Shanti and Ayushya Sukta.'
   },
   {
-    path: '/ritual/ram-raksha',
-    title: 'Shree Ram Raksha Stotra Paat | VKVV Pandits',
-    description: 'Invoke the supreme spiritual protection of Lord Rama with sacred Ram Raksha Stotra recitation.'
+    path: '/ritual/ram-stotra',
+    title: 'Shree Ram Stotra Paat | VKVV Pandit',
+    description: 'Participate in sacred Ram Stotra recitation guided step-by-step by learned Pandits.'
   },
   {
     path: '/ritual/hanuman-paat',
-    title: 'Hanuman Chalisa & Sundarkand Paat | VKVV Pandits',
-    description: 'Gain courage, mental strength, and protection from obstacles through sacred Hanuman recitation.'
+    title: 'Hanuman Chalisa & Sundarkand Paat | VKVV Pandit',
+    description: 'Experience sacred Hanuman Chalisa and Sundarkand recitation guided with traditional Sanskrit phonetics.'
   },
   {
     path: '/ritual/prdnya-vivardhan',
-    title: 'Pradnya Vivardhan Stotra Paat | VKVV Pandits',
-    description: 'Enhance wisdom, intellect, and academic success for students with sacred Pradnya Vivardhan Stotra chanting.'
+    title: 'Pradnya Vivardhan Stotra Paat | VKVV Pandit',
+    description: 'Traditional Pradnya Vivardhan Stotra chanting session fostering focused learning and devotion.'
   },
   {
     path: '/ritual/shraddha',
-    title: 'Shraddha Karma & Pinda Daan | VKVV Pandits',
+    title: 'Shraddha Karma & Pinda Daan | VKVV Pandit',
     description: 'Honor departed ancestors and seek their peace with exact Vedic Gotra Vidhi guided with care.'
   },
   {
     path: '/ritual/pitru-tarpan',
-    title: 'Pitru Tarpan Vidhi on 14th Day | VKVV Pandits',
+    title: 'Pitru Tarpan Vidhi on 14th Day | VKVV Pandit',
     description: 'Perform sacred water and sesame offerings to fulfill ancestral duties and bring peace to the family.'
   },
   {
     path: '/ritual/nav-chandi-pooja',
-    title: 'Nav Chandi Pooja & Durga Saptashati Path | VKVV Pandits',
-    description: 'Invoke Maa Durga\'s supreme protective grace with complete Durga Saptashati Path and Nav Chandi Havan.'
+    title: 'Nav Chandi Pooja & Durga Saptashati Path | VKVV Pandit',
+    description: 'Participate in complete Durga Saptashati Path and Nav Chandi Havan guided live by Vedic Pandits.'
+  },
+  {
+    path: '/ritual/diwali-lakshmi-puja',
+    title: 'Diwali Lakshmi Pooja & Chopda Pujan 2026 | VKVV Pandit',
+    description: 'Perform authentic Diwali Lakshmi Puja at home with live video guidance from a pandit, wherever you live (USA, UK, Canada).'
+  },
+  {
+    path: '/ritual/diwali-pooja',
+    title: 'Diwali Lakshmi Pooja & Chopda Pujan 2026 | VKVV Pandit',
+    description: 'Perform authentic Diwali Lakshmi Puja at home with live video guidance from a pandit, wherever you live (USA, UK, Canada).'
   }
 ];
 

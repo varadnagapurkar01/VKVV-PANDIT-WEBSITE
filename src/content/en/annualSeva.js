@@ -1,19 +1,19 @@
 export default {
   meta: {
-    title: "Annual Vedic Seva | Continuous Monthly Puja & Blessings | VKVV Pandits",
-    description: "Enroll your family in VKVV Pandit's Annual Vedic Seva. Experience continuous monthly Abhishek, sacred Path, and Gotra Sankalp throughout the year with an annual consecrated blessing kit delivered to your doorstep."
+    title: "Annual Vedic Seva | Continuous Monthly Puja & Blessings | VKVV Pandit",
+    description: "Enroll your family in VKVV Pandit's Annual Vedic Seva. Experience continuous monthly Abhishek, sacred Path, and Gotra Sankalp throughout the year with live guided ritual sessions and personalized family Gotra Sankalp."
   },
   hero: {
-    badge: "🔱 Continuous Divine Grace • Annual Vedic Seva",
-    title: "Year-Round Spiritual Protection & Blessings for Your Entire Family",
-    subtitle: "One simple commitment, twelve months of unbroken divine grace. Every month, authentic Vedic Abhishek and sacred chanting are performed specifically in your family's name and Gotra, with a sacred blessing kit delivered to your home annually.",
+    badge: "🔱 Continuous Devotion • Annual Vedic Seva",
+    title: "Year-Round Vedic Chanting & Monthly Ritual Guidance for Your Family",
+    subtitle: "One simple commitment, twelve months of unbroken family devotion. Every month, authentic Vedic Abhishek and sacred chanting are performed specifically in your family's name and Gotra, with live guided video sessions and prep checklists throughout the year.",
     ctaWhatsApp: "Enroll in Annual Seva on WhatsApp",
     ctaExplore: "View Seva Plans",
     highlights: [
       "Flexible monthly scheduling (No rigid tithi stress)",
       "Personalized Name & Gotra Sankalpa every month",
       "WhatsApp Video & Photo updates for every ritual",
-      "Doorstep Annual Consecrated Blessing Kit"
+      "Live Guided Sessions & Prep Checklists"
     ]
   },
   whyChoose: {
@@ -23,13 +23,13 @@ export default {
     cards: [
       {
         icon: "🛡️",
-        title: "Continuous Protective Shield",
-        desc: "Regular monthly Abhishek and chanting generate positive energy, warding off obstacles, negative influences, and stress."
+        title: "Continuous Traditional Devotion",
+        desc: "Regular monthly Abhishek and chanting create a serene and harmonious home environment rooted in timeless Vedic heritage."
       },
       {
         icon: "📜",
         title: "Ancestral & Gotra Sankalpa",
-        desc: "Every ritual begins with an authentic Sankalpa calling out your family names, Gotra, and Nakshatras for maximum spiritual fruit."
+        desc: "Every ritual begins with an authentic Sankalpa calling out your family names, Gotra, and Nakshatras according to Shastric Vidhi."
       },
       {
         icon: "🌿",
@@ -37,21 +37,21 @@ export default {
         desc: "You don't need to gather samagri or rush through busy schedules. Our pandits perform the complete Sanskrit vidhi on your behalf."
       },
       {
-        icon: "📦",
-        title: "Annual Doorstep Prasad Kit",
-        desc: "Receive energized sacred items — Siddha Bhasma, consecrated Kumkum, Raksha Sutra, and Prasad — delivered to your home once a year."
+        icon: "🪔",
+        title: "Live Guided Sessions & Checklists",
+        desc: "Receive step-by-step video guidance, altar setup checklists, and simple supermarket substitute lists for every ritual."
       }
     ]
   },
   plansSection: {
     badge: "Flexible Offerings",
     title: "Choose Your Family's Annual Seva Plan",
-    subtitle: "Select the spiritual offering that best resonates with your family's aspirations. All plans include personal Gotra Sankalp and annual Prasad delivery.",
+    subtitle: "Select the spiritual offering that best resonates with your family's aspirations. All plans include personal Gotra Sankalp and live ritual guidance.",
     plans: [
       {
         id: "abhishek",
         name: "Shiva-Ganesh Kripa Seva",
-        tagline: "Monthly Abhishek for Obstacle Removal & Peace",
+        tagline: "Monthly Ganpati Atharvashirsha & Shiva Rudrabhishek",
         badge: "Monthly Abhishek",
         popular: false,
         includes: [
@@ -59,37 +59,37 @@ export default {
           "Monthly Sacred Rudrabhishek for Mahadev",
           "Personal Gotra & Family Sankalpa every month",
           "WhatsApp photo & video update after ritual",
-          "Annual Consecrated Bhasma & Kumkum Kit via post"
+          "Monthly digital Sankalp video & ritual confirmation"
         ],
         whatsappText: "Namaste VKVV Pandit. I would like to enroll our family in the Annual 'Shiva-Ganesh Kripa Seva' (Monthly Abhishek). Please share enrollment details."
       },
       {
         id: "path",
-        name: "Raksha & Arogya Seva",
-        tagline: "Monthly Chanting & Stotra for Health & Protection",
+        name: "Stotra & Arogya Seva",
+        tagline: "Monthly Chanting & Stotra Recitation for Family Harmony",
         badge: "Monthly Chanting",
         popular: false,
         includes: [
-          "Monthly 11 Recitations of Shri Ram Raksha Stotra",
+          "Monthly 11 Recitations of Shri Ram Stotra",
           "Monthly Shri Maruti / Hanuman Chalisa Path & Abhishek",
-          "Personal Gotra Sankalpa for health & children's well-being",
+          "Personal Gotra Sankalpa for family well-being",
           "WhatsApp photo & video confirmation",
-          "Annual Siddha Hanuman Sindoor & Raksha Potli kit"
+          "Devotional chanting guidance and prep checklist"
         ],
-        whatsappText: "Namaste VKVV Pandit. I would like to enroll our family in the Annual 'Raksha & Arogya Seva' (Monthly Chanting & Protection). Please share enrollment details."
+        whatsappText: "Namaste VKVV Pandit. I would like to enroll our family in the Annual 'Stotra & Arogya Seva' (Monthly Chanting). Please share enrollment details."
       },
       {
         id: "all-in-one",
         name: "Sampoorna Kul-Kalyan Maha Seva",
-        tagline: "The Ultimate All-in-One Spiritual Care for Your Entire Family",
+        tagline: "Comprehensive Monthly Seva for Your Entire Family",
         badge: "Most Recommended ⭐",
         popular: true,
         includes: [
           "Monthly Ganpati & Shiva Rudrabhishek",
-          "Monthly 11 Ram Raksha + Durga Saptashati / Hanuman Chanting",
+          "Monthly 11 Shri Ram Stotra + Durga Saptashati / Hanuman Chanting",
           "Complete Family Gotra, Nakshatra & Kuldevi invocation",
-          "Priority consultation for family muhurats and astrologic queries",
-          "Grand Annual Consecrated Blessing Box (Siddha Yantra, Bhasma, Raksha Sutra, and Sacred Prasad) delivered to your home"
+          "Priority consultation for family muhurats and ceremonial scheduling",
+          "Comprehensive live video guidance and personal Gotra Ashirvachan sessions throughout the year"
         ],
         whatsappText: "Namaste VKVV Pandit. I am interested in enrolling our family in the 'Sampoorna Kul-Kalyan Maha Seva' (All-in-One Annual Plan). Please guide me on the next steps."
       }
@@ -102,7 +102,7 @@ export default {
       {
         step: "01",
         title: "Share Family Details",
-        desc: "Provide your family members' names, Gotra, birth stars (if known), and mailing address for the annual Prasad box."
+        desc: "Provide your family members' names, Gotra, and birth stars (if known) for your monthly Gotra Sankalp."
       },
       {
         step: "02",
@@ -116,8 +116,8 @@ export default {
       },
       {
         step: "04",
-        title: "Annual Prasad Delivery",
-        desc: "Once a year, receive a consecrated Vedic Blessing Box with sanctified Prasad and sacred protective items right at your doorstep."
+        title: "Annual Concluding Blessings",
+        desc: "At the end of the 12-month cycle, receive a dedicated family Ashirvachan session and special concluding prayers."
       }
     ]
   },
@@ -138,8 +138,8 @@ export default {
         a: "We maintain complete transparency. After every monthly ritual, we send you a video recording/photo of the Pandit reciting your specific Name and Gotra during the Sankalpa."
       },
       {
-        q: "Where is the annual Prasad kit shipped?",
-        a: "We deliver the Annual Consecrated Blessing Kit across India and can also arrange international dispatch for families residing abroad."
+        q: "How are the rituals conducted?",
+        a: "Our pandits perform the monthly rituals with personalized Gotra Sankalp and provide live video access, recordings, and prep checklists directly over WhatsApp or video link."
       }
     ]
   },

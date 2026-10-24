@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: "Speak with a Pandit | VKVV Pandits",
-    description: "Get in touch with VKVV Pandits to discuss your family ritual needs, timezone availability, and live video puja guidance. WhatsApp: +91 8600671512."
+    title: "Speak with a Pandit | VKVV Pandit",
+    description: "Get in touch with VKVV Pandit to discuss your family ritual needs, timezone availability, and live video puja guidance. WhatsApp: +91 8600671512."
   },
   title: "We're Here to Help Your Family",
   subtitle: "Have questions about samagri, auspicious timings, or live video setups? Speak with us directly.",
@@ -10,7 +10,7 @@ export default {
     description: "For instant guidance, click below to chat with us on WhatsApp. We typically respond within minutes to discuss your ritual needs.",
     phoneDisplay: "+91 8600671512",
     buttonText: "Chat on WhatsApp Now",
-    link: "https://wa.me/918600671512?text=Namaste%20VKVV%20Pandits%2C%20I%20would%20like%20to%20enquire%20about%20guiding%20our%20family%20ritual."
+    link: "https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit%2C%20I%20would%20like%20to%20enquire%20about%20guiding%20our%20family%20ritual."
   },
   formCard: {
     title: "Request Ritual Guidance",

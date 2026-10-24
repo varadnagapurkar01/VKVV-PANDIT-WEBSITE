@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: "Our Vedic Heritage & Lineage | VKVV Pandits",
-    description: "Learn about VKVV Pandits—a 20+ year hereditary Vedic institution dedicated to preserving authentic ritual traditions for global Hindu families."
+    title: "Our Vedic Heritage & Lineage | VKVV Pandit",
+    description: "Learn about VKVV Pandit—a 20+ year hereditary Vedic institution dedicated to preserving authentic ritual traditions for global Hindu families."
   },
   hero: {
     badge: "Vedic Lineage & Heritage",

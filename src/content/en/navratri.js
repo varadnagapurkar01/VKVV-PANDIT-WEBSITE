@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: "Navratri Maha Utsav Live Puja & Durga Saptashati Path | VKVV Pandits",
+    title: "Navratri Maha Utsav Live Puja & Durga Saptashati Path | VKVV Pandit",
     description: "Celebrate Navratri with authentic Vedic guidance. Live 1-on-1 video guided Ghatasthapana at home, or 5-10 min live video Sankalp with complete Durga Saptashati Path performed for you."
   },
   hero: {
@@ -13,7 +13,7 @@ export default {
     badgeSankalp: "5-10 Min Live Sankalp Option"
   },
   serviceModes: {
-    title: "Two Ways to Celebrate Navratri with VKVV Pandits",
+    title: "Two Ways to Celebrate Navratri with VKVV Pandit",
     subtitle: "Designed specially for NRI families, working professionals, and devotees living away from hometown.",
     mode1: {
       tag: "Option 1: In Your Home",
@@ -53,12 +53,12 @@ export default {
       {
         name: "Durga Saptashati Path (13 Chapters)",
         day: "All 9 Days / Ashtami",
-        desc: "Potent recitation of all 700 verses from Markandeya Purana invoking supreme Shakti for family protection and success."
+        desc: "Traditional recitation of all 700 verses from Markandeya Purana honoring Maa Durga with classical Vedic chants."
       },
       {
         name: "Navchandi Maha Yagna & Havan",
         day: "Maha Ashtami / Navami",
-        desc: "Sacred fire offerings with pure Ghee, Ayurvedic herbs, and Chandi mantras to destroy negativity and bless your home."
+        desc: "Sacred fire offerings with pure Ghee, Ayurvedic herbs, and traditional Chandi mantras celebrating Maa Durga's presence."
       },
       {
         name: "Kanya Pujan Vidhi",
@@ -78,7 +78,7 @@ export default {
     ]
   },
   nriBenefits: {
-    title: "Why Global & NRI Families Trust VKVV Pandits",
+    title: "Why Global & NRI Families Trust VKVV Pandit",
     points: [
       {
         title: "All Global Timezones Accommodated",
@@ -90,7 +90,7 @@ export default {
       },
       {
         title: "Authentic Gotra & Lineage Chanting",
-        desc: "Every mantra is chanted with accurate Vedic swara, ensuring the spiritual energy reaches your family and household."
+        desc: "Every mantra is chanted with accurate Vedic swara, preserving traditional pronunciation and devotional sanctity."
       }
     ]
   },
@@ -115,7 +115,7 @@ export default {
       {
         step: "4",
         title: "Receive Divine Blessings",
-        desc: "Experience peace and divine protection of Maa Durga with complete ritual photos and ongoing WhatsApp support."
+        desc: "Celebrate the sacred occasion with complete ritual photos, guided mantras, and ongoing WhatsApp support."
       }
     ]
   },

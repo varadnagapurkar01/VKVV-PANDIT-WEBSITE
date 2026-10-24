@@ -1,4 +1,4 @@
-// VKVV Pandits Central Lead & Booking Management Service
+// VKVV Pandit Central Lead & Booking Management Service
 import { trackGenerateLead } from './analytics';
 
 const STORAGE_KEYS = {
@@ -157,3 +157,75 @@ export const leadService = {
     localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(notifs));
   }
 };
+
+/**
+ * Sends lead notification via Web3Forms with maximum 4-second timeout.
+ * Never throws — guarantees completion or timeout, allowing caller to continue to WhatsApp.
+ */
+export const sendLeadNotification = async ({
+  name,
+  phone,
+  country,
+  ritual,
+  preferredLanguage,
+  dateTime,
+  message,
+  pageUrl
+}) => {
+  const safeCountry = country || 'Not Specified';
+  const safeRitual = ritual || 'General Inquiry';
+  const subject = `New VKVV Pandit enquiry: ${safeRitual} (${safeCountry})`;
+
+  const payload = {
+    access_key: '40a5fee1-16fa-4c22-a3cf-4817a5c591f2',
+    subject: subject,
+    from_name: 'VKVV Pandit Website Enquiry',
+    name: name || 'Not provided',
+    phone: phone || 'Not provided',
+    country: safeCountry,
+    ritual: safeRitual,
+    preferred_language: preferredLanguage || 'English',
+    date_time: dateTime || new Date().toLocaleString(),
+    message: message || 'N/A',
+    page_url: pageUrl || (typeof window !== 'undefined' ? window.location.href : '')
+  };
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      controller.abort();
+    }, 4000);
+
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+
+    clearTimeout(timer);
+    const data = await res.json().catch(() => ({}));
+    return data;
+  } catch (err) {
+    console.warn('Lead notification skipped or timed out (<4s):', err);
+    return null;
+  }
+};
+
+/**
+ * Safely opens WhatsApp redirect.
+ */
+export const openWhatsApp = (waUrl) => {
+  try {
+    const win = window.open(waUrl, '_blank');
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+      window.location.href = waUrl;
+    }
+  } catch {
+    window.location.href = waUrl;
+  }
+};
+

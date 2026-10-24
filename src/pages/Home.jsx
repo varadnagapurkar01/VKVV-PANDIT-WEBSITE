@@ -2,28 +2,30 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MessageSquare, ShieldCheck, HeartHandshake, Globe2, Sparkles, CheckCircle2, Calendar, ArrowRight } from 'lucide-react';
-import FeaturedNavratriUtsav from '../components/FeaturedNavratriUtsav';
 import FeaturedAnnualSeva from '../components/FeaturedAnnualSeva';
 import AboutUsHeritage from '../components/AboutUsHeritage';
 import SacredContactSuite from '../components/SacredContactSuite';
+import PujaTimeConverter from '../components/PujaTimeConverter';
 
 import { useLanguage } from '../context/LanguageContext';
-import { leadService } from '../services/leadService';
+import { usePricing } from '../context/PricingContext';
+import { leadService, sendLeadNotification, openWhatsApp } from '../services/leadService';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 export default function Home({ onOpenGuide }) {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
+  const { countryData } = usePricing();
   const { hero, institutionStory, servicesSection, quickBooking } = content.home;
   const common = content.common;
 
   const [bookingBarData, setBookingBarData] = useState({
-    ritual: quickBooking?.options?.[0] || 'Navratri Ghatasthapana & Daily Puja',
+    ritual: quickBooking?.options?.[0] || 'Diwali Lakshmi Pooja & Chopda Pujan',
     location: '',
     date: new Date().toISOString().split('T')[0]
   });
   const [submittedQuickBar, setSubmittedQuickBar] = useState(false);
 
-  const handleQuickBooking = (e) => {
+  const handleQuickBooking = async (e) => {
     e.preventDefault();
     const waUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(
       bookingBarData.ritual
@@ -53,9 +55,19 @@ export default function Home({ onOpenGuide }) {
     });
     setSubmittedQuickBar(true);
 
-    setTimeout(() => {
-      window.open(waUrl, '_blank');
-    }, 400);
+    // Send Web3Forms email notification (max 4 sec timeout)
+    await sendLeadNotification({
+      name: 'Quick Bar Visitor',
+      phone: 'Provided on WhatsApp',
+      country: bookingBarData.location || 'Not Specified',
+      ritual: bookingBarData.ritual,
+      preferredLanguage: language || 'en',
+      dateTime: bookingBarData.date || new Date().toISOString().split('T')[0],
+      message: `Preferred date: ${bookingBarData.date} | Location / Timezone: ${bookingBarData.location || 'Not specified'}`,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : ''
+    });
+
+    openWhatsApp(waUrl);
   };
 
   const servicesList = servicesSection?.list || [];
@@ -122,12 +134,20 @@ export default function Home({ onOpenGuide }) {
                 {hero.subtitle}
               </p>
 
-              <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
+              <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem' }}>
                 <a
-                  href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20speak%20with%20a%20family%20pandit%20about%20our%20upcoming%20ritual."
+                  href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20book%20Diwali%20Lakshmi%20Puja%20with%20live%20guidance."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold-primary"
+                  onClick={() => {
+                    trackWhatsAppClick({
+                      link_url: 'https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20book%20Diwali%20Lakshmi%20Puja%20with%20live%20guidance.',
+                      link_text: hero.ctaWhatsApp || 'Book Diwali Lakshmi Puja on WhatsApp',
+                      button_location: 'home_hero_cta',
+                      transport_type: 'beacon'
+                    });
+                  }}
                 >
                   <MessageSquare size={18} />
                   <span>{hero.ctaWhatsApp}</span>
@@ -136,6 +156,18 @@ export default function Home({ onOpenGuide }) {
                   <Sparkles size={16} style={{ color: '#D4AF37' }} />
                   <span>{common.nav.askAI}</span>
                 </button>
+              </div>
+
+              {/* Quick Discovery Links: How It Works & Pricing */}
+              <div className="hero-discovery-row" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
+                <Link to="/how-it-works" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.45rem 1.1rem', borderRadius: '50px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(212,175,55,0.3)', color: '#FFFDF5', fontSize: '0.82rem', fontWeight: '600', textDecoration: 'none', transition: 'all 0.2s ease' }}>
+                  <span>📖 {language === 'mr' ? 'थेट पूजा कशी चालते' : language === 'hi' ? 'लाइव पूजा कैसे कार्य करती है' : 'How Live Video Puja Works'}</span>
+                  <ArrowRight size={13} style={{ color: '#D4AF37' }} />
+                </Link>
+                <Link to="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.45rem 1.1rem', borderRadius: '50px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(212,175,55,0.3)', color: '#FFFDF5', fontSize: '0.82rem', fontWeight: '600', textDecoration: 'none', transition: 'all 0.2s ease' }}>
+                  <span>🏷️ {language === 'mr' ? 'पारदर्शक दक्षिणा शुल्क' : language === 'hi' ? 'पारदर्शी दक्षिणा शुल्क' : 'Transparent Pricing'} (<span className="price-detect-lock">{countryData.displayPrice}</span>)</span>
+                  <ArrowRight size={13} style={{ color: '#D4AF37' }} />
+                </Link>
               </div>
 
               <div className="hero-trust-bar" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1.5rem', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
@@ -157,10 +189,33 @@ export default function Home({ onOpenGuide }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div style={{ padding: '2rem', background: 'rgba(42,14,8,0.92)', border: '1.5px solid var(--accent-gold-border)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', borderRadius: '20px', backdropFilter: 'blur(12px)' }}>
+              <div style={{ padding: 'clamp(1.25rem, 3.5vw, 2rem)', background: 'rgba(42,14,8,0.92)', border: '1.5px solid var(--accent-gold-border)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', borderRadius: '20px', backdropFilter: 'blur(12px)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
                   <h3 style={{ color: '#FFFDF5', fontSize: '1.15rem', fontFamily: 'var(--font-heading)', margin: 0 }}>{quickBooking?.title || "Consult on Muhurat & Puja"}</h3>
                   <span style={{ background: 'rgba(212,175,55,0.15)', color: '#D4AF37', fontSize: '0.72rem', fontWeight: '700', padding: '0.2rem 0.55rem', borderRadius: '4px' }}>{quickBooking?.badge || "Live Guided"}</span>
+                </div>
+
+                {/* Warm Country Pricing Indicator */}
+                <div 
+                  style={{ 
+                    background: 'rgba(212,175,55,0.12)', 
+                    border: '1px solid rgba(212,175,55,0.3)', 
+                    borderRadius: '12px', 
+                    padding: '0.75rem 0.95rem', 
+                    marginBottom: '1.1rem' 
+                  }}
+                >
+                  <div style={{ fontSize: '0.78rem', color: '#FCD34D', fontWeight: '700', marginBottom: '0.25rem' }}>
+                    {language === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन' : language === 'hi' ? 'VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन' : 'One live video-guided session, guided by VKVV Pandit'}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <span className="price-detect-lock" style={{ fontSize: '1.25rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)' }}>
+                      {countryData.displayPrice}
+                    </span>
+                    <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.75)' }}>
+                      / session ({countryData.name})
+                    </span>
+                  </div>
                 </div>
 
                 <form onSubmit={handleQuickBooking} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -169,7 +224,7 @@ export default function Home({ onOpenGuide }) {
                     <select
                       value={bookingBarData.ritual}
                       onChange={e => setBookingBarData({ ...bookingBarData, ritual: e.target.value })}
-                      style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
+                      style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
                       onFocus={e => e.target.style.borderColor = '#D4AF37'}
                       onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                     >
@@ -186,9 +241,9 @@ export default function Home({ onOpenGuide }) {
                     </select>
                   </div>
 
-                  <div className="booking-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>
+                  <div className="booking-form-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.85rem' }}>
+                    <div style={{ minWidth: 0 }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem', wordBreak: 'break-word' }}>
                         {quickBooking?.locationLabel || "Country / Timezone"}{' '}
                         <span style={{ opacity: 0.55, fontWeight: 400, fontSize: '0.72rem' }}>(Optional)</span>
                       </label>
@@ -197,18 +252,18 @@ export default function Home({ onOpenGuide }) {
                         value={bookingBarData.location}
                         onChange={e => setBookingBarData({ ...bookingBarData, location: e.target.value })}
                         placeholder="e.g. USA (EST)"
-                        style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
+                        style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
                         onFocus={e => e.target.style.borderColor = '#D4AF37'}
                         onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                       />
                     </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>{quickBooking?.dateLabel || "Date"}</label>
+                    <div style={{ minWidth: 0 }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem', wordBreak: 'break-word' }}>{quickBooking?.dateLabel || "Date"}</label>
                       <input
                         type="date"
                         value={bookingBarData.date}
                         onChange={e => setBookingBarData({ ...bookingBarData, date: e.target.value })}
-                        style={{ width: '100%', padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
+                        style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
                         onFocus={e => e.target.style.borderColor = '#D4AF37'}
                         onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
                       />
@@ -232,6 +287,17 @@ export default function Home({ onOpenGuide }) {
           </div>
         </div>
       </section>
+
+      {/* ── 1.5. PUJA TIME ZONE CONVERTER (GLOBAL ALIGNMENT) ── */}
+      <PujaTimeConverter 
+        ritualName="Diwali Lakshmi Pooja & Chopda Pujan"
+        onSelectLocation={(locStr) => {
+          setBookingBarData(prev => ({
+            ...prev,
+            location: locStr
+          }));
+        }}
+      />
 
       {/* ── 2. VEDIC PURITY MEETS MODERN CONVENIENCE (FAMILY STORY) ─ */}
       <section className="section-spacious bg-sacred-pattern" style={{ borderBottom: '1px solid var(--border-gold)' }}>
@@ -279,8 +345,8 @@ export default function Home({ onOpenGuide }) {
                 }}
               >
                 <img
-                  src="/Photos/Own self/photo_2026-08-03_05-51-45.jpg"
-                  alt="Pandit Ji performing authentic Vedic ritual at sacred temple"
+                  src="/Photos/Own self/photo_2026-08-03_05-51-59.jpg"
+                  alt="VKVV Pandit performing authentic Vedic ritual"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -412,9 +478,6 @@ export default function Home({ onOpenGuide }) {
           </div>
         </div>
       </section>
-
-      {/* ── 3. FEATURED NAVRATRI UTSAV SECTION ────────────────────── */}
-      <FeaturedNavratriUtsav />
 
       {/* ── 3.5. FEATURED ANNUAL VEDIC SEVA SECTION ───────────────── */}
       <FeaturedAnnualSeva />
