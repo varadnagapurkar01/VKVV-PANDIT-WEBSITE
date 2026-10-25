@@ -27,7 +27,7 @@ import { PricingProvider } from './context/PricingContext';
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
   return null;
 }
@@ -79,6 +79,7 @@ function AppContent() {
           <Route path="/birthday" element={<Birthday />} />
           <Route path="/janmotsav" element={<Navigate to="/birthday" replace />} />
           <Route path="/catalog" element={<Catalog />} />
+          <Route path="/gallery" element={<Catalog />} />
           <Route path="/samagri" element={<Samagri />} />
 
           {/* Legacy redirect for old Saptashati Path URL to Nav Chandi Pooja */}

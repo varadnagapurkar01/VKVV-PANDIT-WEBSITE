@@ -72,6 +72,13 @@ export default function Home({ onOpenGuide }) {
 
   const servicesList = servicesSection?.list || [];
 
+  const handleSelectLocation = React.useCallback((locStr) => {
+    setBookingBarData(prev => {
+      if (prev.location === locStr) return prev;
+      return { ...prev, location: locStr };
+    });
+  }, []);
+
   return (
     <main className="home-page">
 
@@ -159,14 +166,14 @@ export default function Home({ onOpenGuide }) {
               </div>
 
               {/* Quick Discovery Links: How It Works & Pricing */}
-              <div className="hero-discovery-row" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '2rem' }}>
-                <Link to="/how-it-works" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.45rem 1.1rem', borderRadius: '50px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(212,175,55,0.3)', color: '#FFFDF5', fontSize: '0.82rem', fontWeight: '600', textDecoration: 'none', transition: 'all 0.2s ease' }}>
+              <div className="hero-discovery-row">
+                <Link to="/how-it-works" className="hero-discovery-btn">
                   <span>📖 {language === 'mr' ? 'थेट पूजा कशी चालते' : language === 'hi' ? 'लाइव पूजा कैसे कार्य करती है' : 'How Live Video Puja Works'}</span>
-                  <ArrowRight size={13} style={{ color: '#D4AF37' }} />
+                  <ArrowRight size={14} style={{ color: '#D4AF37', flexShrink: 0 }} />
                 </Link>
-                <Link to="/pricing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.45rem 1.1rem', borderRadius: '50px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(212,175,55,0.3)', color: '#FFFDF5', fontSize: '0.82rem', fontWeight: '600', textDecoration: 'none', transition: 'all 0.2s ease' }}>
+                <Link to="/pricing" className="hero-discovery-btn">
                   <span>🏷️ {language === 'mr' ? 'पारदर्शक दक्षिणा शुल्क' : language === 'hi' ? 'पारदर्शी दक्षिणा शुल्क' : 'Transparent Pricing'} (<span className="price-detect-lock">{countryData.displayPrice}</span>)</span>
-                  <ArrowRight size={13} style={{ color: '#D4AF37' }} />
+                  <ArrowRight size={14} style={{ color: '#D4AF37', flexShrink: 0 }} />
                 </Link>
               </div>
 
@@ -189,7 +196,7 @@ export default function Home({ onOpenGuide }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div style={{ padding: 'clamp(1.25rem, 3.5vw, 2rem)', background: 'rgba(42,14,8,0.92)', border: '1.5px solid var(--accent-gold-border)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', borderRadius: '20px', backdropFilter: 'blur(12px)' }}>
+              <div className="home-quick-booking-card" style={{ padding: 'clamp(1.25rem, 3.5vw, 2rem)', background: 'rgba(42,14,8,0.92)', border: '1.5px solid var(--accent-gold-border)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', borderRadius: '20px', backdropFilter: 'blur(12px)', boxSizing: 'border-box', width: '100%' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
                   <h3 style={{ color: '#FFFDF5', fontSize: '1.15rem', fontFamily: 'var(--font-heading)', margin: 0 }}>{quickBooking?.title || "Consult on Muhurat & Puja"}</h3>
                   <span style={{ background: 'rgba(212,175,55,0.15)', color: '#D4AF37', fontSize: '0.72rem', fontWeight: '700', padding: '0.2rem 0.55rem', borderRadius: '4px' }}>{quickBooking?.badge || "Live Guided"}</span>
@@ -218,15 +225,13 @@ export default function Home({ onOpenGuide }) {
                   </div>
                 </div>
 
-                <form onSubmit={handleQuickBooking} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <form onSubmit={handleQuickBooking} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%', boxSizing: 'border-box' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>{quickBooking?.ceremonyLabel || "Ceremony"}</label>
                     <select
                       value={bookingBarData.ritual}
                       onChange={e => setBookingBarData({ ...bookingBarData, ritual: e.target.value })}
-                      style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
-                      onFocus={e => e.target.style.borderColor = '#D4AF37'}
-                      onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
+                      className="booking-native-input"
                     >
                       {(quickBooking?.options || [
                         "Navratri Ghatasthapana & Daily Puja",
@@ -241,9 +246,9 @@ export default function Home({ onOpenGuide }) {
                     </select>
                   </div>
 
-                  <div className="booking-form-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.85rem' }}>
-                    <div style={{ minWidth: 0 }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem', wordBreak: 'break-word' }}>
+                  <div className="booking-form-row">
+                    <div className="booking-field-col">
+                      <label className="booking-field-label">
                         {quickBooking?.locationLabel || "Country / Timezone"}{' '}
                         <span style={{ opacity: 0.55, fontWeight: 400, fontSize: '0.72rem' }}>(Optional)</span>
                       </label>
@@ -252,25 +257,21 @@ export default function Home({ onOpenGuide }) {
                         value={bookingBarData.location}
                         onChange={e => setBookingBarData({ ...bookingBarData, location: e.target.value })}
                         placeholder="e.g. USA (EST)"
-                        style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
-                        onFocus={e => e.target.style.borderColor = '#D4AF37'}
-                        onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
+                        className="booking-native-input"
                       />
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem', wordBreak: 'break-word' }}>{quickBooking?.dateLabel || "Date"}</label>
+                    <div className="booking-field-col">
+                      <label className="booking-field-label">{quickBooking?.dateLabel || "Date"}</label>
                       <input
                         type="date"
                         value={bookingBarData.date}
                         onChange={e => setBookingBarData({ ...bookingBarData, date: e.target.value })}
-                        style={{ width: '100%', boxSizing: 'border-box', minWidth: 0, padding: '0.85rem 1rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', color: '#FFFDF5', fontSize: '0.9rem', outline: 'none', transition: 'border-color 0.3s' }}
-                        onFocus={e => e.target.style.borderColor = '#D4AF37'}
-                        onBlur={e => e.target.style.borderColor = 'rgba(212,175,55,0.3)'}
+                        className="booking-native-input booking-date-input"
                       />
                     </div>
                   </div>
 
-                  <button type="submit" className="btn-saffron-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.25rem' }}>
+                  <button type="submit" className="btn-saffron-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.25rem', minHeight: '48px' }}>
                     <Calendar size={16} />
                     <span>{quickBooking?.submitBtn || "Check Auspicious Muhurat"}</span>
                   </button>
@@ -291,12 +292,7 @@ export default function Home({ onOpenGuide }) {
       {/* ── 1.5. PUJA TIME ZONE CONVERTER (GLOBAL ALIGNMENT) ── */}
       <PujaTimeConverter 
         ritualName="Diwali Lakshmi Pooja & Chopda Pujan"
-        onSelectLocation={(locStr) => {
-          setBookingBarData(prev => ({
-            ...prev,
-            location: locStr
-          }));
-        }}
+        onSelectLocation={handleSelectLocation}
       />
 
       {/* ── 2. VEDIC PURITY MEETS MODERN CONVENIENCE (FAMILY STORY) ─ */}
@@ -605,9 +601,87 @@ export default function Home({ onOpenGuide }) {
       <SacredContactSuite />
 
       <style>{`
-        /* ══ HOME PAGE — MOBILE RESPONSIVE OVERRIDES ══ */
-        /* These only activate on phones/small tablets. Desktop = 100% unchanged. */
+        /* ── Hero Discovery Quick Links ── */
+        .hero-discovery-row {
+          display: flex;
+          gap: 0.75rem;
+          flex-wrap: wrap;
+          align-items: center;
+          margin-bottom: 2rem;
+          width: 100%;
+        }
+        .hero-discovery-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.55rem 1.15rem;
+          min-height: 44px;
+          border-radius: 50px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(212, 175, 55, 0.35);
+          color: #FFFDF5;
+          font-size: 0.84rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: all 0.2s ease;
+          box-sizing: border-box;
+          touch-action: manipulation;
+        }
+        .hero-discovery-btn:hover {
+          background: rgba(212, 175, 55, 0.18);
+          border-color: #F59E0B;
+          color: #FFFDF5;
+          transform: translateY(-1px);
+        }
 
+        /* ── Booking Form Grid & Inputs ── */
+        .booking-form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.85rem;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        .booking-field-col {
+          min-width: 0;
+          width: 100%;
+          box-sizing: border-box;
+        }
+        .booking-field-label {
+          display: block;
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #D4AF37;
+          margin-bottom: 0.35rem;
+          word-break: break-word;
+        }
+        .booking-native-input {
+          width: 100%;
+          max-width: 100%;
+          box-sizing: border-box;
+          min-width: 0;
+          min-height: 46px;
+          padding: 0.75rem 1rem;
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(212, 175, 55, 0.3);
+          border-radius: 12px;
+          color: #FFFDF5;
+          font-size: 0.9rem;
+          outline: none;
+          transition: border-color 0.3s;
+          display: block;
+          -webkit-appearance: none;
+          appearance: none;
+        }
+        .booking-native-input:focus {
+          border-color: #D4AF37;
+          background: rgba(255, 255, 255, 0.09);
+        }
+        .booking-date-input {
+          color-scheme: dark;
+        }
+
+        /* ══ HOME PAGE — MOBILE RESPONSIVE OVERRIDES ══ */
         @media (max-width: 768px) {
           .home-hero-section {
             min-height: auto !important;
@@ -635,9 +709,23 @@ export default function Home({ onOpenGuide }) {
             justify-content: center !important;
             width: 100% !important;
           }
+          .hero-discovery-row {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 0.65rem !important;
+          }
+          .hero-discovery-btn {
+            width: 100% !important;
+            justify-content: space-between !important;
+            padding: 0.7rem 1.15rem !important;
+          }
           .hero-trust-bar {
             flex-direction: column !important;
             gap: 0.7rem !important;
+          }
+          .booking-form-row {
+            grid-template-columns: 1fr !important;
+            gap: 0.75rem !important;
           }
         }
 
@@ -645,9 +733,9 @@ export default function Home({ onOpenGuide }) {
           .home-hero-section {
             padding: 1.75rem 0 !important;
           }
-          .booking-form-row {
-            grid-template-columns: 1fr !important;
-            gap: 0.65rem !important;
+          .home-quick-booking-card {
+            padding: 1.25rem 1rem !important;
+            border-radius: 16px !important;
           }
         }
       `}</style>

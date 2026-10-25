@@ -10,6 +10,9 @@ export default function Contact() {
   const { content } = useLanguage();
   const { title, subtitle, whatsappCard, formCard } = content.contact;
   const [selectedCity, setSelectedCity] = React.useState('');
+  const handleSelectCity = React.useCallback((city) => {
+    setSelectedCity(prev => prev === city ? prev : city);
+  }, []);
 
   return (
     <main className="contact-page animate-fade">
@@ -30,7 +33,7 @@ export default function Contact() {
       </section>
 
       {/* ── PUJA TIME ZONE CONVERTER ── */}
-      <PujaTimeConverter onSelectLocation={(city) => setSelectedCity(city)} />
+      <PujaTimeConverter onSelectLocation={handleSelectCity} />
 
       {/* ── CONTENT GRID ─────────────────────────────────── */}
       <section className="section-padding" style={{ background: '#FAF6F0' }}>

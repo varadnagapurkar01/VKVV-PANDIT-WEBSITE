@@ -49,6 +49,11 @@ const routes = [
     description: 'Explore authentic Vedic rituals, Griha Pravesh, Satyanarayan, Vastu Shanti, and sacred celebrations guided live via video call.'
   },
   {
+    path: '/gallery',
+    title: 'Sacred Vedic Gallery | VKVV Pandit',
+    description: 'Explore sacred memories and visual gallery of authentic Vedic ceremonies guided live across the globe.'
+  },
+  {
     path: '/about',
     title: 'About VKVV Pandit | Authentic Vedic Heritage & Gurukul Tradition',
     description: 'Learn about VKVV Pandit, our lineage of Vedic scholars, Sanskrit Gurukul tradition, and mission to serve global Hindu families.'

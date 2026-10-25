@@ -48,6 +48,9 @@ export default function RitualPageTemplate({ ritual }) {
   const [bookingName, setBookingName] = useState('');
   const [bookingTimezone, setBookingTimezone] = useState('');
   const [bookingSaved, setBookingSaved] = useState(false);
+  const handleSelectTimezone = React.useCallback((locStr) => {
+    setBookingTimezone(prev => prev === locStr ? prev : locStr);
+  }, []);
 
   const handleBookingSubmit = async (e) => {
     e.preventDefault();
@@ -167,7 +170,7 @@ export default function RitualPageTemplate({ ritual }) {
       {/* Puja Time Zone Converter */}
       <PujaTimeConverter 
         ritualName={ritual.title}
-        onSelectLocation={(locStr) => setBookingTimezone(locStr)}
+        onSelectLocation={handleSelectTimezone}
       />
 
       {/* Core details layout */}

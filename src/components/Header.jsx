@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, ChevronDown, Sparkles, Calendar, MessageSquare, ChevronRight } from 'lucide-react';
 import VKVVLogo from './VKVVLogo';
@@ -55,10 +55,23 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
+  const drawerRef = useRef(null);
+
   // Close on route change
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
+
+  const closeDrawer = () => {
+    setIsOpen(false);
+  };
+
+  const handleOverlayPointerDown = (e) => {
+    // Only close if target is strictly outside the drawer container
+    if (drawerRef.current && !drawerRef.current.contains(e.target)) {
+      setIsOpen(false);
+    }
+  };
 
   const handleWhatsAppMenuClick = () => {
     const waUrl = "https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20about%20booking%20a%20sacred%20ritual%20with%20live%20video%20guidance.";
@@ -465,6 +478,8 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             display: flex;
             justify-content: flex-end;
             animation: fadeInOverlay 0.25s ease-out;
+            pointer-events: auto;
+            touch-action: pan-y;
           }
           @keyframes fadeInOverlay {
             from { opacity: 0; }
@@ -483,6 +498,9 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             flex-direction: column;
             overflow: hidden;
             animation: slideDrawerRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+            pointer-events: auto;
+            position: relative;
+            z-index: 1000001;
           }
           @keyframes slideDrawerRight {
             from { transform: translateX(100%); }
@@ -561,6 +579,9 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             border: 1px solid transparent;
             transition: all 0.15s ease;
             touch-action: manipulation;
+            cursor: pointer;
+            pointer-events: auto;
+            -webkit-tap-highlight-color: rgba(212, 175, 55, 0.2);
           }
           .drawer-link:hover {
             background: rgba(255, 255, 255, 0.06);
@@ -681,14 +702,15 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
       {isOpen && (
         <div 
           className="mobile-nav-overlay" 
-          onClick={() => setIsOpen(false)}
+          onPointerDown={handleOverlayPointerDown}
+          onClick={handleOverlayPointerDown}
           role="dialog"
           aria-modal="true"
           aria-label="Navigation Menu Drawer"
         >
           <div 
             className="mobile-nav-drawer" 
-            onClick={(e) => e.stopPropagation()}
+            ref={drawerRef}
           >
             
             {/* Drawer Header with Sacred Brand and Close Button */}

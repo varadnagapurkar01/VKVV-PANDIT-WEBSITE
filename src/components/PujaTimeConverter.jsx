@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Globe, ArrowRightLeft, MessageSquare, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { trackWhatsAppClick, trackTimezoneConvert } from '../services/analytics';
@@ -153,12 +153,14 @@ export default function PujaTimeConverter({ ritualName, onSelectLocation, classN
   const activeCityName = cityConfig.id === 'device' ? `${deviceTz.split('/').pop().replace(/_/g, ' ')} (My Device)` : cityConfig.city;
   const locationSummary = cityConfig.id === 'device' ? `Local Timezone: ${deviceTz}` : `${cityConfig.city} (${cityConfig.country} / ${cityConfig.tz})`;
 
-  // Notify parent component for booking form prefill
+  // Notify parent component for booking form prefill (guarded against re-render loops)
+  const lastReportedLocRef = useRef('');
   useEffect(() => {
-    if (onSelectLocation) {
+    if (onSelectLocation && locationSummary && locationSummary !== lastReportedLocRef.current) {
+      lastReportedLocRef.current = locationSummary;
       onSelectLocation(locationSummary);
     }
-  }, [selectedCityId, deviceTz, onSelectLocation]);
+  }, [locationSummary, onSelectLocation]);
 
   // Compute Converted Date/Time
   let istDetails = { time: '', weekday: '', date: '', isoDate: '', tzAbbr: 'IST' };
@@ -794,26 +796,37 @@ export default function PujaTimeConverter({ ritualName, onSelectLocation, classN
 
         @media (max-width: 768px) {
           .puja-time-converter-section {
-            padding: 2.5rem 0.75rem;
+            padding: 2.5rem 1rem;
           }
 
           .converter-card {
             padding: 1.25rem 1rem;
             border-radius: 16px;
+            overflow: hidden;
+            max-width: 100%;
+            box-sizing: border-box;
           }
 
           .converter-mode-toggle {
             grid-template-columns: 1fr;
-            gap: 0.35rem;
+            gap: 0.45rem;
+            width: 100%;
+            box-sizing: border-box;
           }
 
           .mode-btn {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             min-height: 44px;
+            width: 100%;
+            box-sizing: border-box;
+            word-break: break-word;
           }
 
           .output-card {
             padding: 1.15rem 1rem;
+            overflow: hidden;
+            max-width: 100%;
+            box-sizing: border-box;
           }
 
           .output-time-display {
@@ -823,17 +836,17 @@ export default function PujaTimeConverter({ ritualName, onSelectLocation, classN
 
         @media (max-width: 400px) {
           .puja-time-converter-section {
-            padding: 2rem 0.5rem;
+            padding: 2rem 0.75rem;
           }
           .converter-card {
-            padding: 1rem 0.75rem;
+            padding: 1.1rem 0.85rem;
           }
           .output-card {
             padding: 1rem 0.75rem;
           }
           .mode-btn {
-            font-size: 0.78rem;
-            padding: 0.5rem 0.5rem;
+            font-size: 0.8rem;
+            padding: 0.55rem 0.65rem;
           }
         }
       `}</style>
