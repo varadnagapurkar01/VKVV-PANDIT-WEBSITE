@@ -1,11 +1,27 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MessageSquare, ShieldCheck, HeartHandshake, Globe2, Sparkles, CheckCircle2, Calendar, ArrowRight } from 'lucide-react';
+import { 
+  MessageSquare, 
+  ShieldCheck, 
+  HeartHandshake, 
+  Globe2, 
+  Sparkles, 
+  CheckCircle2, 
+  Calendar, 
+  ArrowRight,
+  Video,
+  Languages,
+  ShoppingBag,
+  Award,
+  ChevronDown,
+  ChevronUp
+} from 'lucide-react';
 import FeaturedAnnualSeva from '../components/FeaturedAnnualSeva';
-import AboutUsHeritage from '../components/AboutUsHeritage';
 import SacredContactSuite from '../components/SacredContactSuite';
 import PujaTimeConverter from '../components/PujaTimeConverter';
+import LifeEventsQuiz from '../components/LifeEventsQuiz';
+import ProcessStrip from '../components/ProcessStrip';
 
 import { useLanguage } from '../context/LanguageContext';
 import { usePricing } from '../context/PricingContext';
@@ -24,6 +40,7 @@ export default function Home({ onOpenGuide }) {
     date: new Date().toISOString().split('T')[0]
   });
   const [submittedQuickBar, setSubmittedQuickBar] = useState(false);
+  const [showHeritageStory, setShowHeritageStory] = useState(false);
 
   const handleQuickBooking = async (e) => {
     e.preventDefault();
@@ -31,7 +48,6 @@ export default function Home({ onOpenGuide }) {
       bookingBarData.ritual
     )}%20for%20${encodeURIComponent(bookingBarData.location)}%20on%20${bookingBarData.date}%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`;
 
-    // Fire events BEFORE redirect with transport_type: 'beacon'
     trackGenerateLead({
       lead_type: 'booking_form_submission',
       form_name: 'home_quick_booking',
@@ -55,7 +71,6 @@ export default function Home({ onOpenGuide }) {
     });
     setSubmittedQuickBar(true);
 
-    // Send Web3Forms email notification (max 4 sec timeout)
     await sendLeadNotification({
       name: 'Quick Bar Visitor',
       phone: 'Provided on WhatsApp',
@@ -79,6 +94,90 @@ export default function Home({ onOpenGuide }) {
     });
   }, []);
 
+  const whyVkvv = {
+    en: {
+      badge: "The VKVV Distinction",
+      title: "Why Hindu Families Worldwide Choose Us",
+      subtitle: "Vedic authenticity without the hassle.",
+      cards: [
+        {
+          icon: <Video size={24} />,
+          title: "1-on-1 Live HD Video",
+          desc: "Private personal session with our Pandit guiding your hands in real time."
+        },
+        {
+          icon: <ShoppingBag size={24} />,
+          title: "Zero Samagri Stress",
+          desc: "Simple grocery substitute lists tailored for USA, UK, Canada & global stores."
+        },
+        {
+          icon: <Languages size={24} />,
+          title: "Trilingual Guidance",
+          desc: "Clear explanations in English, Hindi, or Marathi so children understand every shloka."
+        },
+        {
+          icon: <Award size={24} />,
+          title: "20+ Yrs Gurukul Lineage",
+          desc: "Hereditary Pandits trained in exact Sanskrit swara resonance and Gotra Vidhi."
+        }
+      ]
+    },
+    hi: {
+      badge: "हमारी विशेषता",
+      title: "विश्व भर के परिवार हमें क्यों चुनते हैं?",
+      subtitle: "पूर्ण वैदिक शुचिता, बिना किसी असुविधा के।",
+      cards: [
+        {
+          icon: <Video size={24} />,
+          title: "१-ऑन-१ लाइव वीडियो कॉल",
+          desc: "पंडित जी आपके सम्मुख उपस्थित होकर हाथों-हाथ हर विधि संपन्न कराते हैं।"
+        },
+        {
+          icon: <ShoppingBag size={24} />,
+          title: "सामग्री का कोई तनाव नहीं",
+          desc: "विदेशों में सुपरमार्केट में मिलने वाली सामान्य वस्तुओं के साथ सरल विकल्प।"
+        },
+        {
+          icon: <Languages size={24} />,
+          title: "सरल भाषा में भावार्थ",
+          desc: "हिन्दी, मराठी या अंग्रेजी में स्पष्ट अर्थ ताकि बच्चे भी परंपरा से जुड़ें।"
+        },
+        {
+          icon: <Award size={24} />,
+          title: "२०+ वर्ष गुरुकुल परंपरा",
+          desc: "सगोत्र संकल्प और शुद्ध संस्कृत मंत्रोच्चार में प्रशिक्षित पारंपरिक पंडित।"
+        }
+      ]
+    },
+    mr: {
+      badge: "आमचे वैशिष्ट्य",
+      title: "जगभरातील कुटुंबे आमची निवड का करतात?",
+      subtitle: "पूर्ण शास्त्रोक्त शुद्धता, कोणताही ताण न घेता.",
+      cards: [
+        {
+          icon: <Video size={24} />,
+          title: "थेट १-ऑन-१ व्हिडिओ कॉल",
+          desc: "गुरुजी प्रत्यक्ष समोर उपस्थित राहून पूजा विधींचे थेट मार्गदर्शन करतात."
+        },
+        {
+          icon: <ShoppingBag size={24} />,
+          title: "साहित्याचा ताण नाही",
+          desc: "परदेशातील साध्या किराणा मालामध्ये मिळणाऱ्या पर्यायी साहित्याची सुलभ यादी."
+        },
+        {
+          icon: <Languages size={24} />,
+          title: "सोप्या भाषेत स्पष्टीकरण",
+          desc: "मराठी, इंग्रजी किंवा हिंदीत विधींचा अर्थ जेणेकरून मुलेही उत्साहाने सहभागी होतील."
+        },
+        {
+          icon: <Award size={24} />,
+          title: "२०+ वर्षे गुरुकुल परंपरा",
+          desc: "सगोत्र संकल्प आणि शुद्ध संस्कृत मंत्रोच्चारात पारंगत वंशपरंपरागत पंडित."
+        }
+      ]
+    }
+  }[language] || {};
+
   return (
     <main className="home-page">
 
@@ -87,11 +186,11 @@ export default function Home({ onOpenGuide }) {
         className="bg-maroon-sanctuary home-hero-section"
         style={{
           position: 'relative',
-          minHeight: '76vh',
+          minHeight: '74vh',
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
-          padding: '4rem 0'
+          padding: '3.5rem 0'
         }}
       >
         {/* Floating Petal Particles */}
@@ -103,16 +202,11 @@ export default function Home({ onOpenGuide }) {
           <div className="petal-particle" style={{ left: '88%', animationDelay: '3s' }} />
         </div>
 
-        {/* Ambient Glow - Now Animated via CSS/Framer */}
+        {/* Ambient Glow */}
         <motion.div 
           animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.45, 0.3] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           style={{ position: 'absolute', top: '20%', left: '40%', transform: 'translate(-50%, -50%)', width: '700px', height: '700px', background: 'radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 60%)', pointerEvents: 'none', filter: 'blur(60px)' }} 
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.2, 0.1] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          style={{ position: 'absolute', bottom: '-10%', right: '10%', transform: 'translate(50%, 50%)', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(200,75,31,0.15) 0%, transparent 70%)', pointerEvents: 'none', filter: 'blur(70px)' }} 
         />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
@@ -120,11 +214,17 @@ export default function Home({ onOpenGuide }) {
 
             {/* Left Content */}
             <motion.div 
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h1 style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.9rem)', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: '1.25', marginBottom: '1.1rem', textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
+              {/* Badge */}
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(217,119,6,0.18)', padding: '0.35rem 1rem', borderRadius: '50px', border: '1px solid rgba(245,158,11,0.45)', color: '#FCD34D', fontSize: '0.8rem', fontWeight: '800', marginBottom: '1rem', letterSpacing: '0.04em' }}>
+                <Sparkles size={14} color="#F59E0B" />
+                <span>{hero.badge || "🪔 Auspicious Diwali & Vedic Pujas 2026"}</span>
+              </div>
+
+              <h1 style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.9rem)', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: '1.25', marginBottom: '0.85rem', textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
                 {hero.title.includes('—') ? (
                   <>
                     {hero.title.split('—')[0]}<br />
@@ -137,10 +237,28 @@ export default function Home({ onOpenGuide }) {
                 )}
               </h1>
 
-              <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.88)', lineHeight: '1.7', marginBottom: '2rem', maxWidth: '540px' }}>
+              {/* Max 1-2 Short Lines Subtitle */}
+              <p style={{ fontSize: '1.02rem', color: 'rgba(255,255,255,0.88)', lineHeight: '1.6', marginBottom: '1.5rem', maxWidth: '520px' }}>
                 {hero.subtitle}
               </p>
 
+              {/* 3 Prominent Visual Benefit Chips */}
+              <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.35rem 0.85rem', borderRadius: '50px', fontSize: '0.8rem', color: '#FFFDF5' }}>
+                  <Video size={14} color="#F59E0B" />
+                  <span>Live 1-on-1 HD Video</span>
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.35rem 0.85rem', borderRadius: '50px', fontSize: '0.8rem', color: '#FFFDF5' }}>
+                  <ShoppingBag size={14} color="#F59E0B" />
+                  <span>Pantry Substitutes</span>
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.35rem 0.85rem', borderRadius: '50px', fontSize: '0.8rem', color: '#FFFDF5' }}>
+                  <Languages size={14} color="#F59E0B" />
+                  <span>EN · हिन्दी · मराठी</span>
+                </div>
+              </div>
+
+              {/* Hero CTA Row */}
               <div className="hero-cta-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1.25rem' }}>
                 <a
                   href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20book%20Diwali%20Lakshmi%20Puja%20with%20live%20guidance."
@@ -159,7 +277,7 @@ export default function Home({ onOpenGuide }) {
                   <MessageSquare size={18} />
                   <span>{hero.ctaWhatsApp}</span>
                 </a>
-                <button onClick={onOpenGuide} className="btn-outline-gold">
+                <button type="button" onClick={onOpenGuide} className="btn-outline-gold">
                   <Sparkles size={16} style={{ color: '#D4AF37' }} />
                   <span>{common.nav.askAI}</span>
                 </button>
@@ -177,69 +295,66 @@ export default function Home({ onOpenGuide }) {
                 </Link>
               </div>
 
-              <div className="hero-trust-bar" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1.5rem', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 1rem', borderRadius: '50px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+              <div className="hero-trust-bar" style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid rgba(212,175,55,0.15)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.8rem' }}>
                   <Globe2 size={15} color="#D4AF37" /><span>USA · UK · Canada · AUS</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 1rem', borderRadius: '50px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.8rem' }}>
                   <ShieldCheck size={15} color="#D4AF37" /><span>Authentic Sanskrit Vidhi</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.8rem', background: 'rgba(255,255,255,0.05)', padding: '0.4rem 1rem', borderRadius: '50px', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                  <HeartHandshake size={15} color="#D4AF37" /><span>Zero Samagri Stress</span>
                 </div>
               </div>
             </motion.div>
 
             {/* Right — Quick Booking Card */}
             <motion.div 
-              initial={{ opacity: 0, y: 30, scale: 0.98 }}
+              initial={{ opacity: 0, y: 25, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="home-quick-booking-card" style={{ padding: 'clamp(1.25rem, 3.5vw, 2rem)', background: 'rgba(42,14,8,0.92)', border: '1.5px solid var(--accent-gold-border)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', borderRadius: '20px', backdropFilter: 'blur(12px)', boxSizing: 'border-box', width: '100%' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
-                  <h3 style={{ color: '#FFFDF5', fontSize: '1.15rem', fontFamily: 'var(--font-heading)', margin: 0 }}>{quickBooking?.title || "Consult on Muhurat & Puja"}</h3>
+              <div className="home-quick-booking-card" style={{ padding: 'clamp(1.25rem, 3vw, 1.85rem)', background: 'rgba(42,14,8,0.94)', border: '1.5px solid var(--accent-gold-border)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)', borderRadius: '20px', backdropFilter: 'blur(12px)', boxSizing: 'border-box', width: '100%' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
+                  <h3 style={{ color: '#FFFDF5', fontSize: '1.12rem', fontFamily: 'var(--font-heading)', margin: 0 }}>{quickBooking?.title || "Consult on Muhurat & Puja"}</h3>
                   <span style={{ background: 'rgba(212,175,55,0.15)', color: '#D4AF37', fontSize: '0.72rem', fontWeight: '700', padding: '0.2rem 0.55rem', borderRadius: '4px' }}>{quickBooking?.badge || "Live Guided"}</span>
                 </div>
 
-                {/* Warm Country Pricing Indicator */}
+                {/* Country Pricing Indicator */}
                 <div 
                   style={{ 
                     background: 'rgba(212,175,55,0.12)', 
                     border: '1px solid rgba(212,175,55,0.3)', 
                     borderRadius: '12px', 
-                    padding: '0.75rem 0.95rem', 
-                    marginBottom: '1.1rem' 
+                    padding: '0.7rem 0.9rem', 
+                    marginBottom: '1rem' 
                   }}
                 >
-                  <div style={{ fontSize: '0.78rem', color: '#FCD34D', fontWeight: '700', marginBottom: '0.25rem' }}>
+                  <div style={{ fontSize: '0.76rem', color: '#FCD34D', fontWeight: '700', marginBottom: '0.2rem' }}>
                     {language === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन' : language === 'hi' ? 'VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन' : 'One live video-guided session, guided by VKVV Pandit'}
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                     <span className="price-detect-lock" style={{ fontSize: '1.25rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)' }}>
                       {countryData.displayPrice}
                     </span>
-                    <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.75)' }}>
+                    <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.75)' }}>
                       / session ({countryData.name})
                     </span>
                   </div>
                 </div>
 
-                <form onSubmit={handleQuickBooking} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%', boxSizing: 'border-box' }}>
+                <form onSubmit={handleQuickBooking} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', width: '100%', boxSizing: 'border-box' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: '600', color: '#D4AF37', marginBottom: '0.35rem' }}>{quickBooking?.ceremonyLabel || "Ceremony"}</label>
+                    <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: '700', color: '#D4AF37', marginBottom: '0.3rem' }}>{quickBooking?.ceremonyLabel || "Ceremony"}</label>
                     <select
                       value={bookingBarData.ritual}
                       onChange={e => setBookingBarData({ ...bookingBarData, ritual: e.target.value })}
                       className="booking-native-input"
                     >
                       {(quickBooking?.options || [
-                        "Navratri Ghatasthapana & Daily Puja",
-                        "5-10 Min Live Sankalp + Durga Saptashati Path",
-                        "Nav Chandi Pooja & Maha Yagna",
+                        "Diwali Lakshmi Pooja & Chopda Pujan",
                         "Griha Pravesh & Vastu Shanti",
                         "Shri Satyanarayan Puja & Katha",
-                        "Shri Rudrabhishek Puja"
+                        "Shri Rudrabhishek Puja",
+                        "Janmotsav / Birthday Pooja",
+                        "Nav Chandi Pooja & Maha Yagna"
                       ]).map((opt, i) => (
                         <option key={i} value={opt} style={{ background: '#2A0E08' }}>{opt}</option>
                       ))}
@@ -249,8 +364,7 @@ export default function Home({ onOpenGuide }) {
                   <div className="booking-form-row">
                     <div className="booking-field-col">
                       <label className="booking-field-label">
-                        {quickBooking?.locationLabel || "Country / Timezone"}{' '}
-                        <span style={{ opacity: 0.55, fontWeight: 400, fontSize: '0.72rem' }}>(Optional)</span>
+                        {quickBooking?.locationLabel || "Country / Timezone"}
                       </label>
                       <input
                         type="text"
@@ -271,14 +385,14 @@ export default function Home({ onOpenGuide }) {
                     </div>
                   </div>
 
-                  <button type="submit" className="btn-saffron-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.25rem', minHeight: '48px' }}>
+                  <button type="submit" className="btn-saffron-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.2rem', minHeight: '48px' }}>
                     <Calendar size={16} />
                     <span>{quickBooking?.submitBtn || "Check Auspicious Muhurat"}</span>
                   </button>
                 </form>
 
                 {submittedQuickBar && (
-                  <div style={{ marginTop: '0.85rem', padding: '0.65rem', background: 'rgba(37,211,102,0.15)', border: '1px solid #25D366', borderRadius: '8px', color: '#25D366', fontSize: '0.82rem', textAlign: 'center' }}>
+                  <div style={{ marginTop: '0.75rem', padding: '0.55rem', background: 'rgba(37,211,102,0.15)', border: '1px solid #25D366', borderRadius: '8px', color: '#25D366', fontSize: '0.8rem', textAlign: 'center' }}>
                     {quickBooking?.successMsg || "✔ Opening WhatsApp with Acharya ji..."}
                   </div>
                 )}
@@ -289,51 +403,85 @@ export default function Home({ onOpenGuide }) {
         </div>
       </section>
 
-      {/* ── 1.5. PUJA TIME ZONE CONVERTER (GLOBAL ALIGNMENT) ── */}
+      {/* ── 2. QUICK OCCASION FINDER (MINI QUIZ) ───────────────────── */}
+      <LifeEventsQuiz />
+
+      {/* ── 3. VISUAL 4-STEP PROCESS STRIP ─────────────────────────── */}
+      <ProcessStrip />
+
+      {/* ── 4. WHY VKVV PANDIT VISUAL GRID ─────────────────────────── */}
+      <section style={{ padding: '3.75rem 0', background: '#FAF6F0', borderBottom: '1px solid rgba(212,175,55,0.25)' }}>
+        <div className="container" style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 1rem' }}>
+          
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(212,175,55,0.15)', border: '1px solid rgba(212,175,55,0.4)', color: '#8B6914', padding: '0.35rem 1rem', borderRadius: '50px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <ShieldCheck size={14} color="#D4AF37" />
+              <span>{whyVkvv.badge}</span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.4rem)', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 0.4rem', lineHeight: '1.25' }}>
+              {whyVkvv.title}
+            </h2>
+            <p style={{ color: '#6B4C2A', fontSize: '0.98rem', margin: 0 }}>
+              {whyVkvv.subtitle}
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem' }}>
+            {(whyVkvv.cards || []).map((card, idx) => (
+              <div 
+                key={idx}
+                style={{
+                  background: '#FFFFFF',
+                  borderRadius: '18px',
+                  border: '1.5px solid rgba(212,175,55,0.3)',
+                  padding: '1.5rem 1.25rem',
+                  boxShadow: '0 6px 20px rgba(42,14,8,0.05)',
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}
+              >
+                <div style={{ width: '46px', height: '46px', borderRadius: '12px', background: 'rgba(212,175,55,0.14)', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1rem' }}>
+                  {card.icon}
+                </div>
+                <h3 style={{ fontSize: '1.08rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 0.45rem', fontWeight: '800' }}>
+                  {card.title}
+                </h3>
+                <p style={{ color: '#5C4E43', fontSize: '0.86rem', lineHeight: '1.55', margin: 0 }}>
+                  {card.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ── 5. PUJA TIME ZONE CONVERTER (GLOBAL ALIGNMENT) ─────────── */}
       <PujaTimeConverter 
         ritualName="Diwali Lakshmi Pooja & Chopda Pujan"
         onSelectLocation={handleSelectLocation}
       />
 
-      {/* ── 2. VEDIC PURITY MEETS MODERN CONVENIENCE (FAMILY STORY) ─ */}
-      <section className="section-spacious bg-sacred-pattern" style={{ borderBottom: '1px solid var(--border-gold)' }}>
-        <div className="container">
-          <div className="home-story-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3.5rem', alignItems: 'center' }}>
-
-            {/* Photo — Feature Presentation & Natural Aspect Ratio */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.98, y: 20 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            >
-              {/* Ambient Golden Glow Halo */}
-              <div 
-                style={{ 
-                  position: 'absolute', 
-                  inset: '-10px', 
-                  background: 'radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(180, 83, 9, 0.03) 70%, transparent 100%)', 
-                  filter: 'blur(35px)', 
-                  zIndex: 0,
-                  pointerEvents: 'none'
-                }} 
-              />
-
-              {/* Master Photographic Frame */}
+      {/* ── 6. REAL PHOTO TRUST & HERITAGE SHOWCASE ─────────────────── */}
+      <section style={{ padding: '3.75rem 0', background: '#FFFDF9', borderBottom: '1px solid var(--border-gold)' }}>
+        <div className="container" style={{ maxWidth: '1080px', margin: '0 auto', padding: '0 1rem' }}>
+          
+          <div className="home-story-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'center' }}>
+            
+            {/* Real Photographic Proof */}
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <div 
                 className="home-story-photo-frame"
                 style={{ 
                   position: 'relative',
-                  zIndex: 1,
                   width: '100%',
-                  minHeight: '480px',
-                  maxHeight: '520px',
+                  minHeight: '340px',
+                  maxHeight: '440px',
                   background: 'linear-gradient(145deg, #1C0F08 0%, #120A05 100%)',
-                  borderRadius: '24px', 
-                  padding: '0.85rem', 
+                  borderRadius: '22px', 
+                  padding: '0.75rem', 
                   border: '1.5px solid rgba(212, 175, 55, 0.35)',
-                  boxShadow: '0 24px 55px rgba(28, 15, 8, 0.22), 0 0 30px rgba(212, 175, 55, 0.12)',
+                  boxShadow: '0 20px 45px rgba(28, 15, 8, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -346,268 +494,213 @@ export default function Home({ onOpenGuide }) {
                   style={{
                     width: '100%',
                     height: '100%',
-                    maxHeight: '495px',
+                    maxHeight: '420px',
                     objectFit: 'contain',
-                    borderRadius: '18px',
-                    display: 'block',
-                    transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
+                    borderRadius: '16px',
+                    display: 'block'
                   }}
                 />
 
-                {/* Integrated Trust Lineage Overlay Badge */}
                 <div 
                   style={{ 
                     position: 'absolute', 
-                    bottom: '1.1rem', 
-                    right: '1.1rem', 
-                    background: 'rgba(22, 11, 6, 0.92)', 
+                    bottom: '1rem', 
+                    right: '1rem', 
+                    background: 'rgba(22, 11, 6, 0.94)', 
                     color: '#FAF6F0', 
                     border: '1px solid rgba(212, 175, 55, 0.45)', 
-                    borderRadius: '14px', 
-                    padding: '0.75rem 1.2rem', 
-                    boxShadow: '0 10px 25px rgba(0,0,0,0.6)',
+                    borderRadius: '12px', 
+                    padding: '0.65rem 1rem', 
                     backdropFilter: 'blur(10px)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '2px'
                   }}
                 >
-                  <div style={{ fontSize: '1.35rem', fontWeight: '800', color: '#F59E0B', fontFamily: 'var(--font-heading)', lineHeight: 1.1 }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#F59E0B', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
                     {institutionStory?.experienceBadge?.years || "20+ Years"}
                   </div>
-                  <div style={{ fontSize: '0.76rem', color: '#D1C7BD', letterSpacing: '0.02em', fontWeight: 500 }}>
+                  <div style={{ fontSize: '0.74rem', color: '#D1C7BD', fontWeight: 500 }}>
                     {institutionStory?.experienceBadge?.label || "Hereditary Pandit Lineage"}
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Text */}
-            <motion.div 
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--accent-gold-light)', color: '#7A5B0B', padding: '0.35rem 0.9rem', borderRadius: '50px', fontSize: '0.82rem', fontWeight: '700', marginBottom: '1rem' }}>
-                <HeartHandshake size={15} color="#D4AF37" />
-                <span>{institutionStory.badge || institutionStory.subtitle}</span>
+            {/* Concise Visual Narrative */}
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'var(--accent-gold-light)', color: '#7A5B0B', padding: '0.35rem 0.9rem', borderRadius: '50px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '0.85rem' }}>
+                <HeartHandshake size={14} color="#D4AF37" />
+                <span>{institutionStory.badge || "Living Vedic Lineage"}</span>
               </div>
 
-              <h2 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)', color: 'var(--secondary)', marginBottom: '1rem', fontFamily: 'var(--font-heading)', lineHeight: '1.3' }}>
+              <h2 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)', color: 'var(--secondary)', marginBottom: '0.85rem', fontFamily: 'var(--font-heading)', lineHeight: '1.25' }}>
                 {institutionStory.title}
               </h2>
 
-              {institutionStory.para1 ? (
-                <>
-                  <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '0.75rem' }}>
-                    {institutionStory.para1}
-                  </p>
-                  <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1.1rem' }}>
-                    {institutionStory.para2}
-                  </p>
-                </>
-              ) : (
-                <p style={{ fontSize: '0.98rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1.25rem' }}>
-                  {institutionStory.content}
-                </p>
-              )}
+              <p style={{ fontSize: '0.96rem', color: 'var(--text-secondary)', lineHeight: '1.65', marginBottom: '1.25rem' }}>
+                {institutionStory.para1 || "Guiding Hindu families across India and the globe through life's most sacred milestones with authentic Sanskrit vidhi and heartfelt care."}
+              </p>
 
-              {institutionStory.validityQuote && (
-                <div style={{
-                  margin: '1.1rem 0 1.5rem',
-                  padding: '1rem 1.25rem',
-                  background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(180, 83, 9, 0.05) 100%)',
-                  borderLeft: '4px solid #D4AF37',
-                  borderRadius: '0 12px 12px 0',
-                  color: '#2A0E08',
-                  fontStyle: 'italic',
-                  fontSize: '0.96rem',
-                  lineHeight: '1.65',
-                  fontWeight: '500'
-                }}>
-                  "{institutionStory.validityQuote}"
-                </div>
-              )}
-
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', marginBottom: '1.75rem', padding: 0 }}>
+              {/* 3 Metric Pills */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginBottom: '1.5rem' }}>
                 {(institutionStory?.bullets || [
-                  { title: '1-on-1 Personalized Guidance', desc: 'Pandit leads every family member through Sankalp & mantras step-by-step' },
-                  { title: 'Zero Samagri Stress', desc: 'Grocery substitute lists provided days before the ceremony' },
-                  { title: 'Gotra & Varna Vidhi', desc: 'Ceremonies conducted per your ancestral lineage' }
+                  { title: '1-on-1 Personalized Guidance', desc: 'Step-by-step mantra chanting with live feedback' },
+                  { title: 'Zero Samagri Stress', desc: 'Supermarket substitutes sent days before the puja' },
+                  { title: 'Gotra & Varna Vidhi', desc: 'Ceremonies performed per your ancestral heritage' }
                 ]).map((bullet, i) => (
-                  <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', fontSize: '0.92rem', color: 'var(--text-primary)' }}>
-                    <CheckCircle2 size={18} color="#D4AF37" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+                    <CheckCircle2 size={17} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
                     <span><strong>{bullet.title}:</strong> {bullet.desc}</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              {/* Collapsible Full Heritage Story (Preserves Complete Text in DOM for SEO) */}
+              <div style={{ marginBottom: '1.5rem' }}>
+                <button
+                  type="button"
+                  onClick={() => setShowHeritageStory(!showHeritageStory)}
+                  style={{ background: 'none', border: 'none', color: '#B45309', fontWeight: '700', fontSize: '0.86rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', padding: 0 }}
+                >
+                  <span>{showHeritageStory ? "Hide In-Depth Story" : "Read Full Family Heritage Story"}</span>
+                  {showHeritageStory ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
+
+                {showHeritageStory && (
+                  <div style={{ marginTop: '0.75rem', padding: '1rem', background: '#FAF6F0', borderRadius: '12px', border: '1px solid #EFE5D5', fontSize: '0.88rem', color: '#5C4E43', lineHeight: '1.65' }}>
+                    <p style={{ margin: '0 0 0.5rem' }}>{institutionStory.para2}</p>
+                    {institutionStory.validityQuote && (
+                      <div style={{ fontStyle: 'italic', color: '#92400E', fontWeight: '600' }}>
+                        "{institutionStory.validityQuote}"
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <a
                   href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20about%20booking%20an%20authentic%20Vedic%20puja."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold-primary"
-                  onClick={() => {
-                    trackWhatsAppClick({
-                      link_url: 'https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20about%20booking%20an%20authentic%20Vedic%20puja.',
-                      link_text: institutionStory.ctaWhatsApp || 'Book on WhatsApp',
-                      button_location: 'home_trust_section',
-                      transport_type: 'beacon'
-                    });
-                  }}
+                  style={{ padding: '0.8rem 1.6rem', fontSize: '0.92rem' }}
                 >
                   <MessageSquare size={17} />
                   <span>{institutionStory.ctaWhatsApp || 'Book on WhatsApp'}</span>
                 </a>
 
                 {institutionStory.ctaAbout && (
-                  <Link to="/about" className="btn-outline-gold" style={{ color: 'var(--secondary)', borderColor: 'rgba(212,175,55,0.5)', background: 'transparent' }}>
+                  <Link to="/about" className="btn-outline-gold" style={{ color: 'var(--secondary)', borderColor: 'rgba(212,175,55,0.5)', background: 'transparent', padding: '0.8rem 1.4rem', fontSize: '0.92rem' }}>
                     <span>{institutionStory.ctaAbout}</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={15} />
                   </Link>
                 )}
               </div>
-            </motion.div>
+
+            </div>
 
           </div>
+
         </div>
       </section>
 
-      {/* ── 3.5. FEATURED ANNUAL VEDIC SEVA SECTION ───────────────── */}
+      {/* ── 7. FEATURED ANNUAL VEDIC SEVA SECTION ─────────────────── */}
       <FeaturedAnnualSeva />
 
-      {/* ── 4. OUR SERVICES GRID ─────────────────────────────────── */}
-      <section style={{ background: 'linear-gradient(180deg, #FDF8EF 0%, #FAF3E0 100%)', borderTop: '1px solid var(--border-gold)', padding: '5.5rem 0' }}>
-        <div className="container">
+      {/* ── 8. OUR SACRED SERVICES GRID ───────────────────────────── */}
+      <section style={{ background: 'linear-gradient(180deg, #FDF8EF 0%, #FAF3E0 100%)', borderTop: '1px solid var(--border-gold)', padding: '4.5rem 0' }}>
+        <div className="container" style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
 
-          {/* Section Header */}
-          <motion.div 
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 3.5rem' }}
-          >
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(212,175,55,0.15)', color: '#8B6914', padding: '0.45rem 1.2rem', borderRadius: '50px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '0.85rem', border: '1px solid rgba(212,175,55,0.45)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(212,175,55,0.15)', color: '#8B6914', padding: '0.35rem 1rem', borderRadius: '50px', fontSize: '0.78rem', fontWeight: '800', marginBottom: '0.65rem', border: '1px solid rgba(212,175,55,0.45)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               <Sparkles size={14} color="#D4AF37" />
               <span>{servicesSection?.badge || "Our Sacred Services"}</span>
             </div>
-            
-            <div style={{ fontFamily: 'var(--font-devanagari, serif)', color: '#B45309', fontStyle: 'italic', fontSize: '1.02rem', marginBottom: '0.65rem' }}>
-              "{servicesSection?.shloka || "शुभं करोति कल्याणम् आरोग्यं धनसंपदा । शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते ॥"}"
-            </div>
 
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginBottom: '0.9rem', lineHeight: '1.2', fontWeight: '800' }}>
+            <h2 style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.8rem)', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginBottom: '0.65rem', lineHeight: '1.2', fontWeight: '800' }}>
               {servicesSection?.title || "Pooja & Ritual Services We Perform"}
             </h2>
-            <p style={{ fontSize: '1.05rem', color: '#6B4C2A', lineHeight: '1.75', maxWidth: '580px', margin: '0 auto' }}>
+            <p style={{ fontSize: '0.98rem', color: '#6B4C2A', lineHeight: '1.6', margin: '0 auto' }}>
               {servicesSection?.subtitle || "Every ritual performed with authentic Sanskrit vidhi. Consult directly on WhatsApp — we guide every step."}
             </p>
-          </motion.div>
+          </div>
 
-          {/* Services Grid */}
-          <div className="services-scroll-track" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1.6rem' }}>
+          <div className="services-scroll-track" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '1.35rem' }}>
             {servicesList.map((service, idx) => (
-              <motion.div
+              <div
                 key={idx}
                 className="services-scroll-card"
-                initial={{ opacity: 0, y: 25, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.5, delay: (idx % 6) * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                   background: '#FFFFFF',
-                  borderRadius: '20px',
-                  border: '1.5px solid rgba(212,175,55,0.35)',
-                  boxShadow: '0 6px 28px rgba(42,14,8,0.07)',
+                  borderRadius: '18px',
+                  border: '1.5px solid rgba(212,175,55,0.3)',
+                  boxShadow: '0 6px 24px rgba(42,14,8,0.06)',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease',
-                  cursor: 'pointer'
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-6px)';
-                  e.currentTarget.style.boxShadow = '0 20px 45px rgba(212,175,55,0.25)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 6px 28px rgba(42,14,8,0.07)';
+                  transition: 'transform 0.25s ease, box-shadow 0.25s ease'
                 }}
               >
-                {/* Image */}
                 <img
                   src={service.img}
                   alt={service.name}
                   loading="lazy"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    display: 'block'
-                  }}
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                 />
 
-                {/* Details */}
-                <div style={{ padding: '1.25rem 1.2rem 1.3rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', flex: 1 }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: 0, lineHeight: '1.3' }}>
-                    {service.name}
-                  </h3>
-                  <p style={{ fontSize: '0.82rem', color: '#5C3D1A', lineHeight: '1.55', margin: 0 }}>
-                    {service.line1}
-                  </p>
-                  <p style={{ fontSize: '0.78rem', color: '#8C7A5A', lineHeight: '1.5', margin: 0, fontStyle: 'italic' }}>
-                    {service.line2}
-                  </p>
+                <div style={{ padding: '1.15rem 1rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', flex: 1, justifyContent: 'space-between' }}>
+                  <div>
+                    <h3 style={{ fontSize: '0.98rem', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 0.35rem', lineHeight: '1.3' }}>
+                      {service.name}
+                    </h3>
+                    <p style={{ fontSize: '0.8rem', color: '#5C3D1A', lineHeight: '1.5', margin: 0 }}>
+                      {service.line1}
+                    </p>
+                  </div>
+
                   <a
                     href={`https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(service.name)}%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      marginTop: '0.5rem',
+                      marginTop: '0.65rem',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '0.45rem',
-                      padding: '0.65rem 1rem',
+                      padding: '0.65rem 0.85rem',
                       background: 'linear-gradient(135deg, #25D366 0%, #1aa84f 100%)',
                       color: '#fff',
                       borderRadius: '10px',
-                      fontSize: '0.84rem',
+                      fontSize: '0.82rem',
                       fontWeight: '700',
                       textDecoration: 'none',
-                      boxShadow: '0 3px 12px rgba(37,211,102,0.28)',
-                      transition: 'opacity 0.2s, transform 0.18s'
+                      boxShadow: '0 3px 10px rgba(37,211,102,0.25)'
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.opacity = '0.88'; e.currentTarget.style.transform = 'scale(1.02)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.transform = 'scale(1)'; }}
                   >
                     <MessageSquare size={14} />
-                    {servicesSection?.ctaCard || "Consult on WhatsApp"}
+                    <span>{servicesSection?.ctaCard || "Consult on WhatsApp"}</span>
                   </a>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
         </div>
       </section>
 
-      {/* ── 5. ABOUT US & 20+ YEARS HERITAGE SHOWCASE ─────────────── */}
-      <AboutUsHeritage />
-
-      {/* ── 6. SACRED CONTACT & CHANNELS SUITE ────────────────────── */}
+      {/* ── 9. SACRED CONTACT SUITE ───────────────────────────────── */}
       <SacredContactSuite />
 
       <style>{`
-        /* ── Hero Discovery Quick Links ── */
         .hero-discovery-row {
           display: flex;
           gap: 0.75rem;
           flex-wrap: wrap;
           align-items: center;
-          margin-bottom: 2rem;
+          margin-bottom: 1.75rem;
           width: 100%;
         }
         .hero-discovery-btn {
@@ -634,7 +727,6 @@ export default function Home({ onOpenGuide }) {
           transform: translateY(-1px);
         }
 
-        /* ── Booking Form Grid & Inputs ── */
         .booking-form-row {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -649,10 +741,10 @@ export default function Home({ onOpenGuide }) {
         }
         .booking-field-label {
           display: block;
-          font-size: 0.78rem;
-          font-weight: 600;
+          font-size: 0.76rem;
+          font-weight: 700;
           color: #D4AF37;
-          margin-bottom: 0.35rem;
+          margin-bottom: 0.3rem;
           word-break: break-word;
         }
         .booking-native-input {
@@ -681,11 +773,10 @@ export default function Home({ onOpenGuide }) {
           color-scheme: dark;
         }
 
-        /* ══ HOME PAGE — MOBILE RESPONSIVE OVERRIDES ══ */
         @media (max-width: 768px) {
           .home-hero-section {
             min-height: auto !important;
-            padding: 2.5rem 0 !important;
+            padding: 2.25rem 0 !important;
           }
           .home-hero-grid {
             grid-template-columns: 1fr !important;
@@ -696,8 +787,8 @@ export default function Home({ onOpenGuide }) {
             gap: 2rem !important;
           }
           .home-story-photo-frame {
-            min-height: 260px !important;
-            max-height: 340px !important;
+            min-height: 250px !important;
+            max-height: 320px !important;
           }
           .hero-cta-row {
             flex-direction: column !important;
@@ -719,23 +810,9 @@ export default function Home({ onOpenGuide }) {
             justify-content: space-between !important;
             padding: 0.7rem 1.15rem !important;
           }
-          .hero-trust-bar {
-            flex-direction: column !important;
-            gap: 0.7rem !important;
-          }
           .booking-form-row {
             grid-template-columns: 1fr !important;
             gap: 0.75rem !important;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .home-hero-section {
-            padding: 1.75rem 0 !important;
-          }
-          .home-quick-booking-card {
-            padding: 1.25rem 1rem !important;
-            border-radius: 16px !important;
           }
         }
       `}</style>

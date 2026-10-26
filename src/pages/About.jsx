@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   ShieldCheck, 
@@ -19,6 +19,7 @@ import { useLanguage } from '../context/LanguageContext';
 export default function About() {
   const { content } = useLanguage();
   const ab = content.about;
+  const [showFullLineage, setShowFullLineage] = useState(false);
 
   const pillarIcons = [
     <Video size={24} className="pillar-icon" />,
@@ -102,18 +103,57 @@ export default function About() {
               <h2 className="lineage-story-heading">
                 {ab.lineage?.title || "A Hereditary Calling Passed Down Through Generations"}
               </h2>
+              
+              {/* Visual 3 Highlights */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.85rem', margin: '1.25rem 0' }}>
+                <div style={{ background: '#FFFFFF', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <span style={{ fontSize: '1.4rem' }}>🕉️</span>
+                  <div>
+                    <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>20+ Years Lineage</div>
+                    <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Passed across generations</div>
+                  </div>
+                </div>
+                <div style={{ background: '#FFFFFF', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <span style={{ fontSize: '1.4rem' }}>📜</span>
+                  <div>
+                    <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Pure Sanskrit Swara</div>
+                    <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Zero phonetic shortcuts</div>
+                  </div>
+                </div>
+                <div style={{ background: '#FFFFFF', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <span style={{ fontSize: '1.4rem' }}>🌐</span>
+                  <div>
+                    <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Global Live Video</div>
+                    <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>USA, UK, Canada & India</div>
+                  </div>
+                </div>
+              </div>
+
               <div className="lineage-text-body">
-                <p>
-                  {ab.lineage?.para1}
-                </p>
-                <p>
-                  {ab.lineage?.para2}
-                </p>
-                <div className="gurukul-trust-box">
+                <div className="gurukul-trust-box" style={{ marginBottom: '1.25rem' }}>
                   <Award size={22} className="gurukul-icon" />
                   <div>
                     {ab.lineage?.gurukulBox || "Gurukul-Trained Pandits: Mastered in exact swara (phonetic resonance), Vedic mantras, Gotra sankalp, and traditional ritual Vidhi with zero shortcuts."}
                   </div>
+                </div>
+
+                {/* Collapsible Detailed Narrative (Preserved in DOM for SEO/Prerender) */}
+                <div style={{ marginTop: '1rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowFullLineage(!showFullLineage)}
+                    style={{ background: 'none', border: 'none', color: '#B45309', fontWeight: '700', fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer', padding: 0 }}
+                  >
+                    <span>{showFullLineage ? "Hide Detailed Story" : "Read Full Family Heritage Story"}</span>
+                    {showFullLineage ? "▲" : "▼"}
+                  </button>
+
+                  {showFullLineage && (
+                    <div style={{ marginTop: '0.75rem', padding: '1.1rem', background: '#FFFFFF', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.25)', fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: '1.7' }}>
+                      <p style={{ margin: '0 0 0.65rem' }}>{ab.lineage?.para1}</p>
+                      <p style={{ margin: 0 }}>{ab.lineage?.para2}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>

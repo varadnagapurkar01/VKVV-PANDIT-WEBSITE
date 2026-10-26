@@ -47,6 +47,32 @@ export default function RefundPolicy() {
       {/* ── CONTENT CONTAINER ────────────────────────────── */}
       <section className="section-padding">
         <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
+          
+          {/* Executive Visual Summary */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+            <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <span style={{ fontSize: '1.4rem' }}>🔄</span>
+              <div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>100% Full Refund</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>When cancelled 24+ hours before session</div>
+              </div>
+            </div>
+            <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <span style={{ fontSize: '1.4rem' }}>🗓️</span>
+              <div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Free Rescheduling</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Adjust date/time with 24 hours notice</div>
+              </div>
+            </div>
+            <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <span style={{ fontSize: '1.4rem' }}>⚡</span>
+              <div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Prompt Return</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Processed in 5-7 business days</div>
+              </div>
+            </div>
+          </div>
+
           <div 
             style={{ 
               background: '#FFFFFF', 

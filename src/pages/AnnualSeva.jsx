@@ -203,10 +203,10 @@ export default function AnnualSeva() {
                 </a>
               </div>
 
-              {/* Trust badge */}
+              {/* Authentic Lineage Trust Badge */}
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', color: '#FDE68A', fontSize: '0.86rem', opacity: 0.9 }}>
                 <ShieldCheck size={18} color="#F59E0B" />
-                <span>{language === 'mr' ? "२०+ वर्षांची ऋग्वेदीय परंपरा • ४५०+ समाधानी कुटुंबे" : language === 'hi' ? "२०+ वर्षों की ऋग्वेदीय परंपरा • ४५०+ संतुष्ट परिवार" : "20+ Years Rigvedic Lineage • Trusted by 450+ Families"}</span>
+                <span>{language === 'mr' ? "२०+ वर्षांची ऋग्वेदीय परंपरा • शास्त्रोक्त सगोत्र संकल्प" : language === 'hi' ? "२०+ वर्षों की ऋग्वेदीय परंपरा • प्रामाणिक सगोत्र संकल्प" : "20+ Years Rigvedic Lineage • Authentic Gotra Sankalpa"}</span>
               </div>
             </div>
 

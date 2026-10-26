@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 export default function AboutUsHeritage() {
   const { content } = useLanguage();
+  const [showStory, setShowStory] = React.useState(false);
   const hs = content?.home?.heritageStory || {
     badge: "A Living Vedic Heritage",
     shloka: "सत्यं वद । धर्मं चर । स्वाध्यायान्मा प्रमदः ॥",
@@ -69,20 +70,56 @@ export default function AboutUsHeritage() {
             </h2>
 
             <div className="heritage-narrative-body">
-              <p className="heritage-lead-para">
+              <p className="heritage-lead-para" style={{ marginBottom: '1.25rem' }}>
                 {hs.para1}
               </p>
-              <p>
-                {hs.para2}
-              </p>
-              <p>
-                {hs.para3}
-              </p>
-              <div className="nri-dedication-box">
-                <Globe2 size={20} className="nri-box-icon" />
-                <p>
-                  {hs.nriBox}
-                </p>
+
+              {/* 3 Visual Highlights */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.8rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <span style={{ fontSize: '1.3rem' }}>🕉️</span>
+                  <div>
+                    <div style={{ fontWeight: '800', fontSize: '0.85rem', color: '#FDE68A' }}>20+ Yrs Lineage</div>
+                    <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.7)' }}>Passed down in family</div>
+                  </div>
+                </div>
+                <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.8rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <span style={{ fontSize: '1.3rem' }}>📜</span>
+                  <div>
+                    <div style={{ fontWeight: '800', fontSize: '0.85rem', color: '#FDE68A' }}>Vedic Swara</div>
+                    <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.7)' }}>Sanskrit accuracy</div>
+                  </div>
+                </div>
+                <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.8rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <span style={{ fontSize: '1.3rem' }}>🌐</span>
+                  <div>
+                    <div style={{ fontWeight: '800', fontSize: '0.85rem', color: '#FDE68A' }}>Zero Stress</div>
+                    <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.7)' }}>Pantry grocery lists</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Collapsible Full Narrative (DOM Preserved for SEO/Prerender) */}
+              <div style={{ marginBottom: '1.5rem' }}>
+                <button
+                  type="button"
+                  onClick={() => setShowStory(!showStory)}
+                  style={{ background: 'none', border: 'none', color: '#F59E0B', fontWeight: '700', fontSize: '0.86rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', padding: 0 }}
+                >
+                  <span>{showStory ? "Hide In-Depth Story" : "Read Full Lineage Story"}</span>
+                  <span>{showStory ? "▲" : "▼"}</span>
+                </button>
+
+                {showStory && (
+                  <div style={{ marginTop: '0.85rem', padding: '1rem', background: 'rgba(255,255,255,0.05)', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.2)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.85)', lineHeight: '1.65' }}>
+                    <p style={{ margin: '0 0 0.65rem' }}>{hs.para2}</p>
+                    <p style={{ margin: '0 0 0.75rem' }}>{hs.para3}</p>
+                    <div className="nri-dedication-box" style={{ margin: 0 }}>
+                      <Globe2 size={18} className="nri-box-icon" />
+                      <p style={{ margin: 0, fontSize: '0.85rem' }}>{hs.nriBox}</p>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

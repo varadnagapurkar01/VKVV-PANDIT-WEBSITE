@@ -1,42 +1,155 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, ShieldCheck, Sparkles, MessageSquare, Clock, Globe, HeartHandshake } from 'lucide-react';
-import { MarigoldDivider } from '../components/Motifs';
+import { Check, ShieldCheck, Sparkles, MessageSquare, Clock, Globe, HeartHandshake, Video, Calendar, ArrowRight } from 'lucide-react';
 import { usePricing } from '../context/PricingContext';
 import { useLanguage } from '../context/LanguageContext';
 import { trackWhatsAppClick } from '../services/analytics';
+import { openWhatsApp } from '../services/leadService';
+import SacredContactSuite from '../components/SacredContactSuite';
 
 export default function Pricing() {
-  const { country, countryData, isIndia } = usePricing();
+  const { countryData } = usePricing();
   const { language } = useLanguage();
 
-  const pricingTitles = {
-    en: 'One live video-guided session, guided by VKVV Pandit',
-    mr: 'VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन',
-    hi: 'VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन'
+  const t = {
+    en: {
+      badge: "Honest & Transparent Dakshina",
+      title: "Transparent Ritual Guidance Fees",
+      subtitle: "One clear price for Hindu families worldwide. 1-on-1 private video guidance with pure Vedic sanctity.",
+      cardPill: "Live 1-on-1 Vedic Guidance",
+      sessionHeading: "One live video-guided session, guided by VKVV Pandit",
+      sessionSub: "Personalized ceremony conducted live for your family milestone, festival, or sankalp with authentic Sanskrit recitations.",
+      dakshinaLabel: "Dakshina",
+      perSession: "/ session",
+      durationBadge: "Complete family ceremony · Duration: 60 - 90 mins",
+      includedTitle: "What is included in your live session:",
+      inclusions: [
+        { title: "Live 1-on-1 Private HD Video", desc: "Connect via Zoom, Google Meet, or WhatsApp with our Pandit guiding your family hands-on" },
+        { title: "Vedic Gotra & Family Sankalpa", desc: "Sacred invocation recited with all family members' names and ancestral Gotra" },
+        { title: "Supermarket Prep Checklist", desc: "Pantry-friendly grocery substitute list provided days in advance" },
+        { title: "Trilingual Family Explanations", desc: "Continuous guidance in English, Hindi, or Marathi so children understand every step" },
+        { title: "Global Timezone Alignment", desc: "Auspicious Muhurat scheduled matching your local morning or evening hours" },
+        { title: "Complete Aarti & Ashirvachan", desc: "Dhyan, Avahan, Abhishek, Aarti, and personalized Vedic blessings" }
+      ],
+      guaranteeTitle: "Our Shastric Transparency Commitments",
+      guarantees: [
+        {
+          icon: <Globe size={22} />,
+          title: "Global Timezone Match",
+          desc: "Scheduled around your clock across USA, UK, Canada, Australia, UAE, and Singapore."
+        },
+        {
+          icon: <HeartHandshake size={22} />,
+          title: "Zero Sourcing Stress",
+          desc: "Pantry-friendly substitute lists designed for life away from India."
+        },
+        {
+          icon: <Clock size={22} />,
+          title: "Flexible Rescheduling",
+          desc: "Travel or meeting delay? Reschedule anytime with 24 hours advance notice."
+        }
+      ],
+      paymentNotice: "Payment Transparency: Session bookings are secured upon full advance payment; payments are processed by a third-party PCI-DSS compliant payment processor; we do not store card details on our servers.",
+      ctaBtn: `Book Live Session (${countryData.displayPrice})`,
+      ctaSub: "Direct connection via WhatsApp (+91 8600671512) · We confirm your Muhurat immediately."
+    },
+    hi: {
+      badge: "पारदर्शी एवं प्रामाणिक दक्षिणा",
+      title: "पारदर्शी पूजा मार्गदर्शन दक्षिणा",
+      subtitle: "विश्व भर के हिंदू परिवारों के लिए स्पष्ट, सम्मानजनक एवं पारदर्शी शुल्क। पूर्ण वैदिक शुचिता सहित लाइव मार्गदर्शन।",
+      cardPill: "१-ऑन-१ लाइव वैदिक मार्गदर्शन",
+      sessionHeading: "VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन",
+      sessionSub: "आपके पारिवारिक संस्कार, पर्व अथवा संकल्प हेतु शुद्ध संस्कृत मंत्रोच्चार सहित व्यक्तिगत लाइव पूजा सत्र।",
+      dakshinaLabel: "दक्षिणा",
+      perSession: "/ सत्र",
+      durationBadge: "संपूर्ण पारिवारिक अनुष्ठान · समय: ६० - ९० मिनट",
+      includedTitle: "आपके लाइव पूजा सत्र में क्या सम्मिलित है:",
+      inclusions: [
+        { title: "१-ऑन-१ निजी HD वीडियो कॉल", desc: "Zoom, Google Meet या WhatsApp द्वारा पंडित जी का प्रत्यक्ष मार्गदर्शन" },
+        { title: "सगोत्र वैदिक संकल्प", desc: "परिवार के सभी सदस्यों के नाम व गोत्र सहित विधिवत वैदिक संकल्प" },
+        { title: "सरल किराना चेकलिस्ट", desc: "घर पर आसानी से मिलने वाली पूजा सामग्री की पूर्व तैयारी सूची" },
+        { title: "सरल भाषा में भावार्थ", desc: "हिन्दी, मराठी या अंग्रेजी में मंत्रों का सुंदर अर्थ ताकि बच्चे भी समझें" },
+        { title: "स्थानीय समय अनुकूलन", desc: "आपके देश के समय अनुसार शुभ मुहूर्त का सटीक निर्धारण" },
+        { title: "आरती व महा आशीर्वचन", desc: "ध्यान, आवाहन, अभिषेक, आरती एवं संपूर्ण परिवार को पावन आशीर्वाद" }
+      ],
+      guaranteeTitle: "हमारी शास्त्रीय शुचिता प्रतिज्ञा",
+      guarantees: [
+        {
+          icon: <Globe size={22} />,
+          title: "वैश्विक समय अनुकूलन",
+          desc: "USA, UK, कनाडा, ऑस्ट्रेलिया आदि देशों के समय अनुसार सुलभ सत्र।"
+        },
+        {
+          icon: <HeartHandshake size={22} />,
+          title: "सामग्री का कोई तनाव नहीं",
+          desc: "विदेशों में मिलने वाली सामान्य वस्तुओं के साथ सरल पूजा विकल्प।"
+        },
+        {
+          icon: <Clock size={22} />,
+          title: "लचीला पुनर्निर्धारण",
+          desc: "यात्रा अथवा व्यस्तता होने पर २४ घंटे पूर्व निःशुल्क समय परिवर्तन।"
+        }
+      ],
+      paymentNotice: "भुगतान पारदर्शिता: सत्र बुकिंग पूर्ण अग्रिम दक्षिणा द्वारा सुरक्षित की जाती है; भुगतान सुरक्षित PCI-DSS अनुपालन गेटवे द्वारा होता है; कार्ड विवरण सुरक्षित रहते हैं।",
+      ctaBtn: `लाइव पूजा सत्र बुक करें (${countryData.displayPrice})`,
+      ctaSub: "WhatsApp (+91 8600671512) पर सीधा संपर्क · शुभ मुहूर्त की तत्काल पुष्टि।"
+    },
+    mr: {
+      badge: "पारदर्शक व शास्त्रोक्त दक्षिणा",
+      title: "पारदर्शक पूजा मार्गदर्शन शुल्क",
+      subtitle: "जगभरातील हिंदू कुटुंबांसाठी स्पष्ट व प्रामाणिक दक्षिणा. १-ऑन-१ थेट व्हिडिओ पूजा मार्गदर्शन.",
+      cardPill: "थेट १-ऑन-१ वैदिक मार्गदर्शन",
+      sessionHeading: "VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन",
+      sessionSub: "कुटुंबातील शुभ प्रसंग, सण किंवा संकल्पासाठी शुद्ध संस्कृत मंत्रोच्चारासह वैयक्तिक पूजा सत्र.",
+      dakshinaLabel: "दक्षिणा",
+      perSession: "/ सत्र",
+      durationBadge: "संपूर्ण कौटुंबिक विधी · कालावधी: ६० - ९० मिनिटे",
+      includedTitle: "थेट पूजा सत्रामध्ये काय समाविष्ट आहे:",
+      inclusions: [
+        { title: "थेट १-ऑन-१ खाजगी HD व्हिडिओ कॉल", desc: "Zoom, Google Meet किंवा WhatsApp वरून गुरुजींचे प्रत्यक्ष मार्गदर्शन" },
+        { title: "सगोत्र वैदिक कौटुंबिक संकल्प", desc: "कुटुंबातील सर्व सदस्यांच्या नावे व गोत्रासह विधिवत संकल्प" },
+        { title: "स्थानिक किराणा साहित्याची यादी", desc: "स्थानिक दुकानांमध्ये मिळणाऱ्या साहित्याची सोपी चेकलिस्ट आधीच दिली जाते" },
+        { title: "सर्वांना समजेल असे सोपे स्पष्टीकरण", desc: "मराठी, इंग्रजी किंवा हिंदीत विधींचा अर्थ जेणेकरून मुलेही उत्साहाने भाग घेतील" },
+        { title: "स्थानिक वेळेनुसार अचूक मुहूर्त", desc: "तुमच्या परदेशातील वेळेनुसार सकाळी किंवा संध्याकाळी अनुकूल वेळ" },
+        { title: "आरती व विशेष आशीर्वचन", desc: "ध्यान, आवाहन, अभिषेक, आरती व संपूर्ण कुटुंबासाठी आशीर्वाद" }
+      ],
+      guaranteeTitle: "आमची प्रामाणिक शास्त्रीय तत्त्वे",
+      guarantees: [
+        {
+          icon: <Globe size={22} />,
+          title: "जागतिक वेळेची सोय",
+          desc: "अमेरिका, लंडन, कॅनडा, ऑस्ट्रेलिया येथील स्थानिक वेळेनुसार सत्र नियोजन."
+        },
+        {
+          icon: <HeartHandshake size={22} />,
+          title: "साहित्याचा कोणताही ताण नाही",
+          desc: "परदेशातील सुपरमार्केटमध्ये सहज मिळणाऱ्या पर्यायी साहित्यासह सोपी पूजा."
+        },
+        {
+          icon: <Clock size={22} />,
+          title: "वेळ बदलण्याची मुभा",
+          desc: "काही अडचण आल्यास २४ तास आधी कळवून सत्राची वेळ विनामूल्य बदलू शकता."
+        }
+      ],
+      paymentNotice: "पेमेंट सुरक्षा: सर्व सत्रे आगाऊ दक्षिणेसह आरक्षित केली जातात; सर्व पेमेंट्स PCI-DSS सुरक्षित पेमेंट गेटवेद्वारे होतात; आम्ही कार्ड माहिती साठवत नाही.",
+      ctaBtn: `थेट पूजा सत्र बुक करा (${countryData.displayPrice})`,
+      ctaSub: "WhatsApp (+91 8600671512) वर त्वरित संपर्क · शुभ मुहूर्त निश्चिती."
+    }
+  }[language] || t.en;
+
+  const handleWhatsAppBooking = () => {
+    const msg = `Namaste VKVV Pandit. I would like to book a live video-guided ritual session for our family (${countryData.name} - ${countryData.displayPrice}).`;
+    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(msg)}`;
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: `Book Session (${countryData.name} ${countryData.displayPrice})`,
+      button_location: 'pricing_page_main_card'
+    });
+    openWhatsApp(waUrl);
   };
-
-  const bookingBtnLabels = {
-    en: 'Book Live Session on WhatsApp',
-    mr: 'WhatsApp वर थेट पूजा बुक करा',
-    hi: 'WhatsApp पर लाइव पूजा बुक करें'
-  };
-
-  const whatsappMessage = `Namaste VKVV Pandit. I would like to book a live video-guided ritual session for our family (${countryData.name} - ${countryData.displayPrice}).`;
-  const whatsappUrl = `https://wa.me/918600671512?text=${encodeURIComponent(whatsappMessage)}`;
-
-  const sessionIncludes = [
-    'Live 1-on-1 HD Video Guidance (Zoom, Google Meet, or WhatsApp)',
-    'Traditional Vedic Gotra & Family Sankalpa with Sanskrit chanting',
-    'Localized supermarket prep checklist provided in advance (easy pantry substitutes)',
-    'Full step-by-step guidance in English, Hindi, or Marathi',
-    'Auspicious Muhurat alignment tailored to your local timezone',
-    'Real-time guidance through every step: Dhyan, Avahan, Abhishek, and Aarti',
-    'Covers Satyanarayan, Vastu Shanti, Janmotsav, Diwali Lakshmi Puja, or Shanti Paat'
-  ];
 
   return (
-    <main className="pricing-page" style={{ background: '#FAF6F0', minHeight: '100vh' }}>
+    <main className="pricing-page" style={{ background: '#FAF6F0', minHeight: '100vh', paddingBottom: '4rem' }}>
       
       {/* ── HERO ─────────────────────────────────────────── */}
       <section 
@@ -46,56 +159,57 @@ export default function Pricing() {
           textAlign: 'center',
           color: '#FFFDF5',
           borderBottom: '1px solid var(--accent-gold-border)',
-          position: 'relative',
           background: 'radial-gradient(ellipse at 50% 20%, #2A1108 0%, #150704 100%)'
         }}
       >
-        <div className="container" style={{ position: 'relative', zIndex: 1, maxWidth: '820px', margin: '0 auto' }}>
+        <div className="container" style={{ maxWidth: '820px', margin: '0 auto' }}>
           <div 
             style={{ 
               display: 'inline-flex', 
               alignItems: 'center', 
-              gap: '0.5rem', 
+              gap: '0.45rem', 
               background: 'rgba(212,175,55,0.18)', 
               border: '1px solid rgba(212,175,55,0.4)', 
               color: '#F59E0B', 
-              padding: '0.4rem 1.2rem', 
+              padding: '0.35rem 1.15rem', 
               borderRadius: '50px', 
-              fontSize: '0.85rem', 
-              fontWeight: '700', 
-              marginBottom: '1.25rem' 
+              fontSize: '0.82rem', 
+              fontWeight: '800', 
+              marginBottom: '1rem',
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase'
             }}
           >
-            <Sparkles size={16} />
-            <span>Transparent & Honest Dakshina</span>
+            <Sparkles size={14} />
+            <span>{t.badge}</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.1rem, 4vw, 3.1rem)', fontFamily: 'var(--font-heading)', marginBottom: '1rem', color: '#FFFDF5' }}>
-            Transparent Ritual Guidance Fees
+          <h1 style={{ fontSize: 'clamp(2.1rem, 4vw, 3.2rem)', fontFamily: 'var(--font-heading)', marginBottom: '0.85rem', color: '#FFFDF5', lineHeight: '1.2' }}>
+            {t.title}
           </h1>
           
-          <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.08rem', lineHeight: '1.7', marginBottom: '2rem' }}>
-            Clear, honest pricing for Hindu families worldwide. Every session includes personalized 1-on-1 live video guidance, authentic Gotra chanting, and pantry-friendly preparation lists.
+          <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '1.05rem', lineHeight: '1.65', maxWidth: '680px', margin: '0 auto' }}>
+            {t.subtitle}
           </p>
         </div>
       </section>
 
-      {/* ── MAIN OFFERING CARD (WARM, NO COMPARISON TABLE) ── */}
-      <section className="section-padding" style={{ padding: '4rem 1rem' }}>
-        <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
+      {/* ── MAIN LUXURY PRICE CARD (ONE VISITOR COUNTRY PRICE ONLY) ── */}
+      <section className="section-padding" style={{ padding: '3.75rem 1rem' }}>
+        <div className="container" style={{ maxWidth: '880px', margin: '0 auto' }}>
           
           <div 
             style={{
               background: '#FFFFFF',
               borderRadius: '24px',
               border: '2px solid #D4AF37',
-              boxShadow: '0 16px 45px rgba(212,175,55,0.18)',
-              padding: 'clamp(1.25rem, 4vw, 3.5rem)',
+              boxShadow: '0 16px 45px rgba(212,175,55,0.16)',
+              padding: 'clamp(1.5rem, 4vw, 3rem)',
               position: 'relative',
               boxSizing: 'border-box'
             }}
           >
-            {/* Top pill */}
+            {/* Top Badge */}
             <div 
               style={{ 
                 display: 'inline-block',
@@ -110,25 +224,25 @@ export default function Pricing() {
                 marginBottom: '1.25rem'
               }}
             >
-              Live 1-on-1 Vedic Guidance
+              {t.cardPill}
             </div>
 
-            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 0.75rem', lineHeight: '1.3', wordBreak: 'break-word' }}>
-              {pricingTitles[language] || pricingTitles.en}
+            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 0.65rem', lineHeight: '1.3' }}>
+              {t.sessionHeading}
             </h2>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.02rem', lineHeight: '1.65', margin: '0 0 2rem' }}>
-              Personalized ceremony conducted live for your family milestone, festival, or sankalp with authentic Sanskrit recitations, Gotra invocation, and step-by-step guidance.
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.98rem', lineHeight: '1.6', margin: '0 0 1.75rem' }}>
+              {t.sessionSub}
             </p>
 
             {/* Price Box */}
             <div 
               style={{ 
                 background: 'linear-gradient(135deg, #FAF6F0 0%, #F5EDE0 100%)',
-                border: '1px solid rgba(212,175,55,0.4)',
-                borderRadius: '16px',
-                padding: 'clamp(1rem, 3vw, 2rem)',
-                margin: '0 0 2.25rem',
+                border: '1.5px solid rgba(212,175,55,0.4)',
+                borderRadius: '18px',
+                padding: 'clamp(1.1rem, 3vw, 1.75rem)',
+                margin: '0 0 2rem',
                 display: 'flex',
                 alignItems: 'baseline',
                 justifyContent: 'space-between',
@@ -138,111 +252,95 @@ export default function Pricing() {
               }}
             >
               <div>
-                <div style={{ fontSize: '0.85rem', color: '#7A5B0B', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
-                  Dakshina ({countryData.name})
+                <div style={{ fontSize: '0.8rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
+                  {t.dakshinaLabel} ({countryData.name})
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
-                  <span className="price-detect-lock" style={{ fontSize: 'clamp(2.5rem, 6vw, 3.4rem)', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)' }}>
+                  <span className="price-detect-lock" style={{ fontSize: 'clamp(2.4rem, 6vw, 3.4rem)', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
                     {countryData.displayPrice}
                   </span>
-                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', fontWeight: '500' }}>
-                    / session
+                  <span style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', fontWeight: '600' }}>
+                    {t.perSession}
                   </span>
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#6B4C2A', marginTop: '0.35rem' }}>
-                  Complete family session · Typical duration: 60 - 90 mins
+                <div style={{ fontSize: '0.84rem', color: '#6B4C2A', marginTop: '0.4rem', fontWeight: '500' }}>
+                  {t.durationBadge}
                 </div>
               </div>
             </div>
 
-            {/* Inclusions */}
-            <div style={{ marginBottom: '2.5rem' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#2A0E08', marginBottom: '1.1rem', fontFamily: 'var(--font-heading)' }}>
-                What is included in your live session:
+            {/* Inclusions Grid */}
+            <div style={{ marginBottom: '2.25rem' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#2A0E08', marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>
+                {t.includedTitle}
               </h3>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                {sessionIncludes.map((feat, idx) => (
-                  <li key={idx} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', fontSize: '0.95rem', color: '#374151', lineHeight: '1.5' }}>
-                    <Check size={18} color="#059669" style={{ flexShrink: 0, marginTop: '3px' }} />
-                    <span>{feat}</span>
-                  </li>
+              
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+                {t.inclusions.map((feat, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start', background: '#FAF6F0', padding: '0.85rem 1rem', borderRadius: '12px', border: '1px solid #EFE5D5' }}>
+                    <Check size={18} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <div>
+                      <div style={{ fontWeight: '700', fontSize: '0.9rem', color: '#2A0E08', marginBottom: '0.15rem' }}>{feat.title}</div>
+                      <div style={{ fontSize: '0.8rem', color: '#5C4E43', lineHeight: '1.45' }}>{feat.desc}</div>
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
             {/* CTA Button */}
-            <a 
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={handleWhatsAppBooking}
               className="btn-gold-primary"
               style={{ 
                 width: '100%', 
                 justifyContent: 'center', 
                 padding: '1rem 1.5rem', 
-                textAlign: 'center', 
-                textDecoration: 'none',
                 fontSize: '1.05rem',
                 fontWeight: '800',
                 borderRadius: '14px',
+                border: 'none',
+                cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.65rem'
-              }}
-              onClick={() => {
-                trackWhatsAppClick({
-                  link_url: whatsappUrl,
-                  link_text: `Book Session (${countryData.name} ${countryData.displayPrice})`,
-                  button_location: 'pricing_page_main_card'
-                });
+                gap: '0.65rem',
+                boxShadow: '0 6px 20px rgba(212,175,55,0.35)'
               }}
             >
               <MessageSquare size={20} />
-              <span>{bookingBtnLabels[language] || bookingBtnLabels.en}</span>
-            </a>
+              <span>{t.ctaBtn}</span>
+            </button>
 
             <p style={{ textAlign: 'center', fontSize: '0.82rem', color: '#8C7A5A', marginTop: '1rem', marginBottom: 0 }}>
-              Direct connection via WhatsApp (+91 8600671512) · We confirm your Muhurat and share the altar prep list immediately.
+              {t.ctaSub}
             </p>
           </div>
 
-          {/* ── 3 WARM TRUST PILLARS ── */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginTop: '3rem' }}>
-            <div style={{ background: '#FFFFFF', padding: '1.6rem', borderRadius: '16px', border: '1px solid rgba(212,175,55,0.25)' }}>
-              <Globe size={24} color="#D4AF37" style={{ marginBottom: '0.75rem' }} />
-              <h4 style={{ margin: '0 0 0.4rem', color: '#2A0E08', fontSize: '1rem', fontWeight: '700' }}>Global Timezone Alignment</h4>
-              <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
-                Convenient scheduling around your family's calendar in USA, UK, Canada, Australia, UAE, Singapore & Europe.
-              </p>
-            </div>
-
-            <div style={{ background: '#FFFFFF', padding: '1.6rem', borderRadius: '16px', border: '1px solid rgba(212,175,55,0.25)' }}>
-              <HeartHandshake size={24} color="#D4AF37" style={{ marginBottom: '0.75rem' }} />
-              <h4 style={{ margin: '0 0 0.4rem', color: '#2A0E08', fontSize: '1rem', fontWeight: '700' }}>Zero Samagri Stress</h4>
-              <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
-                We provide practical supermarket substitutes readily found in local grocery stores anywhere in the world.
-              </p>
-            </div>
-
-            <div style={{ background: '#FFFFFF', padding: '1.6rem', borderRadius: '16px', border: '1px solid rgba(212,175,55,0.25)' }}>
-              <Clock size={24} color="#D4AF37" style={{ marginBottom: '0.75rem' }} />
-              <h4 style={{ margin: '0 0 0.4rem', color: '#2A0E08', fontSize: '1rem', fontWeight: '700' }}>Flexible Rescheduling</h4>
-              <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: '1.55' }}>
-                Flight or meeting changes? Reschedule your ceremony session with 24 hours notice at no extra charge.
-              </p>
-            </div>
+          {/* ── 3 TRUST PILLARS ── */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginTop: '2.5rem' }}>
+            {t.guarantees.map((g, i) => (
+              <div key={i} style={{ background: '#FFFFFF', padding: '1.35rem', borderRadius: '16px', border: '1px solid rgba(212,175,55,0.25)' }}>
+                <div style={{ color: '#D4AF37', marginBottom: '0.65rem' }}>{g.icon}</div>
+                <h4 style={{ margin: '0 0 0.35rem', color: '#2A0E08', fontSize: '0.98rem', fontWeight: '700' }}>{g.title}</h4>
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>{g.desc}</p>
+              </div>
+            ))}
           </div>
 
-          {/* ── SECURITY & COMPLIANCE NOTICE ── */}
-          <div style={{ marginTop: '2.5rem', padding: '1.5rem', borderRadius: '16px', background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <ShieldCheck size={26} color="#D4AF37" style={{ flexShrink: 0 }} />
-            <p style={{ margin: 0, fontSize: '0.85rem', color: '#5C3D1A', lineHeight: '1.55' }}>
-              <strong>Payment Transparency:</strong> Session bookings are secured upon full advance payment; payments are processed by a third-party PCI-DSS compliant payment processor; we do not store card details on our servers.
+          {/* ── PAYMENT & COMPLIANCE NOTICE ── */}
+          <div style={{ marginTop: '2rem', padding: '1.25rem 1.35rem', borderRadius: '16px', background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
+            <ShieldCheck size={24} color="#D4AF37" style={{ flexShrink: 0 }} />
+            <p style={{ margin: 0, fontSize: '0.84rem', color: '#5C3D1A', lineHeight: '1.5' }}>
+              {t.paymentNotice}
             </p>
           </div>
 
         </div>
       </section>
+
+      {/* ── SACRED CONTACT SUITE ────────────────── */}
+      <SacredContactSuite />
 
     </main>
   );

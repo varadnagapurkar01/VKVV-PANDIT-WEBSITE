@@ -1,145 +1,210 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
 import { 
   Sparkles, 
   MessageSquare, 
-  ShieldCheck, 
-  CheckCircle2, 
   Video, 
   Globe, 
   Clock, 
   ArrowRight,
   Flame,
-  HelpCircle,
-  Award,
-  BookOpen
+  ChevronDown,
+  ChevronUp,
+  ShoppingBag,
+  Languages
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePricing } from '../context/PricingContext';
 import { trackWhatsAppClick } from '../services/analytics';
+import { openWhatsApp } from '../services/leadService';
 import PujaTimeConverter from '../components/PujaTimeConverter';
-import { MarigoldDivider } from '../components/Motifs';
+import SacredContactSuite from '../components/SacredContactSuite';
 
 export default function Diwali() {
   const { language, content } = useLanguage();
   const { countryData } = usePricing();
   const diwaliContent = content.diwali || {};
   const {
-    hero = {},
-    trustPillars = [],
-    sections = {},
-    trust = {},
-    ctaBanner = {}
+    sections = {}
   } = diwaliContent;
 
-  const whatsappBaseUrl = "https://wa.me/918600671512";
-  const whatsappHeroUrl = `${whatsappBaseUrl}?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20book%20Diwali%20Lakshmi%20Puja%20with%20live%20guidance%20for%20our%20family.`;
+  const [showInDepth, setShowInDepth] = useState(false);
 
-  const sessionGuideLabels = {
-    en: 'One live video-guided session, guided by VKVV Pandit',
-    mr: 'VKVV पंडित यांच्या थेट मार्गदर्शनाखाली १ सत्र',
-    hi: 'VKVV पंडित के लाइव मार्गदर्शन में १ सत्र'
+  const t = {
+    en: {
+      badge: "🪔 Auspicious Diwali Maha Lakshmi Puja 2026",
+      title: "Diwali Lakshmi Puja, Live from Home",
+      subtitle: "Perform authentic Diwali Lakshmi Puja, Chopda Pujan & Kuber Aradhana at home with live video guidance wherever you live.",
+      atAGlance: "Diwali Puja At A Glance",
+      duration: "60 - 75 mins",
+      languages: "English · हिन्दी · मराठी",
+      prep: "Household Items (Diya, Coins, Books)",
+      flowTitle: "Diwali Lakshmi Puja in 4 Sacred Steps",
+      steps: [
+        { num: "01", title: "Shubh Deep & Ganesh Pujan", desc: "Lighting the altar ghee lamps and seeking Lord Ganesha's blessings for obstacle-free prosperity." },
+        { num: "02", title: "Maha Lakshmi & Kuber Avahan", desc: "Invoking Goddess Lakshmi and Lord Kuber to your home with authentic Shri Suktam chanting." },
+        { num: "03", title: "Chopda Pujan & Account Books", desc: "Drawing the sacred Swastik on new account books, diaries, or laptops for business success." },
+        { num: "04", title: "Maha Aarti & Prosperity Blessings", desc: "Family-wide Deep Aarti, Pushpanjali, and personalized Gotra blessings from our Pandit." }
+      ],
+      neededTitle: "Simple Diwali Altar Items Needed",
+      neededItems: [
+        { icon: "🪔", title: "Ghee Diya", desc: "Altar deepak & cotton wicks" },
+        { icon: "🪙", title: "Coins & Notes", desc: "Silver/gold or regular currency coins" },
+        { icon: "📖", title: "Chopda / Diary", desc: "New ledger, notebook, or laptop" },
+        { icon: "🌸", title: "Fresh Flowers", desc: "Marigolds, roses, or fresh petals" },
+        { icon: "🥥", title: "Fruits & Prasad", desc: "Sweets (Kaju Katli/Peda) & fruits" },
+        { icon: "📱", title: "Phone / Tablet", desc: "Facing your family altar on a small table" }
+      ],
+      inDepthToggle: "Read Complete Shastra Vidhi & Ritual Background",
+      inDepthSub: "Tap to view scriptural details and Chopda Pujan traditions",
+      ctaBtn: `Book Diwali Puja (${countryData.displayPrice})`,
+      ctaConverter: "Check Auspicious Puja Time"
+    },
+    hi: {
+      badge: "🪔 पावन दीपावली महालक्ष्मी पूजन २०२६",
+      title: "दीपावली महालक्ष्मी पूजा, घर बैठे लाइव",
+      subtitle: "घर पर षोडशोपचार विधि, चोपड़ा पूजन एवं कुबेर आराधना सहित संपन्न करें दीपावली लक्ष्मी पूजा।",
+      atAGlance: "दीपावली पूजा सारांश",
+      duration: "६० - ७५ मिनट",
+      languages: "हिन्दी · मराठी · English",
+      prep: "सरल वस्तुएं (दीपक, सिक्के, बहीखाता)",
+      flowTitle: "दीपावली पूजा के ४ पावन चरण",
+      steps: [
+        { num: "०१", title: "दीप प्रज्वलन एवं गणेश पूजन", desc: "मंगल दीप जलाकर विघ्नहर्ता भगवान श्री गणेश का स्मरण एवं पूजन।" },
+        { num: "०२", title: "महालक्ष्मी एवं कुबेर आवाहन", desc: "श्री सूक्त पाठ सहित महालक्ष्मी व धनपति कुबेर का घर में शुभ आवाहन।" },
+        { num: "०३", title: "चोपड़ा एवं बहीखाता पूजन", desc: "व्यापारिक डायरी, बहीखाता अथवा लैपटॉप पर पावन स्वस्तिक अंकन।" },
+        { num: "०४", title: "महाआरती एवं मंगल आशीर्वचन", desc: "पारिवारिक दीप आरती, पुष्पांजलि एवं सगोत्र समृद्धि आशीर्वाद।" }
+      ],
+      neededTitle: "दीपावली पूजा हेतु आवश्यक सरल सामग्री",
+      neededItems: [
+        { icon: "🪔", title: "घी का दीपक", desc: "दीपक, रुई बत्ती एवं तेल/घी" },
+        { icon: "🪙", title: "सिक्के व मुद्रा", desc: "चांदी अथवा साधारण धातु के सिक्के" },
+        { icon: "📖", title: "चोपड़ा / डायरी", desc: "नई बही, डायरी अथवा लैपटॉप" },
+        { icon: "🌸", title: "ताजे पुष्प", desc: "गेंदे, गुलाब अथवा ताजे फूल" },
+        { icon: "🥥", title: "फल व मिष्ठान्न", desc: "मिठाई (पेड़ा/बर्फी) एवं ऋतु फल" },
+        { icon: "📱", title: "फोन / टैबलेट", desc: "वेदी के सम्मुख टेबल पर स्थापित" }
+      ],
+      inDepthToggle: "संपूर्ण शास्त्रोक्त विधि एवं पृष्ठभूमि पढ़ें",
+      inDepthSub: "चोपड़ा पूजन एवं पौराणिक महत्व देखने हेतु टैप करें",
+      ctaBtn: `दीपावली पूजा बुक करें (${countryData.displayPrice})`,
+      ctaConverter: "शुभ मुहूर्त देखें"
+    },
+    mr: {
+      badge: "🪔 पावन दिवाळी महालक्ष्मी पूजन २०२६",
+      title: "दिवाळी महालक्ष्मी पूजा, थेट घरबसल्या",
+      subtitle: "घरी बसून शास्त्रोक्त षोडशोपचार विधी, वह्या पूजन आणि कुबेर आराधनेसह करा पावन दिवाळी पूजा.",
+      atAGlance: "दिवाळी पूजा थोडक्यात",
+      duration: "६० - ७५ मिनिटे",
+      languages: "मराठी · English · हिन्दी",
+      prep: "घरगुती साहित्य (दिवे, नाणी, वह्या)",
+      flowTitle: "दिवाळी पूजेच्या ४ पवित्र पायऱ्या",
+      steps: [
+        { num: "०१", title: "दीप प्रज्वलन व गणपती पूजन", desc: "मंगल दीप लावून विघ्नहर्ता श्री गणेशाचे स्मरण व पूजा." },
+        { num: "०२", title: "महालक्ष्मी व कुबेर आवाहन", desc: "श्री सूक्त पठणासह महालक्ष्मी आणि कुबेर देवाचे घरात मंगल आवाहन." },
+        { num: "०३", title: "वह्या व चोपडा पूजन", desc: "नवीन वह्या, डायरी किंवा लॅपटॉपवर हळद-कुंकवाने स्वस्तिक काढून पूजन." },
+        { num: "०४", title: "महाआरती व आशीर्वचन", desc: "कुटुंबासह दीप आरती, मंत्रपुष्पांजली आणि गुरुजींचे विशेष आशीर्वचन." }
+      ],
+      neededTitle: "दिवाळी पूजेसाठी लागणारे साधे साहित्य",
+      neededItems: [
+        { icon: "🪔", title: "तुपाचा दिवा", desc: "दिवा, वाती व तूप/तेल" },
+        { icon: "🪙", title: "नाणी व नोटा", desc: "चांदीची किंवा साधी नाणी" },
+        { icon: "📖", title: "वह्या / डायरी", desc: "नवीन वही, डायरी किंवा लॅपटॉप" },
+        { icon: "🌸", title: "ताजी फुले", desc: "झेंडू, गुलाब किंवा सुगंधी फुले" },
+        { icon: "🥥", title: "फळे व गोड नैवेद्य", desc: "लाडू, पेढे किंवा गोड फळे" },
+        { icon: "📱", title: "फोन / लॅपटॉप", desc: "देवघरासमोर व्यवस्थित दिसेल असा ठेवावा" }
+      ],
+      inDepthToggle: "दिवाळी पूजेची सविस्तर शास्त्रोक्त माहिती वाचा",
+      inDepthSub: "चोपडा पूजन व पौराणिक महत्त्व पाहण्यासाठी येथे टॅप करा",
+      ctaBtn: `दिवाळी पूजा बुक करा (${countryData.displayPrice})`,
+      ctaConverter: "शुभ मुहूर्त तपासा"
+    }
+  }[language] || t.en;
+
+  const handleWhatsAppBooking = () => {
+    const waUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20book%20Diwali%20Lakshmi%20Puja%20with%20live%20guidance%20for%20our%20family%20(${countryData.name}%20-%20${countryData.displayPrice}).`;
+    trackWhatsAppClick({
+      link_url: waUrl,
+      link_text: "Diwali Hero WhatsApp CTA",
+      button_location: "diwali_page_hero"
+    });
+    openWhatsApp(waUrl);
   };
-  const sessionGuideLabel = sessionGuideLabels[language] || sessionGuideLabels.en;
 
   return (
-    <main className="diwali-page animate-fade" style={{ background: '#FAF6F0', minHeight: '100vh' }}>
+    <main className="diwali-page animate-fade" style={{ background: '#FAF6F0', minHeight: '100vh', paddingBottom: '4rem' }}>
       
       {/* ── 1. HERO SECTION ────────────────────────────────────────── */}
       <section 
         className="diwali-hero"
         style={{ 
           background: 'radial-gradient(ellipse at 50% 20%, #2A1108 0%, #150704 100%)', 
-          padding: '4rem 1rem 4.5rem', 
+          padding: '4rem 1rem 3.5rem', 
           position: 'relative', 
           overflow: 'hidden',
           borderBottom: '2px solid rgba(212,175,55,0.3)'
         }}
       >
-        {/* Sacred ambient halo */}
-        <div 
-          style={{ 
-            position: 'absolute', 
-            top: '25%', 
-            left: '50%', 
-            transform: 'translate(-50%, -50%)', 
-            width: '650px', 
-            height: '650px', 
-            background: 'radial-gradient(circle, rgba(245,158,11,0.2) 0%, rgba(220,38,38,0.15) 50%, transparent 75%)', 
-            filter: 'blur(70px)', 
-            pointerEvents: 'none' 
-          }} 
-        />
-
-        <div className="container" style={{ position: 'relative', zIndex: 2, maxWidth: '1200px', margin: '0 auto' }}>
-          <div className="diwali-hero-grid">
+        <div className="container" style={{ position: 'relative', zIndex: 2, maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '3rem', alignItems: 'center' }} className="diwali-hero-grid">
             
-            {/* Left Column: Hero Content */}
-            <div className="diwali-hero-content animate-fade-up">
-              
-              {/* Badge */}
+            {/* Left Content */}
+            <div>
               <div 
                 style={{ 
                   display: 'inline-flex', 
                   alignItems: 'center', 
-                  gap: '0.5rem', 
-                  marginBottom: '1.25rem', 
+                  gap: '0.45rem', 
+                  marginBottom: '1rem', 
                   background: 'rgba(217,119,6,0.18)', 
-                  padding: '0.45rem 1.15rem', 
+                  padding: '0.35rem 1.15rem', 
                   borderRadius: '50px', 
-                  border: '1px solid rgba(245,158,11,0.45)',
-                  boxShadow: '0 4px 15px rgba(245,158,11,0.15)'
+                  border: '1px solid rgba(245,158,11,0.45)'
                 }}
               >
-                <Sparkles size={16} color="#F59E0B" />
-                <span style={{ color: '#FCD34D', fontWeight: '700', fontSize: '0.85rem', letterSpacing: '0.5px' }}>
-                  {hero.badge || "🪔 Auspicious Diwali Maha Lakshmi Puja 2026"}
+                <Sparkles size={14} color="#F59E0B" />
+                <span style={{ color: '#FCD34D', fontWeight: '800', fontSize: '0.8rem', letterSpacing: '0.04em' }}>
+                  {t.badge}
                 </span>
               </div>
 
-              {/* Title */}
               <h1 
                 style={{ 
                   fontSize: 'clamp(2.1rem, 4vw, 3.2rem)', 
                   color: '#FFFDF5', 
                   fontFamily: 'var(--font-heading)', 
                   lineHeight: '1.22', 
-                  marginBottom: '1.25rem',
-                  textShadow: '0 2px 20px rgba(0,0,0,0.6)'
+                  marginBottom: '0.85rem'
                 }}
               >
-                {hero.title || "Diwali Lakshmi Puja, live from home"}
+                {t.title}
               </h1>
 
-              {/* Subtitle */}
               <p 
                 style={{ 
-                  fontSize: 'clamp(1rem, 2vw, 1.12rem)', 
-                  color: 'rgba(255,255,255,0.92)', 
-                  lineHeight: '1.7', 
-                  marginBottom: '2rem', 
-                  maxWidth: '580px' 
+                  fontSize: '1.02rem', 
+                  color: 'rgba(255,255,255,0.9)', 
+                  lineHeight: '1.65', 
+                  marginBottom: '1.5rem', 
+                  maxWidth: '560px' 
                 }}
               >
-                {hero.subtitle || "Perform authentic Diwali Lakshmi Puja, Chopda Pujan & Kuber Aradhana at home with live video guidance from a pandit, wherever you live (USA, UK, Canada, Australia, India)."}
+                {t.subtitle}
               </p>
 
-              {/* Warm Regional Pricing Indicator */}
+              {/* Price Indicator */}
               <div 
                 style={{ 
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.85rem',
+                  gap: '0.65rem',
                   background: 'rgba(212,175,55,0.14)', 
                   border: '1px solid rgba(212,175,55,0.35)', 
                   borderRadius: '50px', 
-                  padding: '0.45rem 1.15rem', 
-                  marginBottom: '1.75rem',
-                  flexWrap: 'wrap'
+                  padding: '0.4rem 1.15rem', 
+                  marginBottom: '1.5rem'
                 }}
               >
-                <span style={{ fontSize: '0.88rem', color: '#FCD34D', fontWeight: '700' }}>
-                  {sessionGuideLabel}: <strong className="price-detect-lock">{countryData.displayPrice}</strong> ({countryData.name})
+                <span style={{ fontSize: '0.86rem', color: '#FCD34D', fontWeight: '700' }}>
+                  Dakshina: <strong className="price-detect-lock" style={{ fontSize: '1.05rem', color: '#FFFDF5' }}>{countryData.displayPrice}</strong> ({countryData.name})
                 </span>
               </div>
 
@@ -148,49 +213,48 @@ export default function Diwali() {
                 className="diwali-cta-row" 
                 style={{ 
                   display: 'flex', 
-                  gap: '1rem', 
+                  gap: '0.85rem', 
                   flexWrap: 'wrap', 
                   alignItems: 'center', 
-                  marginBottom: '2rem' 
+                  marginBottom: '1.5rem' 
                 }}
               >
-                <a 
-                  href={whatsappHeroUrl} 
+                <button 
+                  type="button"
+                  onClick={handleWhatsAppBooking}
                   className="btn-gold-primary" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('diwali_hero_whatsapp')}
                   style={{ 
-                    fontSize: '1rem', 
-                    padding: '0.9rem 1.8rem',
+                    fontSize: '0.98rem', 
+                    padding: '0.85rem 1.75rem',
                     minHeight: '48px',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.6rem',
-                    textDecoration: 'none'
+                    gap: '0.55rem',
+                    border: 'none',
+                    cursor: 'pointer'
                   }}
                 >
-                  <MessageSquare size={20} />
-                  <span>{hero.ctaWhatsApp || "Book Diwali Lakshmi Puja on WhatsApp"}</span>
-                </a>
+                  <MessageSquare size={18} />
+                  <span>{t.ctaBtn}</span>
+                </button>
 
                 <a 
                   href="#time-converter" 
                   className="btn-outline-gold" 
                   style={{ 
                     color: '#FFFDF5', 
-                    fontSize: '0.95rem',
-                    padding: '0.85rem 1.4rem',
+                    fontSize: '0.92rem', 
+                    padding: '0.85rem 1.35rem',
                     minHeight: '48px',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.5rem',
+                    gap: '0.45rem',
                     textDecoration: 'none'
                   }}
                 >
-                  <Clock size={18} color="#F59E0B" />
-                  <span>{hero.ctaConverter || "Check Auspicious Puja Time"}</span>
-                  <ArrowRight size={16} />
+                  <Clock size={16} color="#F59E0B" />
+                  <span>{t.ctaConverter}</span>
+                  <ArrowRight size={14} />
                 </a>
               </div>
 
@@ -199,37 +263,33 @@ export default function Diwali() {
                 className="diwali-trust-bar" 
                 style={{ 
                   display: 'flex', 
-                  gap: '1.25rem', 
+                  gap: '1rem', 
                   flexWrap: 'wrap', 
-                  paddingTop: '1.25rem', 
-                  borderTop: '1px solid rgba(212,175,55,0.25)' 
+                  paddingTop: '1.15rem', 
+                  borderTop: '1px solid rgba(212,175,55,0.2)' 
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.86rem' }}>
-                  <Video size={16} color="#F59E0B" />
-                  <span>Live 1-on-1 HD Video Guidance</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem' }}>
+                  <Video size={15} color="#F59E0B" />
+                  <span>Live 1-on-1 HD Video</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.86rem' }}>
-                  <Globe size={16} color="#F59E0B" />
-                  <span>USA, UK, Canada & Global Timezones</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'rgba(255,255,255,0.9)', fontSize: '0.86rem' }}>
-                  <ShieldCheck size={16} color="#F59E0B" />
-                  <span>Complete Shodashopachara Vidhi</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem' }}>
+                  <Globe size={15} color="#F59E0B" />
+                  <span>Global Timezone Aligned</span>
                 </div>
               </div>
 
             </div>
 
-            {/* Right Column: Hero Visual */}
-            <div className="diwali-hero-visual animate-scale">
+            {/* Right Visual Image */}
+            <div style={{ position: 'relative' }}>
               <div 
                 style={{ 
-                  padding: '0.85rem', 
+                  padding: '0.75rem', 
                   background: 'linear-gradient(145deg, #240E06 0%, #150704 100%)', 
                   border: '1.5px solid rgba(217,119,6,0.45)', 
-                  borderRadius: '24px', 
-                  boxShadow: '0 25px 60px rgba(0,0,0,0.7), 0 0 30px rgba(245,158,11,0.25)' 
+                  borderRadius: '22px', 
+                  boxShadow: '0 20px 50px rgba(0,0,0,0.6)' 
                 }}
               >
                 <img 
@@ -238,9 +298,9 @@ export default function Diwali() {
                   style={{ 
                     width: '100%', 
                     height: 'auto', 
-                    borderRadius: '18px', 
+                    borderRadius: '16px', 
                     display: 'block', 
-                    maxHeight: '440px', 
+                    maxHeight: '380px', 
                     objectFit: 'contain' 
                   }}
                 />
@@ -251,439 +311,184 @@ export default function Diwali() {
         </div>
       </section>
 
-      {/* ── 2. PUJA TIME ZONE CONVERTER (MOBILE-FIRST) ──────────────── */}
-      <section 
-        id="time-converter"
-        style={{ 
-          padding: '3rem 1rem 3.5rem', 
-          background: 'linear-gradient(180deg, #FBF8F2 0%, #FAF4EB 100%)' 
-        }}
-      >
+      {/* ── 2. AT A GLANCE CHIPS ────────────────────────────────────── */}
+      <section style={{ padding: '2.5rem 1rem 0' }}>
+        <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div 
+            style={{ 
+              background: '#FFFFFF', 
+              borderRadius: '20px', 
+              border: '1.5px solid rgba(212,175,55,0.3)', 
+              padding: '1.25rem 1.5rem', 
+              boxShadow: '0 6px 20px rgba(42,14,8,0.05)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+              gap: '1rem',
+              alignItems: 'center'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(212,175,55,0.12)', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Clock size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.72rem', color: '#8C7A5A', fontWeight: '700', textTransform: 'uppercase' }}>Duration</div>
+                <div style={{ fontSize: '0.92rem', fontWeight: '800', color: '#2A0E08' }}>{t.duration}</div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(212,175,55,0.12)', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Languages size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.72rem', color: '#8C7A5A', fontWeight: '700', textTransform: 'uppercase' }}>Languages</div>
+                <div style={{ fontSize: '0.92rem', fontWeight: '800', color: '#2A0E08' }}>{t.languages}</div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(212,175,55,0.12)', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <ShoppingBag size={20} />
+              </div>
+              <div>
+                <div style={{ fontSize: '0.72rem', color: '#8C7A5A', fontWeight: '700', textTransform: 'uppercase' }}>Prep</div>
+                <div style={{ fontSize: '0.92rem', fontWeight: '800', color: '#2A0E08' }}>{t.prep}</div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'rgba(212,175,55,0.1)', padding: '0.6rem 0.85rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)' }}>
+              <div>
+                <div style={{ fontSize: '0.72rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase' }}>Dakshina ({countryData.name})</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
+                  <span className="price-detect-lock">{countryData.displayPrice}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. PUJA TIME ZONE CONVERTER ─────────────────────────────── */}
+      <section id="time-converter" style={{ padding: '2.5rem 1rem 0' }}>
         <div className="container" style={{ maxWidth: '960px', margin: '0 auto' }}>
           <PujaTimeConverter defaultRitualName="Diwali Lakshmi Pooja & Chopda Pujan" />
         </div>
       </section>
 
-      <MarigoldDivider />
-
-      {/* ── 3. SACRED DETAILS: WHAT / WHY / WHAT YOU NEED ──────────── */}
-      <section 
-        style={{ 
-          padding: '4rem 1rem 4.5rem', 
-          background: '#FFFDF9' 
-        }}
-      >
+      {/* ── 4. VISUAL 4-STEP DIWALI FLOW & ALTAR CHECKLIST ──────────── */}
+      <section style={{ padding: '3.5rem 1rem 0' }}>
         <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
           
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div 
-              style={{ 
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                gap: '0.4rem', 
-                color: '#B45309', 
-                fontWeight: '700', 
-                fontSize: '0.85rem', 
-                textTransform: 'uppercase', 
-                letterSpacing: '1px',
-                marginBottom: '0.5rem'
-              }}
-            >
-              <Flame size={16} color="#D97706" />
-              <span>Vedic Sanctity & Shastra Vidhi</span>
-            </div>
-            <h2 
-              style={{ 
-                fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)', 
-                color: '#1F160E', 
-                fontFamily: 'var(--font-heading)',
-                marginBottom: '0.75rem' 
-              }}
-            >
-              Authentic Diwali Lakshmi Puja &amp; Chopda Pujan
-            </h2>
-            <p style={{ color: '#6B5A4B', maxWidth: '650px', margin: '0 auto', fontSize: '1.02rem', lineHeight: '1.6' }}>
-              Experience the peace of a personally guided Vedic ceremony right in your living room, preserving tradition across generations.
-            </p>
-          </div>
-
-          {/* 3 Core Cards Grid */}
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
-              gap: '1.75rem',
-              marginBottom: '2.5rem' 
-            }}
-          >
-            {/* Card 1: What is it? */}
-            <div 
-              className="sacred-card"
-              style={{ 
-                background: '#FFFFFF', 
-                borderRadius: '20px', 
-                padding: '2rem 1.75rem', 
-                border: '1.5px solid rgba(212,175,55,0.3)',
-                boxShadow: '0 12px 30px rgba(42,20,10,0.06)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1rem'
-              }}
-            >
-              <div 
-                style={{ 
-                  width: '48px', 
-                  height: '48px', 
-                  borderRadius: '12px', 
-                  background: 'rgba(245,158,11,0.12)', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  color: '#D97706'
-                }}
-              >
-                <BookOpen size={24} />
+          {/* 4 Steps Flow */}
+          <div style={{ background: '#FFFFFF', borderRadius: '22px', border: '1.5px solid rgba(212,175,55,0.35)', padding: 'clamp(1.25rem, 3vw, 2.5rem)', boxShadow: '0 8px 30px rgba(42,14,8,0.05)', marginBottom: '2.5rem' }}>
+            <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#B45309', background: 'rgba(212,175,55,0.14)', padding: '0.35rem 0.95rem', borderRadius: '50px', fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+                <Flame size={13} color="#D97706" />
+                <span>Vedic Shastra Vidhi</span>
               </div>
-              <h3 style={{ fontSize: '1.28rem', color: '#1F160E', fontFamily: 'var(--font-heading)', margin: 0 }}>
-                {sections.what?.title || "What is Diwali Lakshmi Puja?"}
-              </h3>
-              <p style={{ color: '#5C4E43', fontSize: '0.96rem', lineHeight: '1.7', margin: 0 }}>
-                {sections.what?.desc || "Authentic Vedic Diwali Lakshmi Puja and Chopda Pujan conducted on Amavasya night with Shodashopachara Vidhi, Shri Suktam chanting, and divine blessings for your home and business. Pandit ji guides every step, mantra, and offering in real time over video."}
-              </p>
-            </div>
-
-            {/* Card 2: Why perform it? */}
-            <div 
-              className="sacred-card"
-              style={{ 
-                background: '#FFFFFF', 
-                borderRadius: '20px', 
-                padding: '2rem 1.75rem', 
-                border: '1.5px solid rgba(212,175,55,0.3)',
-                boxShadow: '0 12px 30px rgba(42,20,10,0.06)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1rem'
-              }}
-            >
-              <div 
-                style={{ 
-                  width: '48px', 
-                  height: '48px', 
-                  borderRadius: '12px', 
-                  background: 'rgba(220,38,38,0.1)', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  color: '#DC2626'
-                }}
-              >
-                <Sparkles size={24} />
-              </div>
-              <h3 style={{ fontSize: '1.28rem', color: '#1F160E', fontFamily: 'var(--font-heading)', margin: 0 }}>
-                {sections.why?.title || "Why Perform This Ritual?"}
-              </h3>
-              <p style={{ color: '#5C4E43', fontSize: '0.96rem', lineHeight: '1.7', margin: 0 }}>
-                {sections.why?.desc || "Amavasya during Diwali is the most sacred night to invoke Goddess Lakshmi, Lord Ganesha, and Kuber for family prosperity, debt clearance, and business success. Traditional Vedic chanting brings pure sattvic energy and peace to the home."}
-              </p>
-            </div>
-
-            {/* Card 3: What you need */}
-            <div 
-              className="sacred-card"
-              style={{ 
-                background: '#FFFFFF', 
-                borderRadius: '20px', 
-                padding: '2rem 1.75rem', 
-                border: '1.5px solid rgba(212,175,55,0.3)',
-                boxShadow: '0 12px 30px rgba(42,20,10,0.06)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1rem'
-              }}
-            >
-              <div 
-                style={{ 
-                  width: '48px', 
-                  height: '48px', 
-                  borderRadius: '12px', 
-                  background: 'rgba(16,185,129,0.1)', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center',
-                  color: '#059669'
-                }}
-              >
-                <CheckCircle2 size={24} />
-              </div>
-              <h3 style={{ fontSize: '1.28rem', color: '#1F160E', fontFamily: 'var(--font-heading)', margin: 0 }}>
-                {sections.whatYouNeed?.title || "What You Need (Puja Samagri)"}
-              </h3>
-              <p style={{ color: '#5C4E43', fontSize: '0.96rem', lineHeight: '1.7', margin: 0 }}>
-                {sections.whatYouNeed?.desc || "Lakshmi & Ganesh idols or photos, flowers, fruits, sweets (prasad), ghee diya, coins, new account books or diary (for Chopda Pujan), kumkum, and akshata. Simple household items you can easily arrange anywhere in the world."}
-              </p>
-            </div>
-
-          </div>
-
-          {/* Muhurat Clarification Note */}
-          <div 
-            style={{ 
-              background: 'linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(217,119,6,0.06) 100%)',
-              border: '1.5px dashed rgba(217,119,6,0.4)',
-              borderRadius: '18px',
-              padding: '1.25rem 1.5rem',
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '1rem'
-            }}
-          >
-            <Clock size={24} color="#D97706" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <div>
-              <h4 style={{ margin: '0 0 0.35rem', color: '#92400E', fontSize: '1rem', fontWeight: 700 }}>
-                {sections.muhuratNote?.title || "Auspicious Muhurat Timing"}
-              </h4>
-              <p style={{ margin: 0, color: '#78350F', fontSize: '0.92rem', lineHeight: '1.6' }}>
-                {sections.muhuratNote?.desc || "Exact muhurat is confirmed by Pandit ji on WhatsApp based on your city time zone, local sunset, and family Gotra. We do not invent or prescribe generic timings."}
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ── 4. TRUST BLOCK: SACRED HERITAGE ──────────────── */}
-      <section 
-        style={{ 
-          padding: '4.5rem 1rem 5rem', 
-          background: 'linear-gradient(145deg, #1A0905 0%, #2A1108 100%)', 
-          color: '#FAF6F0',
-          borderTop: '1px solid rgba(212,175,55,0.3)',
-          borderBottom: '1px solid rgba(212,175,55,0.3)'
-        }}
-      >
-        <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div className="diwali-trust-grid">
-            
-            {/* Pandit Ji Photo */}
-            <div style={{ position: 'relative' }}>
-              <div 
-                style={{ 
-                  borderRadius: '24px', 
-                  padding: '0.75rem', 
-                  border: '1.5px solid rgba(212,175,55,0.4)', 
-                  background: 'rgba(255,255,255,0.03)',
-                  boxShadow: '0 20px 45px rgba(0,0,0,0.6), 0 0 25px rgba(212,175,55,0.15)'
-                }}
-              >
-                <img 
-                  src="/Photos/Own self/photo_2026-08-03_05-51-59.jpg" 
-                  alt="VKVV Pandit performing authentic Vedic ritual" 
-                  style={{ 
-                    width: '100%', 
-                    height: 'auto', 
-                    borderRadius: '18px', 
-                    display: 'block', 
-                    maxHeight: '440px', 
-                    objectFit: 'contain' 
-                  }} 
-                />
-              </div>
-            </div>
-
-            {/* Pandit Ji Lineage & Sacred Trust */}
-            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <div 
-                style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '0.4rem', 
-                  color: '#F59E0B', 
-                  fontSize: '0.85rem', 
-                  fontWeight: 700, 
-                  textTransform: 'uppercase', 
-                  letterSpacing: '1px',
-                  marginBottom: '0.65rem'
-                }}
-              >
-                <Award size={16} />
-                <span>{trust.badge || "Sacred Heritage & Trust"}</span>
-              </div>
-
-              <h2 
-                style={{ 
-                  fontSize: 'clamp(2rem, 3.2vw, 2.7rem)', 
-                  color: '#FFFDF5', 
-                  fontFamily: 'var(--font-heading)', 
-                  margin: '0 0 0.35rem' 
-                }}
-              >
-                {trust.title || "VKVV Pandit Sacred Heritage"}
+              <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: 0 }}>
+                {t.flowTitle}
               </h2>
-
-              <p style={{ color: '#FCD34D', fontSize: '0.98rem', fontWeight: 600, margin: '0 0 1.5rem' }}>
-                {trust.role || "Family-run Vedic Priest Tradition"}
-              </p>
-
-              <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.02rem', lineHeight: '1.75', marginBottom: '1.25rem' }}>
-                {trust.story1 || "Rooted in generations of family priesthood in Maharashtra, VKVV Pandit provides authentic live video guidance with experienced pandits for families across India, the USA, UK, Canada, Australia, and worldwide."}
-              </p>
-
-              {/* Crucial Validity Quote */}
-              <div 
-                style={{ 
-                  background: 'rgba(212,175,55,0.12)', 
-                  borderLeft: '3px solid #F59E0B', 
-                  padding: '1rem 1.25rem', 
-                  borderRadius: '0 12px 12px 0',
-                  marginBottom: '2rem'
-                }}
-              >
-                <p style={{ color: '#FFFDF5', fontSize: '0.98rem', fontStyle: 'italic', margin: 0, lineHeight: '1.65' }}>
-                  "{trust.validity || "Online puja is fully valid: the same mantras and vidhi, guided live by us, performed by you at home."}"
-                </p>
-              </div>
-
-              {/* WhatsApp Trust CTA */}
-              <div>
-                <a 
-                  href={`${whatsappBaseUrl}?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20consult%20regarding%20our%20family%20Diwali%20Lakshmi%20Puja.`} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="btn-gold-primary"
-                  onClick={() => trackWhatsAppClick('diwali_trust_whatsapp')}
-                  style={{ 
-                    fontSize: '0.98rem', 
-                    padding: '0.85rem 1.75rem',
-                    minHeight: '48px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.6rem',
-                    textDecoration: 'none'
-                  }}
-                >
-                  <MessageSquare size={18} />
-                  <span>{trust.cta || "Speak with VKVV Pandit on WhatsApp"}</span>
-                </a>
-              </div>
-
             </div>
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '1.25rem' }}>
+              {t.steps.map((st, i) => (
+                <div key={i} style={{ background: '#FAF6F0', padding: '1.35rem 1.15rem', borderRadius: '16px', border: '1px solid #EFE5D5', display: 'flex', flexDirection: 'column' }}>
+                  <span style={{ fontSize: '1.45rem', fontWeight: '900', color: 'rgba(212,175,55,0.5)', fontFamily: 'var(--font-heading)', marginBottom: '0.4rem' }}>
+                    {st.num}
+                  </span>
+                  <h4 style={{ fontSize: '1.05rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 0.4rem', fontWeight: '800' }}>
+                    {st.title}
+                  </h4>
+                  <p style={{ color: '#5C4E43', fontSize: '0.86rem', lineHeight: '1.5', margin: 0 }}>
+                    {st.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── 5. FINAL BOOKING CTA BANNER ────────────────────────────── */}
-      <section style={{ padding: '3.5rem 1rem 4.5rem', background: '#FAF6F0' }}>
-        <div className="container" style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <div 
-            style={{ 
-              background: 'linear-gradient(135deg, #2D1409 0%, #170704 100%)', 
-              borderRadius: '24px', 
-              padding: '3rem 2rem', 
-              textAlign: 'center',
-              border: '2px solid rgba(212,175,55,0.45)',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.18)'
-            }}
-          >
-            <Sparkles size={32} color="#F59E0B" style={{ margin: '0 auto 1rem' }} />
-            <h3 
-              style={{ 
-                fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', 
-                color: '#FFFDF5', 
-                fontFamily: 'var(--font-heading)',
-                margin: '0 0 0.75rem' 
-              }}
-            >
-              {ctaBanner.title || "Celebrate Diwali with Sacred Vedic Sanctity"}
+          {/* Simple Altar Checklist */}
+          <div style={{ background: '#FFFFFF', borderRadius: '22px', border: '1.5px solid rgba(212,175,55,0.3)', padding: 'clamp(1.25rem, 3vw, 2.5rem)', boxShadow: '0 8px 30px rgba(0,0,0,0.04)', marginBottom: '2.5rem' }}>
+            <h3 style={{ fontSize: '1.35rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', margin: '0 0 1.25rem', textAlign: 'center', fontWeight: '800' }}>
+              {t.neededTitle}
             </h3>
-            <p 
-              style={{ 
-                color: 'rgba(255,255,255,0.85)', 
-                fontSize: '1.02rem', 
-                maxWidth: '620px', 
-                margin: '0 auto 2rem',
-                lineHeight: '1.65' 
-              }}
-            >
-              {ctaBanner.subtitle || "Slots fill quickly during Diwali Amavasya. Reserve your family's preferred time slot with VKVV Pandit today."}
-            </p>
-            <div 
-              style={{ 
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.85rem',
-                background: 'rgba(212,175,55,0.14)', 
-                border: '1px solid rgba(212,175,55,0.35)', 
-                borderRadius: '50px', 
-                padding: '0.45rem 1.15rem', 
-                margin: '0 auto 1.75rem',
-                flexWrap: 'wrap',
-                justifyContent: 'center'
-              }}
-            >
-              <span style={{ fontSize: '0.88rem', color: '#FCD34D', fontWeight: '700' }}>
-                {sessionGuideLabel}: <strong className="price-detect-lock">{countryData.displayPrice}</strong> ({countryData.name})
-              </span>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1rem' }}>
+              {t.neededItems.map((item, idx) => (
+                <div key={idx} style={{ background: '#FAF6F0', padding: '1rem 0.85rem', borderRadius: '14px', border: '1px solid #EFE5D5', textAlign: 'center' }}>
+                  <div style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>{item.icon}</div>
+                  <div style={{ fontWeight: '800', fontSize: '0.9rem', color: '#2A0E08', marginBottom: '0.2rem' }}>{item.title}</div>
+                  <div style={{ fontSize: '0.78rem', color: '#6B5645' }}>{item.desc}</div>
+                </div>
+              ))}
             </div>
-
-            <a 
-              href={whatsappHeroUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="btn-gold-primary"
-              onClick={() => trackWhatsAppClick('diwali_bottom_whatsapp')}
-              style={{ 
-                fontSize: '1.05rem', 
-                padding: '0.95rem 2.2rem',
-                minHeight: '48px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.6rem',
-                textDecoration: 'none'
-              }}
-            >
-              <MessageSquare size={20} />
-              <span>{ctaBanner.btn || "Book Your Slot on WhatsApp"}</span>
-            </a>
           </div>
+
+          {/* Collapsible Shastra Context (Preserved in DOM for SEO/Prerender) */}
+          <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1.5px solid rgba(212,175,55,0.3)', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.03)', marginBottom: '3.5rem' }}>
+            <button
+              type="button"
+              onClick={() => setShowInDepth(!showInDepth)}
+              style={{ width: '100%', padding: '1.2rem 1.4rem', background: 'none', border: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', cursor: 'pointer', outline: 'none' }}
+            >
+              <div>
+                <div style={{ fontWeight: '800', fontSize: '1.02rem', color: '#2A0E08', fontFamily: 'var(--font-heading)' }}>
+                  {t.inDepthToggle}
+                </div>
+                <div style={{ fontSize: '0.8rem', color: '#8C7A5A' }}>
+                  {t.inDepthSub}
+                </div>
+              </div>
+              {showInDepth ? <ChevronUp size={22} color="#B45309" /> : <ChevronDown size={22} color="#B45309" />}
+            </button>
+
+            {showInDepth && (
+              <div style={{ padding: '0 1.4rem 1.5rem', borderTop: '1px solid rgba(212,175,55,0.18)', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <div style={{ marginTop: '1.25rem' }}>
+                  <h4 style={{ fontSize: '1.05rem', color: 'var(--secondary)', margin: '0 0 0.4rem', fontFamily: 'var(--font-heading)' }}>
+                    {sections.what?.title || "What is Diwali Lakshmi Puja?"}
+                  </h4>
+                  <p style={{ color: '#5C4E43', fontSize: '0.9rem', lineHeight: '1.65', margin: 0 }}>
+                    {sections.what?.desc}
+                  </p>
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '1.05rem', color: 'var(--secondary)', margin: '0 0 0.4rem', fontFamily: 'var(--font-heading)' }}>
+                    {sections.why?.title || "Why Perform This Ritual?"}
+                  </h4>
+                  <p style={{ color: '#5C4E43', fontSize: '0.9rem', lineHeight: '1.65', margin: 0 }}>
+                    {sections.why?.desc}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
         </div>
       </section>
 
-      {/* Responsive Page Styling */}
+      {/* ── 5. SACRED CONTACT SUITE ─────────────────────────────────── */}
+      <SacredContactSuite />
+
       <style>{`
-        .diwali-hero-grid {
-          display: grid;
-          grid-template-columns: 1.15fr 0.85fr;
-          gap: 3.5rem;
-          align-items: center;
-        }
-        .diwali-trust-grid {
-          display: grid;
-          grid-template-columns: 0.9fr 1.1fr;
-          gap: 3.5rem;
-          align-items: center;
-        }
-        @media (max-width: 900px) {
-          .diwali-hero-grid,
-          .diwali-trust-grid {
+        @media (max-width: 768px) {
+          .diwali-hero-grid {
             grid-template-columns: 1fr !important;
-            gap: 2.25rem !important;
-          }
-          .diwali-hero {
-            padding: 3rem 1rem 3.5rem !important;
+            gap: 2rem !important;
           }
           .diwali-cta-row {
             flex-direction: column !important;
             align-items: stretch !important;
+            gap: 0.75rem !important;
           }
-          .diwali-cta-row > * {
-            width: 100% !important;
+          .diwali-cta-row > button,
+          .diwali-cta-row > a {
             justify-content: center !important;
+            width: 100% !important;
           }
         }
       `}</style>
-
     </main>
   );
 }
