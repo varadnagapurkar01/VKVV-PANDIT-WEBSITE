@@ -37,7 +37,8 @@ export default function Birthday() {
         { num: "03", title: "Maha Ashirvachan & Aarti", desc: "Special family prayers, sacred Akshata blessings, and long-life prayers recited by our Pandit." }
       ],
       formTitle: "Save the Date & Pre-Register",
-      formSub: `Share details to calculate auspicious tithi (${countryData.name} · ${countryData.displayPrice}).`,
+      formSub: "Share details to calculate auspicious tithi.",
+      dakshinaLabel: "Dakshina: message us on WhatsApp",
       nameLabel: "Person's Full Name *",
       dobLabel: "Birth Date (DOB) *",
       phoneLabel: "WhatsApp Mobile Number *",
@@ -61,7 +62,8 @@ export default function Birthday() {
         { num: "०३", title: "महा आशीर्वचन एवं आरती", desc: "सपरिवार आरती, अक्षत अर्पण एवं आचार्य जी द्वारा विशेष रक्षा आशीर्वाद।" }
       ],
       formTitle: "जन्मदिन विवरण दर्ज करें",
-      formSub: `शुभ तिथि व समय निर्धारण हेतु विवरण दें (${countryData.name} · ${countryData.displayPrice}).`,
+      formSub: "शुभ तिथि व समय निर्धारण हेतु विवरण दें।",
+      dakshinaLabel: "दक्षिणा: हमें WhatsApp पर संदेश भेजें",
       nameLabel: "पूरा नाम *",
       dobLabel: "जन्म तिथि (DOB) *",
       phoneLabel: "WhatsApp मोबाइल नंबर *",
@@ -85,7 +87,8 @@ export default function Birthday() {
         { num: "०३", title: "महा आशीर्वचन व आरती", desc: "कुटुंबासह मंगल आरती, अक्षता रोपण व गुरुजींचे विशेष आशीर्वाद." }
       ],
       formTitle: "वाढदिवसाची नोंदणी करा",
-      formSub: `शास्त्रोक्त तिथी व वेळ निश्चितीसाठी (${countryData.name} · ${countryData.displayPrice}).`,
+      formSub: "शास्त्रोक्त तिथी व वेळ निश्चितीसाठी.",
+      dakshinaLabel: "दक्षिणा: आम्हाला WhatsApp वर मेसेज करा",
       nameLabel: "पूर्ण नाव *",
       dobLabel: "जन्म तारीख *",
       phoneLabel: "WhatsApp नंबर *",
@@ -98,7 +101,7 @@ export default function Birthday() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const message = `Namaste VKVV Panditji. I would like to pre-register / inquire for a *Vedic Birthday Puja (जन्मोत्सव पूजा)*.\n\n👤 *Person's Name:* ${formData.name}\n🎂 *Birth Date:* ${formData.dob}\n📞 *WhatsApp:* ${formData.phone}\n👥 *Relation:* ${formData.relation}\n📝 *Special Wishes:* ${formData.notes || 'Ayushya Homam & Blessings'}\n\nPlease guide me on the upcoming availability and muhurat (${countryData.name} - ${countryData.displayPrice}).`;
+    const message = `Namaste VKVV Panditji. I would like to pre-register / inquire for a *Vedic Birthday Puja (जन्मोत्सव पूजा)*.\n\n👤 *Person's Name:* ${formData.name}\n🎂 *Birth Date:* ${formData.dob}\n📞 *WhatsApp:* ${formData.phone}\n👥 *Relation:* ${formData.relation}\n📝 *Special Wishes:* ${formData.notes || 'Ayushya Homam & Blessings'}\n\nPlease guide me on the upcoming availability and muhurat.`;
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(message)}`;
 
     trackGenerateLead({
@@ -273,14 +276,19 @@ export default function Birthday() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'rgba(212,175,55,0.1)', padding: '0.6rem 0.85rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)' }}>
+            <a 
+              href="https://wa.me/918600671512" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'rgba(212,175,55,0.1)', padding: '0.6rem 0.85rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', textDecoration: 'none' }}
+            >
               <div>
-                <div style={{ fontSize: '0.72rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase' }}>Dakshina ({countryData.name})</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
-                  <span className="price-detect-lock">{countryData.displayPrice}</span>
+                <div style={{ fontSize: '0.72rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase' }}>Dakshina</div>
+                <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#2A0E08', lineHeight: 1.2 }}>
+                  {t.dakshinaLabel}
                 </div>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>

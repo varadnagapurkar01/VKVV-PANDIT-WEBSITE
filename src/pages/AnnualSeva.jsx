@@ -206,7 +206,7 @@ export default function AnnualSeva() {
               {/* Authentic Lineage Trust Badge */}
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', color: '#FDE68A', fontSize: '0.86rem', opacity: 0.9 }}>
                 <ShieldCheck size={18} color="#F59E0B" />
-                <span>{language === 'mr' ? "२०+ वर्षांची ऋग्वेदीय परंपरा • शास्त्रोक्त सगोत्र संकल्प" : language === 'hi' ? "२०+ वर्षों की ऋग्वेदीय परंपरा • प्रामाणिक सगोत्र संकल्प" : "20+ Years Rigvedic Lineage • Authentic Gotra Sankalpa"}</span>
+                <span>{language === 'mr' ? "शास्त्रोक्त ऋग्वेदीय परंपरा • सगोत्र संकल्प" : language === 'hi' ? "प्रामाणिक ऋग्वेदीय परंपरा • सगोत्र संकल्प" : "Authentic Rigvedic Tradition • Gotra Sankalpa"}</span>
               </div>
             </div>
 
@@ -227,7 +227,7 @@ export default function AnnualSeva() {
               }}>
                 <img
                   src="/Photos/vedic_abhishekam_hero.jpg"
-                  alt="Vedic Abhishekam by Hereditary Pandit"
+                  alt="Vedic Abhishekam Ceremony"
                   style={{ width: '100%', height: '380px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{
@@ -270,7 +270,7 @@ export default function AnnualSeva() {
               {why.title || "Why Families Choose Annual Vedic Seva"}
             </h2>
             <p style={{ fontSize: '1.02rem', color: '#6B4C2A', lineHeight: '1.7' }}>
-              {why.subtitle || "In the bustle of modern life, maintaining unbroken spiritual discipline and regular rituals can be challenging. Our hereditary pandits ensure your family's spiritual well-being remains continuous and vibrant."}
+              {why.subtitle || "In the bustle of modern life, maintaining unbroken spiritual discipline and regular rituals can be challenging. Our experienced Vedic pandits ensure your family's spiritual well-being remains continuous and vibrant."}
             </p>
           </div>
 

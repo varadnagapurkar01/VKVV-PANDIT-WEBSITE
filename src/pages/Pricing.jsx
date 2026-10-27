@@ -13,15 +13,15 @@ export default function Pricing() {
 
   const t = {
     en: {
-      badge: "Honest & Transparent Dakshina",
-      title: "Transparent Ritual Guidance Fees",
-      subtitle: "One clear price for Hindu families worldwide. 1-on-1 private video guidance with pure Vedic sanctity.",
-      cardPill: "Live 1-on-1 Vedic Guidance",
-      sessionHeading: "One live video-guided session, guided by VKVV Pandit",
-      sessionSub: "Personalized ceremony conducted live for your family milestone, festival, or sankalp with authentic Sanskrit recitations.",
+      badge: "Diwali Special Offering • 8 Nov 2026",
+      title: "Diwali Mahalakshmi Puja",
+      subtitle: "Sunday, 8 Nov 2026 • Live 1-on-1 private video guidance with authentic Vedic Shodashopachara Vidhi for your home altar.",
+      cardPill: "Live 1-on-1 Vedic Ceremony",
+      sessionHeading: "Diwali Mahalakshmi Puja & Chopda Pujan (8 Nov 2026)",
+      sessionSub: "Personalized ceremony conducted live for your family on auspicious Amavasya with authentic Sanskrit recitations, Shri Suktam, and Gotra Sankalpa.",
       dakshinaLabel: "Dakshina",
       perSession: "/ session",
-      durationBadge: "Complete family ceremony · Duration: 60 - 90 mins",
+      durationBadge: "Complete family ceremony · Duration: 60 - 75 mins",
       includedTitle: "What is included in your live session:",
       inclusions: [
         { title: "Live 1-on-1 Private HD Video", desc: "Connect via Zoom, Google Meet, or WhatsApp with our Pandit guiding your family hands-on" },
@@ -31,8 +31,8 @@ export default function Pricing() {
         { title: "Global Timezone Alignment", desc: "Auspicious Muhurat scheduled matching your local morning or evening hours" },
         { title: "Complete Aarti & Ashirvachan", desc: "Dhyan, Avahan, Abhishek, Aarti, and personalized Vedic blessings" }
       ],
-      guaranteeTitle: "Our Shastric Transparency Commitments",
-      guarantees: [
+      commitmentsTitle: "Our Shastric Transparency Commitments",
+      commitments: [
         {
           icon: <Globe size={22} />,
           title: "Global Timezone Match",
@@ -49,20 +49,22 @@ export default function Pricing() {
           desc: "Travel or meeting delay? Reschedule anytime with 24 hours advance notice."
         }
       ],
+      otherPujasNote: "Other pujas: message us on WhatsApp for dakshina.",
+      otherPujasBtn: "Message on WhatsApp (+91 8600671512)",
       paymentNotice: "Payment Transparency: Session bookings are secured upon full advance payment; payments are processed by a third-party PCI-DSS compliant payment processor; we do not store card details on our servers.",
-      ctaBtn: `Book Live Session (${countryData.displayPrice})`,
+      ctaBtn: `Book Diwali Puja (${countryData.displayPrice})`,
       ctaSub: "Direct connection via WhatsApp (+91 8600671512) · We confirm your Muhurat immediately."
     },
     hi: {
-      badge: "पारदर्शी एवं प्रामाणिक दक्षिणा",
-      title: "पारदर्शी पूजा मार्गदर्शन दक्षिणा",
-      subtitle: "विश्व भर के हिंदू परिवारों के लिए स्पष्ट, सम्मानजनक एवं पारदर्शी शुल्क। पूर्ण वैदिक शुचिता सहित लाइव मार्गदर्शन।",
-      cardPill: "१-ऑन-१ लाइव वैदिक मार्गदर्शन",
-      sessionHeading: "VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन",
-      sessionSub: "आपके पारिवारिक संस्कार, पर्व अथवा संकल्प हेतु शुद्ध संस्कृत मंत्रोच्चार सहित व्यक्तिगत लाइव पूजा सत्र।",
+      badge: "दीपावली पावन अनुष्ठान • ८ नवंबर २०२६",
+      title: "दिवाली महालक्ष्मी पूजा",
+      subtitle: "रविवार, ८ नवंबर २०२६ • षोडशोपचार विधि एवं श्री सूक्त पाठ सहित लाइव १-ऑन-१ वीडियो मार्गदर्शन।",
+      cardPill: "१-ऑन-१ लाइव वैदिक अनुष्ठान",
+      sessionHeading: "दिवाली महालक्ष्मी पूजा एवं चोपड़ा पूजन (८ नवंबर २०२६)",
+      sessionSub: "अमावस्या की पावन रात्रि पर सपरिवार सगोत्र संकल्प, श्री सूक्त पाठ एवं चोपड़ा पूजन सहित संपूर्ण वैदिक अनुष्ठान।",
       dakshinaLabel: "दक्षिणा",
       perSession: "/ सत्र",
-      durationBadge: "संपूर्ण पारिवारिक अनुष्ठान · समय: ६० - ९० मिनट",
+      durationBadge: "संपूर्ण पारिवारिक अनुष्ठान · समय: ६० - ७५ मिनट",
       includedTitle: "आपके लाइव पूजा सत्र में क्या सम्मिलित है:",
       inclusions: [
         { title: "१-ऑन-१ निजी HD वीडियो कॉल", desc: "Zoom, Google Meet या WhatsApp द्वारा पंडित जी का प्रत्यक्ष मार्गदर्शन" },
@@ -72,8 +74,8 @@ export default function Pricing() {
         { title: "स्थानीय समय अनुकूलन", desc: "आपके देश के समय अनुसार शुभ मुहूर्त का सटीक निर्धारण" },
         { title: "आरती व महा आशीर्वचन", desc: "ध्यान, आवाहन, अभिषेक, आरती एवं संपूर्ण परिवार को पावन आशीर्वाद" }
       ],
-      guaranteeTitle: "हमारी शास्त्रीय शुचिता प्रतिज्ञा",
-      guarantees: [
+      commitmentsTitle: "हमारी शास्त्रीय शुचिता प्रतिज्ञा",
+      commitments: [
         {
           icon: <Globe size={22} />,
           title: "वैश्विक समय अनुकूलन",
@@ -90,20 +92,22 @@ export default function Pricing() {
           desc: "यात्रा अथवा व्यस्तता होने पर २४ घंटे पूर्व निःशुल्क समय परिवर्तन।"
         }
       ],
+      otherPujasNote: "अन्य पूजाओं के लिए: दक्षिणा हेतु कृपया हमें WhatsApp पर संदेश भेजें।",
+      otherPujasBtn: "WhatsApp पर संदेश भेजें (+91 8600671512)",
       paymentNotice: "भुगतान पारदर्शिता: सत्र बुकिंग पूर्ण अग्रिम दक्षिणा द्वारा सुरक्षित की जाती है; भुगतान सुरक्षित PCI-DSS अनुपालन गेटवे द्वारा होता है; कार्ड विवरण सुरक्षित रहते हैं।",
-      ctaBtn: `लाइव पूजा सत्र बुक करें (${countryData.displayPrice})`,
+      ctaBtn: `दिवाली पूजा बुक करें (${countryData.displayPrice})`,
       ctaSub: "WhatsApp (+91 8600671512) पर सीधा संपर्क · शुभ मुहूर्त की तत्काल पुष्टि।"
     },
     mr: {
-      badge: "पारदर्शक व शास्त्रोक्त दक्षिणा",
-      title: "पारदर्शक पूजा मार्गदर्शन शुल्क",
-      subtitle: "जगभरातील हिंदू कुटुंबांसाठी स्पष्ट व प्रामाणिक दक्षिणा. १-ऑन-१ थेट व्हिडिओ पूजा मार्गदर्शन.",
-      cardPill: "थेट १-ऑन-१ वैदिक मार्गदर्शन",
-      sessionHeading: "VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन",
-      sessionSub: "कुटुंबातील शुभ प्रसंग, सण किंवा संकल्पासाठी शुद्ध संस्कृत मंत्रोच्चारासह वैयक्तिक पूजा सत्र.",
+      badge: "दिवाळी विशेष अनुष्ठान • ८ नोव्हेंबर २०२६",
+      title: "दिवाळी महालक्ष्मी पूजा",
+      subtitle: "रविवार, ८ नोव्हेंबर २०२६ • षोडशोपचार विधी व श्री सूक्त पठणासह थेट १-ऑन-१ व्हिडिओ मार्गदर्शन.",
+      cardPill: "थेट १-ऑन-१ वैदिक पूजा",
+      sessionHeading: "दिवाळी महालक्ष्मी पूजा व चोपडा पूजन (८ नोव्हेंबर २०२६)",
+      sessionSub: "अमावास्येच्या शुभ रात्री कुटुंबासह सगोत्र संकल्प, श्री सूक्त पठण आणि चोपडा पूजनासह संपूर्ण शास्त्रोक्त विधी.",
       dakshinaLabel: "दक्षिणा",
       perSession: "/ सत्र",
-      durationBadge: "संपूर्ण कौटुंबिक विधी · कालावधी: ६० - ९० मिनिटे",
+      durationBadge: "संपूर्ण कौटुंबिक विधी · कालावधी: ६० - ७५ मिनिटे",
       includedTitle: "थेट पूजा सत्रामध्ये काय समाविष्ट आहे:",
       inclusions: [
         { title: "थेट १-ऑन-१ खाजगी HD व्हिडिओ कॉल", desc: "Zoom, Google Meet किंवा WhatsApp वरून गुरुजींचे प्रत्यक्ष मार्गदर्शन" },
@@ -113,8 +117,8 @@ export default function Pricing() {
         { title: "स्थानिक वेळेनुसार अचूक मुहूर्त", desc: "तुमच्या परदेशातील वेळेनुसार सकाळी किंवा संध्याकाळी अनुकूल वेळ" },
         { title: "आरती व विशेष आशीर्वचन", desc: "ध्यान, आवाहन, अभिषेक, आरती व संपूर्ण कुटुंबासाठी आशीर्वाद" }
       ],
-      guaranteeTitle: "आमची प्रामाणिक शास्त्रीय तत्त्वे",
-      guarantees: [
+      commitmentsTitle: "आमची प्रामाणिक शास्त्रीय तत्त्वे",
+      commitments: [
         {
           icon: <Globe size={22} />,
           title: "जागतिक वेळेची सोय",
@@ -131,18 +135,20 @@ export default function Pricing() {
           desc: "काही अडचण आल्यास २४ तास आधी कळवून सत्राची वेळ विनामूल्य बदलू शकता."
         }
       ],
+      otherPujasNote: "इतर पूजांसाठी: दक्षिणेसाठी कृपया आम्हाला WhatsApp वर मेसेज करा.",
+      otherPujasBtn: "WhatsApp वर संपर्क साधा (+91 8600671512)",
       paymentNotice: "पेमेंट सुरक्षा: सर्व सत्रे आगाऊ दक्षिणेसह आरक्षित केली जातात; सर्व पेमेंट्स PCI-DSS सुरक्षित पेमेंट गेटवेद्वारे होतात; आम्ही कार्ड माहिती साठवत नाही.",
-      ctaBtn: `थेट पूजा सत्र बुक करा (${countryData.displayPrice})`,
+      ctaBtn: `दिवाळी पूजा बुक करा (${countryData.displayPrice})`,
       ctaSub: "WhatsApp (+91 8600671512) वर त्वरित संपर्क · शुभ मुहूर्त निश्चिती."
     }
   }[language] || t.en;
 
   const handleWhatsAppBooking = () => {
-    const msg = `Namaste VKVV Pandit. I would like to book a live video-guided ritual session for our family (${countryData.name} - ${countryData.displayPrice}).`;
+    const msg = `Namaste VKVV Pandit. I would like to book Diwali Mahalakshmi Puja with live video guidance for our family (${countryData.name} - ${countryData.displayPrice}).`;
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick({
       link_url: waUrl,
-      link_text: `Book Session (${countryData.name} ${countryData.displayPrice})`,
+      link_text: `Book Diwali Puja (${countryData.name} ${countryData.displayPrice})`,
       button_location: 'pricing_page_main_card'
     });
     openWhatsApp(waUrl);
@@ -317,9 +323,54 @@ export default function Pricing() {
             </p>
           </div>
 
+          {/* ── OTHER PUJAS WHATSAPP NOTICE BOX (RULE 4) ── */}
+          <div 
+            style={{ 
+              marginTop: '2rem', 
+              padding: '1.35rem 1.5rem', 
+              borderRadius: '18px', 
+              background: '#FFFFFF', 
+              border: '1.5px solid rgba(212,175,55,0.35)', 
+              boxShadow: '0 4px 16px rgba(42,14,8,0.04)',
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1rem'
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: '800', fontSize: '1rem', color: '#2A0E08', marginBottom: '0.2rem' }}>
+                {t.otherPujasNote}
+              </div>
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+                Satyanarayan, Vastu Shanti, Griha Pravesh, Birthday, Rudrabhishek & Custom Ceremonies
+              </div>
+            </div>
+            <a
+              href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20inquire%20about%20the%20dakshina%20and%20details%20for%20our%20family%20puja."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-whatsapp"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.75rem 1.4rem',
+                borderRadius: '50px',
+                fontSize: '0.88rem',
+                fontWeight: '700',
+                textDecoration: 'none'
+              }}
+            >
+              <MessageSquare size={16} />
+              <span>{t.otherPujasBtn}</span>
+            </a>
+          </div>
+
           {/* ── 3 TRUST PILLARS ── */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginTop: '2.5rem' }}>
-            {t.guarantees.map((g, i) => (
+            {t.commitments.map((g, i) => (
               <div key={i} style={{ background: '#FFFFFF', padding: '1.35rem', borderRadius: '16px', border: '1px solid rgba(212,175,55,0.25)' }}>
                 <div style={{ color: '#D4AF37', marginBottom: '0.65rem' }}>{g.icon}</div>
                 <h4 style={{ margin: '0 0 0.35rem', color: '#2A0E08', fontSize: '0.98rem', fontWeight: '700' }}>{g.title}</h4>

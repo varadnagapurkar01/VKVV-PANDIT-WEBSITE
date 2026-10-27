@@ -21,7 +21,7 @@ export const videoCatalog = [
     videoUrl: '/videos/ganesh-invitation.mp4',
     poster: '/ritule-photo/Ganesh Uthsav.png',
     duration: '0:45',
-    description: 'Learn how our hereditary Pandits guide your family through live Ganesha Sthapana and daily Atharvashirsha avartan for authentic home puja abroad.',
+    description: 'Learn how our Vedic Pandits guide your family through live Ganesha Sthapana and daily Atharvashirsha avartan for authentic home puja abroad.',
     socialCTA: 'Follow Bappa Devotions on Instagram'
   },
   {
@@ -87,7 +87,7 @@ export const videoCatalog = [
     videoUrl: '/videos/live-puja-experience.mp4',
     poster: '/Photos/Sacred Memories/photo_2026-08-24_06-26-49.jpg',
     duration: '1:30',
-    description: 'Discover how 1-on-1 live video guidance connects your family with real hereditary Brahmins across all timezones.',
+    description: 'Discover how 1-on-1 live video guidance connects your family with experienced Vedic Pandits across all timezones.',
     socialCTA: 'Watch Family Testimonials'
   },
   {
@@ -109,7 +109,7 @@ export const videoCatalog = [
     videoUrl: '/videos/pandit-felicitation.mp4',
     poster: '/Photos/Satkar/photo_2026-08-03_05-53-15.jpg',
     duration: '1:10',
-    description: 'Recognition conferred upon VKVV Pandit for decades of authentic priest practice and family service.',
+    description: 'Recognition conferred upon VKVV Pandit for authentic priest practice and family service.',
     socialCTA: 'View Felicitation Gallery'
   },
   {

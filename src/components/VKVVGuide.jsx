@@ -21,7 +21,7 @@ const guideI18n = {
       'How does live video puja guidance work abroad (USA, UK, Canada)?',
       'Tell me about the Annual Vedic Seva.',
       'Puja for moving into a new home (Griha Pravesh & Vastu).',
-      'Transparent pricing for our country.'
+      'Diwali Mahalakshmi Puja dakshina for our country.'
     ]
   },
   mr: {
@@ -38,7 +38,7 @@ const guideI18n = {
       'परदेशात (USA, UK, कॅनडा) थेट व्हिडिओ पूजा कशी होते?',
       'वार्षिक वैदिक सेवेबद्दल माहिती द्या.',
       'नवीन घरात प्रवेश करताना कोणती पूजा करावी (गृहप्रवेश व वास्तुशांती)?',
-      'आमच्या देशासाठी पारदर्शक दर काय आहेत?'
+      'आमच्या देशासाठी दिवाळी महालक्ष्मी पूजेची दक्षिणा काय आहे?'
     ]
   },
   hi: {
@@ -55,7 +55,7 @@ const guideI18n = {
       'विदेशों (USA, UK, कनाडा) में लाइव वीडियो पूजा कैसे संपन्न होती है?',
       'वार्षिक वैदिक सेवा के बारे में बताएं।',
       'नए गृह प्रवेश हेतु कौन सा अनुष्ठान आवश्यक है (गृह प्रवेश व वास्तु)?',
-      'हमारे देश हेतु पारदर्शी दक्षिणा दर क्या है?'
+      'हमारे देश हेतु दिवाली महालक्ष्मी पूजा की दक्षिणा क्या है?'
     ]
   }
 };
@@ -205,22 +205,43 @@ export default function VKVVGuide({ isOpen, onClose }) {
 
     // 5. PRICING / DAKSHINA
     if (q.includes('price') || q.includes('pricing') || q.includes('cost') || q.includes('fee') || q.includes('dakshina') || q.includes('दर') || q.includes('किंमत') || q.includes('शुल्क') || q.includes('दक्षिणा')) {
-      if (lang === 'mr') {
+      const isDiwali = q.includes('diwali') || q.includes('दिवाळी') || q.includes('दिवाली') || q.includes('lakshmi') || q.includes('लक्ष्मी') || q.includes('chopda') || q.includes('चोपडा') || q.includes('चोपड़ा');
+
+      if (isDiwali) {
+        if (lang === 'mr') {
+          return {
+            text: `दिवाळी महालक्ष्मी पूजेसाठी (${countryData.name}) दक्षिणा ${countryData.displayPrice} आहे. यामध्ये संपूर्ण थेट व्हिडिओ मार्गदर्शन व चोपडा पूजन समाविष्ट आहे.`,
+            options: ['दिवाळी पूजा पृष्ठ पहा', 'WhatsApp वर संपर्क साधा (+91 8600671512)']
+          };
+        }
+        if (lang === 'hi') {
+          return {
+            text: `दिवाली महालक्ष्मी पूजा हेतु (${countryData.name}) दक्षिणा ${countryData.displayPrice} है। इसमें संपूर्ण लाइव वीडियो मार्गदर्शन एवं चोपड़ा पूजन सम्मिलित है।`,
+            options: ['दिवाली पूजा पृष्ठ देखें', 'WhatsApp पर संपर्क करें (+91 8600671512)']
+          };
+        }
         return {
-          text: `आमचे दर पूर्णपणे पारदर्शक आहेत (${countryData.name}: ${countryData.displayPrice}). कोणतेही छुपे शुल्क नाही. प्रत्येक सत्रात थेट व्हिडिओ मार्गदर्शन दिले जाते.`,
-          options: ['पारदर्शक दर पत्रक पहा', 'WhatsApp वर संपर्क साधा (+91 8600671512)']
+          text: `For Diwali Mahalakshmi Puja, the dakshina for ${countryData.name} is ${countryData.displayPrice}. This includes full live video guidance and Chopda Pujan.`,
+          options: ['View Diwali Puja Page', 'Chat on WhatsApp (+91 8600671512)']
+        };
+      } else {
+        if (lang === 'mr') {
+          return {
+            text: "इतर पूजांसाठी दक्षिणा विधी, कालावधी व आवश्यकतेनुसार ठरते. कृपया दक्षिणेच्या माहितीसाठी आम्हाला WhatsApp वर संदेश पाठवा: +91 8600671512.",
+            options: ['WhatsApp वर मेसेज करा (+91 8600671512)', 'दिवाळी महालक्ष्मी पूजेची दक्षिणा विचारा']
+          };
+        }
+        if (lang === 'hi') {
+          return {
+            text: "अन्य पूजाओं के लिए दक्षिणा अनुष्ठान के स्वरूप, समय एवं आवश्यकतानुसार निर्धारित होती है। कृपया दक्षिणा की जानकारी हेतु हमें WhatsApp पर संदेश भेजें: +91 8600671512.",
+            options: ['WhatsApp पर संदेश भेजें (+91 8600671512)', 'दिवाली महालक्ष्मी पूजा की दक्षिणा पूछें']
+          };
+        }
+        return {
+          text: "For other pujas, dakshina depends on the specific ritual, duration, and requirements. Please message us on WhatsApp (+91 8600671512) for dakshina details.",
+          options: ['Message on WhatsApp (+91 8600671512)', 'Ask Diwali Mahalakshmi Puja Dakshina']
         };
       }
-      if (lang === 'hi') {
-        return {
-          text: `हमारी दक्षिणा दरें पूर्णतः पारदर्शी हैं (${countryData.name}: ${countryData.displayPrice})। कोई भी अतिरिक्त गुप्त शुल्क नहीं है। हर सत्र लाइव वीडियो पर संपन्न होता है।`,
-          options: ['पारदर्शी दक्षिणा पृष्ठ देखें', 'WhatsApp पर संपर्क करें (+91 8600671512)']
-        };
-      }
-      return {
-        text: `We offer transparent, all-inclusive pricing for ${countryData.name} (${countryData.displayPrice}) with no hidden fees. Every session is a full live video-guided ceremony.`,
-        options: ['View Transparent Pricing Page', 'Chat on WhatsApp (+91 8600671512)']
-      };
     }
 
     // 6. NRI / VIDEO / HOW IT WORKS / SAMAGRI
@@ -247,13 +268,13 @@ export default function VKVVGuide({ isOpen, onClose }) {
     if (lang === 'mr') {
       return {
         text: "विचारल्याबद्दल धन्यवाद! प्रत्येक पूजा आपल्या स्थानिक वेळेनुसार, कुल-गोत्र आणि परंपरेनुसार आयोजित केली जाते. वैयक्तिक मार्गदर्शनासाठी आपण थेट VKVV पंडित यांच्याशी WhatsApp वर बोलू इच्छिता का?",
-        options: ['WhatsApp वर थेट संपर्क साधा (+91 8600671512)', 'शुभ वेळ तपासा', 'पारदर्शक दर पहा']
+        options: ['WhatsApp वर थेट संपर्क साधा (+91 8600671512)', 'शुभ वेळ तपासा', 'दिवाळी पूजा दक्षिणा']
       };
     }
     if (lang === 'hi') {
       return {
         text: "पूछने के लिए धन्यवाद! प्रत्येक अनुष्ठान आपके स्थानीय समय, गोत्र और कुलपरंपरा के अनुसार आयोजित किया जाता है। क्या आप व्यक्तिगत परामर्श हेतु VKVV पंडित से सीधे WhatsApp पर जुड़ना चाहते हैं?",
-        options: ['WhatsApp पर संपर्क करें (+91 8600671512)', 'शुभ समय जांचें', 'पारदर्शी दक्षिणा देखें']
+        options: ['WhatsApp पर संपर्क करें (+91 8600671512)', 'शुभ समय जांचें', 'दिवाली पूजा दक्षिणा']
       };
     }
     return {

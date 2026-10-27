@@ -19,7 +19,7 @@ export default {
   whyChoose: {
     badge: "Spiritual Significance",
     title: "Why Families Choose Annual Vedic Seva",
-    subtitle: "In the bustle of modern life, maintaining unbroken spiritual discipline and regular rituals can be challenging. Our hereditary pandits ensure your family's spiritual well-being remains continuous and vibrant.",
+    subtitle: "In the bustle of modern life, maintaining unbroken spiritual discipline and regular rituals can be challenging. Our experienced Vedic pandits ensure your family's spiritual well-being remains continuous and vibrant.",
     cards: [
       {
         icon: "🛡️",
@@ -107,7 +107,7 @@ export default {
       {
         step: "02",
         title: "Monthly Seva Conducted",
-        desc: "Every month on a flexible, auspicious day, our hereditary Vedic pandits perform your chosen seva with pure Sanskrit mantras."
+        desc: "Every month on a flexible, auspicious day, our experienced Vedic pandits perform your chosen seva with pure Sanskrit mantras."
       },
       {
         step: "03",

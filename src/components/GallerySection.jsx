@@ -35,7 +35,7 @@ export default function GallerySection() {
           </h2>
 
           <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
-            Explore real moments from authentic Vedic rituals, Havans, and Ganesha Sthapana guided by our hereditary Brahmin pandits for families worldwide.
+            Explore real moments from authentic Vedic rituals, Havans, and Ganesha Sthapana guided by our Vedic pandits for families worldwide.
           </p>
 
           {/* Category Tabs */}

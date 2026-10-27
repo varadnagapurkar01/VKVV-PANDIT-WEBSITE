@@ -11,13 +11,13 @@ export default function AboutUsHeritage() {
     badge: "A Living Vedic Heritage",
     shloka: "सत्यं वद । धर्मं चर । स्वाध्यायान्मा प्रमदः ॥",
     headline: "A Family Tradition Rooted in Devotion, Authenticity, and Care",
-    para1: "For more than 20 years, our family has been performing Vedic rituals, sacred pujas, and spiritual ceremonies with deep devotion and uncompromising authenticity.",
-    para2: "Over the decades, we have had the honor of guiding countless families through life’s most cherished milestones—from sanctifying new homes during Griha Pravesh to blessing newborns, performing ancestral Shraddha, and invoking divine grace during festive celebrations.",
-    para3: "Today, VKVV Pandit brings that exact same hereditary tradition online, helping families across India and around the world stay deeply connected to their ancestral roots.",
+    para1: "Our family practices authentic Vedic rituals, sacred pujas, and spiritual ceremonies with deep devotion and traditional authenticity.",
+    para2: "We guide families through life’s sacred milestones—from sanctifying new homes during Griha Pravesh to blessing newborns, performing ancestral Shraddha, and invoking divine grace during festive celebrations.",
+    para3: "Today, VKVV Pandit brings this authentic Vedic tradition online, helping families across India and around the world stay deeply connected to their sacred roots.",
     nriBox: "Especially for NRIs & Global Families: Living away from home should never mean compromising on your traditions. We provide patient, step-by-step guidance in English, Hindi, and Marathi, along with simple grocery substitutes for sacred samagri.",
     cta: "Learn More About Our Tradition & Lineage",
-    cardBadge: "20+ Years Lineage",
-    cardSub: "Hereditary Family Pandit"
+    cardBadge: "Vedic Tradition",
+    cardSub: "Authentic Family Pandit"
   };
 
   return (
@@ -79,8 +79,8 @@ export default function AboutUsHeritage() {
                 <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.8rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                   <span style={{ fontSize: '1.3rem' }}>🕉️</span>
                   <div>
-                    <div style={{ fontWeight: '800', fontSize: '0.85rem', color: '#FDE68A' }}>20+ Yrs Lineage</div>
-                    <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.7)' }}>Passed down in family</div>
+                    <div style={{ fontWeight: '800', fontSize: '0.85rem', color: '#FDE68A' }}>Vedic Vidhi</div>
+                    <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.7)' }}>Authentic Sanskrit mantras</div>
                   </div>
                 </div>
                 <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212,175,55,0.3)', padding: '0.8rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>

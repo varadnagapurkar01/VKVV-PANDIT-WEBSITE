@@ -48,7 +48,7 @@ const knowledgeTopics = [
     description: 'Bathing the Shiva Lingam with milk, honey, ghee, and bilva leaves while chanting Laghurudra mantras is a sacred tradition fostering inner tranquility and devotion.',
     keyTakeaways: [
       'Deeply meditative Vedic chanting session for inner peace',
-      'Chanted by hereditary Brahmins with Sanskrit phonetics',
+      'Chanted by experienced Vedic pandits with Sanskrit phonetics',
       'Ideal for birthdays, family milestones, and auspicious observances'
     ]
   }

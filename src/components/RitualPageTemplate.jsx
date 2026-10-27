@@ -48,14 +48,13 @@ const renderRitualIcon = (id) => {
 
 export default function RitualPageTemplate({ ritual }) {
   const { language } = useLanguage();
-  const { countryData } = usePricing();
 
   const [bookingName, setBookingName] = useState('');
   const [bookingTimezone, setBookingTimezone] = useState('');
   const [bookingSaved, setBookingSaved] = useState(false);
   const [showInDepth, setShowInDepth] = useState(false);
 
-  const whatsappUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(ritual.title)}%20ceremony%20(${countryData.name}%20-%20${countryData.displayPrice}).`;
+  const whatsappUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(ritual.title)}%20ceremony.`;
 
   const handleSelectTimezone = React.useCallback((locStr) => {
     setBookingTimezone(prev => prev === locStr ? prev : locStr);
@@ -125,8 +124,9 @@ export default function RitualPageTemplate({ ritual }) {
       arrangeSub: "Before the session starts, we provide simple grocery item substitutes easily available in the USA, UK, Canada, or Australia.",
       itemsReq: "Items Required:",
       flow: "How the Live Session Works",
+      dakshinaLabel: "Dakshina: message us on WhatsApp",
       bookTitle: "Book This Ceremony",
-      bookSub: `Live video guidance aligned to your timezone (${countryData.name} · ${countryData.displayPrice}).`,
+      bookSub: "Live video guidance aligned to your timezone.",
       nameLabel: "Your Full Name",
       tzLabel: "Your City / Timezone",
       whatsappBtn: "Inquire on WhatsApp"
@@ -154,8 +154,9 @@ export default function RitualPageTemplate({ ritual }) {
       arrangeSub: "पूजा सत्र से पूर्व हम सामान्य सुपरमार्केट में आसानी से मिलने वाली सामग्री की सरल सूची भेजते हैं।",
       itemsReq: "आवश्यक सामग्री:",
       flow: "लाइव पूजा सत्र कैसे संपन्न होता है",
+      dakshinaLabel: "दक्षिणा: हमें WhatsApp पर संदेश भेजें",
       bookTitle: "यह पूजा बुक करें",
-      bookSub: `आपके समय अनुसार लाइव वीडियो मार्गदर्शन (${countryData.name} · ${countryData.displayPrice}).`,
+      bookSub: "आपके समय अनुसार लाइव वीडियो मार्गदर्शन।",
       nameLabel: "आपका पूरा नाम",
       tzLabel: "आपका शहर / टाइमज़ोन",
       whatsappBtn: "WhatsApp पर परामर्श लें"
@@ -183,8 +184,9 @@ export default function RitualPageTemplate({ ritual }) {
       arrangeSub: "पूजा सुरू होण्यापूर्वी आम्ही स्थानिक सुपरमार्केटमध्ये सहज मिळणाऱ्या पर्यायी साहित्याची यादी पाठवतो.",
       itemsReq: "लागणारे साहित्य:",
       flow: "थेट पूजा सत्र कसे चालते",
+      dakshinaLabel: "दक्षिणा: आम्हाला WhatsApp वर मेसेज करा",
       bookTitle: "हा विधी बुक करा",
-      bookSub: `स्थानिक वेळेनुसार थेट व्हिडिओ मार्गदर्शन (${countryData.name} · ${countryData.displayPrice}).`,
+      bookSub: "स्थानिक वेळेनुसार थेट व्हिडिओ मार्गदर्शन.",
       nameLabel: "आपले पूर्ण नाव",
       tzLabel: "आपले शहर / टाइमझोन",
       whatsappBtn: "WhatsApp वर चर्चा करा"
@@ -281,15 +283,20 @@ export default function RitualPageTemplate({ ritual }) {
               </div>
             </div>
 
-            {/* Chip 4: Price */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'rgba(212,175,55,0.1)', padding: '0.65rem 0.85rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)' }}>
+            {/* Chip 4: Dakshina */}
+            <a 
+              href="https://wa.me/918600671512" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', background: 'rgba(212,175,55,0.1)', padding: '0.65rem 0.85rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', textDecoration: 'none' }}
+            >
               <div>
-                <div style={{ fontSize: '0.72rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase' }}>Dakshina ({countryData.name})</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#2A0E08', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
-                  <span className="price-detect-lock">{countryData.displayPrice}</span>
+                <div style={{ fontSize: '0.72rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase' }}>Dakshina</div>
+                <div style={{ fontSize: '0.92rem', fontWeight: '800', color: '#2A0E08', lineHeight: 1.2 }}>
+                  {t.dakshinaLabel}
                 </div>
               </div>
-            </div>
+            </a>
           </div>
 
         </div>
@@ -409,16 +416,20 @@ export default function RitualPageTemplate({ ritual }) {
                   {t.bookSub}
                 </p>
 
-                {/* Country-Locked Price Chip */}
-                <div style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', padding: '0.75rem 1rem', marginBottom: '1.25rem' }}>
-                  <div style={{ fontSize: '0.74rem', color: '#FCD34D', fontWeight: '700' }}>
-                    Dakshina ({countryData.name})
+                {/* Dakshina WhatsApp Chip */}
+                <a 
+                  href="https://wa.me/918600671512" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  style={{ display: 'block', textDecoration: 'none', background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', padding: '0.75rem 1rem', marginBottom: '1.25rem' }}
+                >
+                  <div style={{ fontSize: '0.74rem', color: '#FCD34D', fontWeight: '700', textTransform: 'uppercase' }}>
+                    Dakshina
                   </div>
-                  <div style={{ fontSize: '1.45rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
-                    <span className="price-detect-lock">{countryData.displayPrice}</span>
-                    <span style={{ fontSize: '0.82rem', fontWeight: '500', color: 'rgba(255,255,255,0.7)', marginLeft: '0.4rem' }}>/ session</span>
+                  <div style={{ fontSize: '0.98rem', fontWeight: '700', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1.3, marginTop: '0.2rem' }}>
+                    {t.dakshinaLabel}
                   </div>
-                </div>
+                </a>
 
                 <form onSubmit={handleBookingSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                   <div>

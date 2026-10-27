@@ -67,7 +67,7 @@ export default function Privacy() {
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>🔐</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Encrypted Video Sessions</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Secure Private Video Call</div>
                 <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Private links via Zoom / Meet</div>
               </div>
             </div>
@@ -144,7 +144,7 @@ export default function Privacy() {
               We do not share your personal data with third parties, except in the following limited and necessary operational contexts:
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
-              <li><strong>Technical Infrastructure:</strong> Encrypted video conferencing providers (e.g. Zoom, Google Meet) solely for facilitating your booked live sessions.</li>
+              <li><strong>Technical Infrastructure:</strong> Secure private video call providers (e.g. Zoom, Google Meet) solely for facilitating your booked live sessions.</li>
               <li><strong>Legal Compliance:</strong> When strictly required by law enforcement or regulatory authorities pursuant to valid legal process in India.</li>
             </ul>
 

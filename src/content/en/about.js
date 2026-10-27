@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: "Our Vedic Heritage & Lineage | VKVV Pandit",
-    description: "Learn about VKVV Pandit—a 20+ year hereditary Vedic institution dedicated to preserving authentic ritual traditions for global Hindu families."
+    description: "Learn about VKVV Pandit—a Vedic institution dedicated to preserving authentic ritual traditions for global Hindu families."
   },
   hero: {
     badge: "Vedic Lineage & Heritage",
@@ -11,11 +11,11 @@ export default {
   },
   lineage: {
     badge: "Our Living Lineage",
-    title: "A Hereditary Calling Passed Down Through Generations",
-    para1: "For more than two decades, our family has dedicated its life to the practice of Vedic rituals, Sanskrit mantras, and authentic Shastric ceremonies. What began as hereditary service for local communities in Maharashtra has evolved into a global mission to keep families connected to their ancestral roots.",
+    title: "A Sacred Calling Grounded in Vedic Vidhi",
+    para1: "Our family is dedicated to the practice of Vedic rituals, Sanskrit mantras, and authentic Shastric ceremonies. What began as service for local communities in Maharashtra has evolved into a global mission to keep families connected to their sacred roots.",
     para2: "We understand that moving overseas to countries like the USA, UK, Canada, or Australia is a major life transition. But physical distance should never separate a family from the spiritual peace, positive vibrations, and divine blessings of a traditional Vedic Puja.",
     gurukulBox: "Gurukul-Trained Pandits: Mastered in exact swara (phonetic resonance), Vedic mantras, Gotra sankalp, and traditional ritual Vidhi with zero shortcuts.",
-    cardTitle: "20+ Years Family Lineage",
+    cardTitle: "Sacred Vedic Tradition",
     cardSub: "Gurukul & Sanskrit Traditions"
   },
   pillars: {
@@ -49,7 +49,7 @@ export default {
       },
       {
         title: "7. Respectful, Family-First Guidance",
-        desc: "No commercial pressure, no transactional rush. You receive the exact same warmth, hereditary care, and devotion that our family has offered for over two decades across India."
+        desc: "No commercial pressure, no transactional rush. You receive the exact same warmth, genuine care, and devotion that our family has offered across India and abroad."
       }
     ]
   },

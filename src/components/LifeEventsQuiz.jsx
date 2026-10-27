@@ -32,6 +32,7 @@ export default function LifeEventsQuiz() {
       durationLabel: "Duration",
       prepLabel: "Prep",
       dakshinaLabel: "Dakshina",
+      dakshinaWhatsApp: "Message on WhatsApp",
       ctaWhatsApp: "Book on WhatsApp",
       viewDetails: "View Full Vidhi",
       occasions: [
@@ -116,6 +117,7 @@ export default function LifeEventsQuiz() {
       durationLabel: "समय",
       prepLabel: "सामग्री",
       dakshinaLabel: "दक्षिणा",
+      dakshinaWhatsApp: "WhatsApp पर संदेश भेजें",
       ctaWhatsApp: "WhatsApp पर बुक करें",
       viewDetails: "विधि देखें",
       occasions: [
@@ -200,6 +202,7 @@ export default function LifeEventsQuiz() {
       durationLabel: "कालावधी",
       prepLabel: "तयारी",
       dakshinaLabel: "दक्षिणा",
+      dakshinaWhatsApp: "WhatsApp वर संपर्क साधा",
       ctaWhatsApp: "WhatsApp वर बुक करा",
       viewDetails: "सविस्तर विधी",
       occasions: [
@@ -293,7 +296,11 @@ export default function LifeEventsQuiz() {
   };
 
   const handleWhatsAppBooking = (item) => {
-    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(item.waText)}`;
+    let msg = item.waText;
+    if (item.id === 'festival') {
+      msg = `Namaste VKVV Pandit. We would like to book Diwali Lakshmi Puja with live video guidance for our home (${countryData.name} - ${countryData.displayPrice}). Please share the Muhurat.`;
+    }
+    const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick({
       link_url: waUrl,
       link_text: `Life Events Quiz: ${item.ritual}`,
@@ -395,14 +402,31 @@ export default function LifeEventsQuiz() {
                   </h3>
                 </div>
 
-                <div style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', padding: '0.5rem 1rem', textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#FCD34D', fontWeight: '700' }}>
-                    {quizContent.dakshinaLabel} ({countryData.name})
+                {activeItem.id === 'festival' ? (
+                  <div style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', padding: '0.5rem 1rem', textAlign: 'right' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#FCD34D', fontWeight: '700' }}>
+                      {quizContent.dakshinaLabel} ({countryData.name})
+                    </div>
+                    <div style={{ fontSize: '1.45rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1.1 }}>
+                      <span className="price-detect-lock">{countryData.displayPrice}</span>
+                    </div>
                   </div>
-                  <div style={{ fontSize: '1.45rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1.1 }}>
-                    <span className="price-detect-lock">{countryData.displayPrice}</span>
+                ) : (
+                  <div style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', padding: '0.5rem 0.85rem', textAlign: 'right' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#FCD34D', fontWeight: '700' }}>
+                      {quizContent.dakshinaLabel}
+                    </div>
+                    <a
+                      href={`https://wa.me/918600671512?text=${encodeURIComponent(activeItem.waText)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ fontSize: '0.82rem', fontWeight: '700', color: '#FCD34D', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}
+                    >
+                      <MessageSquare size={13} />
+                      <span>{quizContent.dakshinaWhatsApp}</span>
+                    </a>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Tagline */}

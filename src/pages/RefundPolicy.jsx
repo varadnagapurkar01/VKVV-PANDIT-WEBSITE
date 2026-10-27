@@ -32,7 +32,7 @@ export default function RefundPolicy() {
             }}
           >
             <RefreshCw size={16} />
-            <span>Customer Fair-Play Guarantee</span>
+            <span>Customer Fair-Play Policy</span>
           </div>
 
           <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3rem)', fontFamily: 'var(--font-heading)', marginBottom: '0.75rem', color: '#FFFDF5' }}>
@@ -53,15 +53,15 @@ export default function RefundPolicy() {
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>🔄</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>100% Full Refund</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>When cancelled 24+ hours before session</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>100% Refund (48h+)</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>When cancelled 48+ hours before session</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>🗓️</span>
               <div>
                 <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Free Rescheduling</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Adjust date/time with 24 hours notice</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>With 24+ hours advance notice</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>

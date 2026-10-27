@@ -64,7 +64,7 @@ export default function Footer({ onOpenAdmin }) {
               <h4>Trust &amp; Transparency</h4>
               <ul>
                 <li><Link to="/how-it-works">How It Works (4 Steps)</Link></li>
-                <li><Link to="/pricing" style={{ color: '#F59E0B', fontWeight: 600 }}>Transparent Pricing</Link></li>
+                <li><Link to="/pricing" style={{ color: '#F59E0B', fontWeight: 600 }}>Diwali Puja Pricing</Link></li>
                 <li><Link to="/about">{navText.ourTradition || "About Our Lineage"}</Link></li>
                 <li><Link to="/contact">{navText.speakPandit || "Contact Us"}</Link></li>
                 <li><Link to="/terms">Terms &amp; Conditions</Link></li>

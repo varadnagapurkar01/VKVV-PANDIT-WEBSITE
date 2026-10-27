@@ -117,8 +117,8 @@ export default function Home({ onOpenGuide }) {
         },
         {
           icon: <Award size={24} />,
-          title: "20+ Yrs Gurukul Lineage",
-          desc: "Hereditary Pandits trained in exact Sanskrit swara resonance and Gotra Vidhi."
+          title: "Gurukul Lineage & Vidhi",
+          desc: "Trained Vedic Pandits versed in exact Sanskrit swara resonance and Gotra Vidhi."
         }
       ]
     },
@@ -144,7 +144,7 @@ export default function Home({ onOpenGuide }) {
         },
         {
           icon: <Award size={24} />,
-          title: "२०+ वर्ष गुरुकुल परंपरा",
+          title: "गुरुकुल परंपरा एवं विधि",
           desc: "सगोत्र संकल्प और शुद्ध संस्कृत मंत्रोच्चार में प्रशिक्षित पारंपरिक पंडित।"
         }
       ]
@@ -171,8 +171,8 @@ export default function Home({ onOpenGuide }) {
         },
         {
           icon: <Award size={24} />,
-          title: "२०+ वर्षे गुरुकुल परंपरा",
-          desc: "सगोत्र संकल्प आणि शुद्ध संस्कृत मंत्रोच्चारात पारंगत वंशपरंपरागत पंडित."
+          title: "गुरुकुल परंपरा व विधी",
+          desc: "सगोत्र संकल्प आणि शुद्ध संस्कृत मंत्रोच्चारात पारंगत शास्त्रोक्त पंडित."
         }
       ]
     }
@@ -290,7 +290,7 @@ export default function Home({ onOpenGuide }) {
                   <ArrowRight size={14} style={{ color: '#D4AF37', flexShrink: 0 }} />
                 </Link>
                 <Link to="/pricing" className="hero-discovery-btn">
-                  <span>🏷️ {language === 'mr' ? 'पारदर्शक दक्षिणा शुल्क' : language === 'hi' ? 'पारदर्शी दक्षिणा शुल्क' : 'Transparent Pricing'} (<span className="price-detect-lock">{countryData.displayPrice}</span>)</span>
+                  <span>🏷️ {language === 'mr' ? 'दिवाळी पूजा दक्षिणा' : language === 'hi' ? 'दिवाली पूजा दक्षिणा' : 'Diwali Puja Pricing'}</span>
                   <ArrowRight size={14} style={{ color: '#D4AF37', flexShrink: 0 }} />
                 </Link>
               </div>
@@ -317,7 +317,7 @@ export default function Home({ onOpenGuide }) {
                   <span style={{ background: 'rgba(212,175,55,0.15)', color: '#D4AF37', fontSize: '0.72rem', fontWeight: '700', padding: '0.2rem 0.55rem', borderRadius: '4px' }}>{quickBooking?.badge || "Live Guided"}</span>
                 </div>
 
-                {/* Country Pricing Indicator */}
+                {/* Video Guidance & Dakshina Indicator */}
                 <div 
                   style={{ 
                     background: 'rgba(212,175,55,0.12)', 
@@ -328,15 +328,10 @@ export default function Home({ onOpenGuide }) {
                   }}
                 >
                   <div style={{ fontSize: '0.76rem', color: '#FCD34D', fontWeight: '700', marginBottom: '0.2rem' }}>
-                    {language === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन' : language === 'hi' ? 'VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन' : 'One live video-guided session, guided by VKVV Pandit'}
+                    {language === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन' : language === 'hi' ? 'VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन' : 'Live video guidance by VKVV Pandit'}
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <span className="price-detect-lock" style={{ fontSize: '1.25rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)' }}>
-                      {countryData.displayPrice}
-                    </span>
-                    <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.75)' }}>
-                      / session ({countryData.name})
-                    </span>
+                  <div style={{ fontSize: '0.88rem', fontWeight: '700', color: '#FFFDF5' }}>
+                    {language === 'mr' ? 'दक्षिणा: आम्हाला WhatsApp वर मेसेज करा' : language === 'hi' ? 'दक्षिणा: हमें WhatsApp पर संदेश भेजें' : 'Dakshina: message us on WhatsApp'}
                   </div>
                 </div>
 
@@ -518,10 +513,10 @@ export default function Home({ onOpenGuide }) {
                   }}
                 >
                   <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#F59E0B', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
-                    {institutionStory?.experienceBadge?.years || "20+ Years"}
+                    {institutionStory?.experienceBadge?.years || "Vedic Tradition"}
                   </div>
                   <div style={{ fontSize: '0.74rem', color: '#D1C7BD', fontWeight: 500 }}>
-                    {institutionStory?.experienceBadge?.label || "Hereditary Pandit Lineage"}
+                    {institutionStory?.experienceBadge?.label || "Authentic Pandit Lineage"}
                   </div>
                 </div>
               </div>

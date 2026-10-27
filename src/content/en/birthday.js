@@ -6,7 +6,7 @@ export default {
   comingSoonBadge: "🌟 Coming Soon • Special Feature",
   badge: "🎂 Vedic Birthday Blessings",
   title: "Celebrate Birthdays with Sacred Vedic Blessings",
-  subtitle: "Instead of just blowing candles, invoke eternal life energy with traditional Ayushya Homam, Nakshatra Shanti, and divine blessings from hereditary Vedic pandits.",
+  subtitle: "Instead of just blowing candles, invoke life energy with traditional Ayushya Homam, Nakshatra Shanti, and divine blessings from experienced Vedic pandits.",
   statusNote: "This dedicated service portal is currently being finalized. You can pre-register your family's upcoming birthdays with us today on WhatsApp.",
   ctaEarlyBird: "Pre-Register Birthday on WhatsApp",
   featuresTitle: "What's Included in Vedic Birthday Rituals",

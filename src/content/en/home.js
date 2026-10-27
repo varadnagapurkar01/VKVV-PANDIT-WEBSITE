@@ -32,8 +32,8 @@ export default {
     badge: "Who We Are • Living Vedic Lineage",
     subtitle: "A trusted family sanctuary for traditional Hindu ceremonies across the globe",
     title: "Who We Are: A Family Tradition of Sacred Vedic Vidhi",
-    para1: "For more than 20 years, our family has dedicated its life to the practice of authentic Vedic rituals, Sanskrit mantras, and Shastric ceremonies passed down through generations.",
-    para2: "Rooted in hereditary service in Maharashtra, VKVV Pandit is a family-run service providing authentic live video guidance with experienced pandit guidance for families across India, the USA, UK, Canada, Australia, and worldwide.",
+    para1: "Our family is dedicated to the practice of authentic Vedic rituals, Sanskrit mantras, and Shastric ceremonies passed down through sacred tradition.",
+    para2: "Rooted in traditional Vedic service in Maharashtra, VKVV Pandit is a family-run service providing authentic live video guidance with experienced pandit guidance for families across India, the USA, UK, Canada, Australia, and worldwide.",
     validityQuote: "Online puja is fully valid: the same mantras and vidhi, guided live by us, performed by you at home.",
     ctaWhatsApp: "Book on WhatsApp",
     ctaAbout: "Learn About Our Vedic Lineage",
@@ -43,8 +43,8 @@ export default {
       { title: "Gotra & Varna Vidhi", desc: "Ceremonies conducted per your ancestral lineage and family traditions" }
     ],
     experienceBadge: {
-      years: "20+ Years",
-      label: "Hereditary Pandit Lineage"
+      years: "Vedic Tradition",
+      label: "Authentic Pandit Lineage"
     }
   },
   featuredNavratri: {
@@ -94,12 +94,12 @@ export default {
     badge: "A Living Vedic Heritage",
     shloka: "सत्यं वद । धर्मं चर । स्वाध्यायान्मा प्रमदः ॥",
     headline: "A Family Tradition Rooted in Devotion, Authenticity, and Care",
-    para1: "For more than 20 years, our family has been performing Vedic rituals, sacred pujas, and spiritual ceremonies with deep devotion and uncompromising authenticity.",
-    para2: "Over the decades, we have had the honor of guiding countless families through life’s most cherished milestones—from sanctifying new homes during Griha Pravesh to blessing newborns, performing ancestral Shraddha, and invoking divine grace during festive celebrations.",
-    para3: "Today, VKVV Pandit brings that exact same hereditary tradition online, helping families across India and around the world stay deeply connected to their ancestral roots.",
+    para1: "Our family performs Vedic rituals, sacred pujas, and spiritual ceremonies with deep devotion and authentic Shastric vidhi.",
+    para2: "We guide families through life’s sacred milestones—from sanctifying new homes during Griha Pravesh to blessing newborns, performing ancestral Shraddha, and invoking divine grace during festive celebrations.",
+    para3: "Today, VKVV Pandit brings this authentic Vedic tradition online, helping families across India and around the world stay deeply connected to their ancestral roots.",
     nriBox: "Especially for NRIs & Global Families: Living away from home should never mean compromising on your traditions. We provide patient, step-by-step guidance in English, Hindi, and Marathi, along with simple grocery substitutes for sacred samagri.",
     cta: "Learn More About Our Tradition & Lineage",
-    cardBadge: "20+ Years Lineage",
-    cardSub: "Hereditary Family Pandit"
+    cardBadge: "Vedic Tradition",
+    cardSub: "Authentic Family Pandit"
   }
 };

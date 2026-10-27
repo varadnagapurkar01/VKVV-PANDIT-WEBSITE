@@ -61,15 +61,15 @@ export default function Terms() {
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>🔒</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Secure Encrypted Dakshina</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Secure Dakshina</div>
                 <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>PCI-DSS gateway, zero stored cards</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>⏳</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>24h Rescheduling</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Flexible adjustments at no extra charge</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Free Rescheduling (24h+)</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>With 24+ hours advance notice</div>
               </div>
             </div>
           </div>

@@ -95,9 +95,9 @@ export default function HowItWorks() {
         }
       ],
       ctaTitle: "Ready to Schedule Your Family Ceremony?",
-      ctaSub: `Sessions tailored to your timezone (${countryData.name} · ${countryData.displayPrice}).`,
+      ctaSub: "Sessions tailored to your family's timezone.",
       ctaBtn: "Book Session on WhatsApp",
-      viewPricingBtn: "View Transparent Pricing"
+      viewPricingBtn: "View Diwali Puja Pricing"
     },
     hi: {
       badge: "वैदिक विधि, अत्यंत सरल",
@@ -160,9 +160,9 @@ export default function HowItWorks() {
         }
       ],
       ctaTitle: "क्या आप पारिवारिक पूजा हेतु तैयार हैं?",
-      ctaSub: `आपके समय क्षेत्र अनुसार अनुकूलित सत्र (${countryData.name} · ${countryData.displayPrice}).`,
+      ctaSub: "आपके समय क्षेत्र अनुसार अनुकूलित सत्र।",
       ctaBtn: "WhatsApp पर बुक करें",
-      viewPricingBtn: "पारदर्शी दक्षिणा देखें"
+      viewPricingBtn: "दिवाली पूजा दक्षिणा देखें"
     },
     mr: {
       badge: "सुलभ वैदिक विधी",
@@ -225,9 +225,9 @@ export default function HowItWorks() {
         }
       ],
       ctaTitle: "आपल्या घरच्या पूजेचे नियोजन करायचे आहे का?",
-      ctaSub: `स्थानिक वेळेनुसार सुलभ सत्र (${countryData.name} · ${countryData.displayPrice}).`,
+      ctaSub: "स्थानिक वेळेनुसार सुलभ सत्र.",
       ctaBtn: "WhatsApp वर चर्चा करा",
-      viewPricingBtn: "पारदर्शक दक्षिणा पहा"
+      viewPricingBtn: "दिवाळी पूजा दक्षिणा पहा"
     }
   }[language] || t.en;
 

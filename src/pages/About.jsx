@@ -65,7 +65,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* ── 2. 20+ YEARS LINEAGE & MISSION SHOWCASE ──────────────── */}
+      {/* ── 2. SACRED VEDIC TRADITION & MISSION SHOWCASE ──────────────── */}
       <section className="section-padding" style={{ background: '#FAF6F0', borderBottom: '1px solid var(--border-gold)' }}>
         <div className="container">
           <div className="about-story-grid">
@@ -85,7 +85,7 @@ export default function About() {
                   className="lineage-master-img"
                 />
                 <div className="lineage-photo-badge">
-                  <span className="badge-title">{ab.lineage?.cardTitle || "20+ Years Family Lineage"}</span>
+                  <span className="badge-title">{ab.lineage?.cardTitle || "Sacred Vedic Tradition"}</span>
                   <span className="badge-sub">{ab.lineage?.cardSub || "Gurukul & Sanskrit Traditions"}</span>
                 </div>
               </div>
@@ -101,7 +101,7 @@ export default function About() {
             >
               <span className="badge-subheading">{ab.lineage?.badge || "Our Living Lineage"}</span>
               <h2 className="lineage-story-heading">
-                {ab.lineage?.title || "A Hereditary Calling Passed Down Through Generations"}
+                {ab.lineage?.title || "A Sacred Calling Grounded in Vedic Vidhi"}
               </h2>
               
               {/* Visual 3 Highlights */}
@@ -109,8 +109,8 @@ export default function About() {
                 <div style={{ background: '#FFFFFF', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                   <span style={{ fontSize: '1.4rem' }}>🕉️</span>
                   <div>
-                    <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>20+ Years Lineage</div>
-                    <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Passed across generations</div>
+                    <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Sacred Vedic Vidhi</div>
+                    <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Authentic Gurukul tradition</div>
                   </div>
                 </div>
                 <div style={{ background: '#FFFFFF', padding: '0.9rem', borderRadius: '12px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
