@@ -19,7 +19,7 @@ export default {
       },
       {
         title: "Confidence in Authentic Vidhi",
-        description: "Many families want to install Lord Ganesha at home but feel anxious about doing it incorrectly without a family priest present to guide the mantras and offerings."
+        description: "Many families want to install Lord Ganesha at home but feel anxious about doing it incorrectly without Pandit ji present to guide the mantras and offerings."
       },
       {
         title: "No More Pre-recorded Guesswork",

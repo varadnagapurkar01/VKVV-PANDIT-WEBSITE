@@ -96,39 +96,39 @@ export default function RefundPolicy() {
                   <tr style={{ background: '#2A0E08', color: '#FFFDF5' }}>
                     <th style={{ padding: '0.85rem 1rem', borderRadius: '8px 0 0 0' }}>Cancellation Timeline</th>
                     <th style={{ padding: '0.85rem 1rem' }}>Eligible Refund</th>
-                    <th style={{ padding: '0.85rem 1rem', borderRadius: '0 8px 0 0' }}>Rescheduling Option</th>
+                    <th style={{ padding: '0.85rem 1rem', borderRadius: '0 8px 0 0' }}>Rescheduling Policy</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr style={{ borderBottom: '1px solid #E5E7EB', background: '#F9FAFB' }}>
                     <td style={{ padding: '1rem', fontWeight: '600' }}>48+ Hours before scheduled Muhurat</td>
                     <td style={{ padding: '1rem', color: '#059669', fontWeight: '700' }}>100% Full Refund</td>
-                    <td style={{ padding: '1rem' }}>Free Rescheduling</td>
+                    <td style={{ padding: '1rem' }}>Discuss with Pandit ji (subject to slot availability)</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #E5E7EB' }}>
                     <td style={{ padding: '1rem', fontWeight: '600' }}>24 to 48 Hours before scheduled Muhurat</td>
                     <td style={{ padding: '1rem', color: '#B45309', fontWeight: '700' }}>50% Refund</td>
-                    <td style={{ padding: '1rem' }}>Free Rescheduling (100% value preserved)</td>
+                    <td style={{ padding: '1rem' }}>Discuss with Pandit ji (subject to slot availability)</td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid #E5E7EB', background: '#F9FAFB' }}>
                     <td style={{ padding: '1rem', fontWeight: '600' }}>Less than 24 Hours before session</td>
-                    <td style={{ padding: '1rem', color: '#DC2626', fontWeight: '600' }}>Non-refundable (priest slot blocked)</td>
-                    <td style={{ padding: '1rem' }}>1-time emergency reschedule allowed</td>
+                    <td style={{ padding: '1rem', color: '#DC2626', fontWeight: '600' }}>Non-refundable (Pandit ji slot reserved)</td>
+                    <td style={{ padding: '1rem' }}>No rescheduling (slot reserved)</td>
                   </tr>
                   <tr style={{ background: '#FEF3C7' }}>
-                    <td style={{ padding: '1rem', fontWeight: '700', color: '#92400E' }}>Acharya Unavailability / Tech Failure on our end</td>
+                    <td style={{ padding: '1rem', fontWeight: '700', color: '#92400E' }}>Pandit ji Unavailability / Tech Failure on our end</td>
                     <td style={{ padding: '1rem', color: '#059669', fontWeight: '800' }}>100% Immediate Refund</td>
-                    <td style={{ padding: '1rem', fontWeight: '600' }}>Or Priority Rescheduling with extra blessing ceremony</td>
+                    <td style={{ padding: '1rem', fontWeight: '600' }}>Or alternative slot with Pandit ji at your convenience</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <h2 style={{ fontSize: '1.35rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginTop: '2rem', marginBottom: '0.75rem' }}>
-              1. Free Rescheduling Policy
+              1. Rescheduling Guidelines
             </h2>
             <p>
-              We know that NRI families often encounter unexpected meeting changes, flight shifts, or samagri delays. You can reschedule your ritual session at no extra charge by notifying us at least <strong>24 hours prior</strong> to the scheduled time via WhatsApp (+91 8600671512) or email. We will happily help you calculate an alternative auspicious Muhurat that fits your calendar.
+              Ritual sessions are booked for specific sacred Muhurats and Pandit ji's time is reserved exclusively for your family. Automatic or free rescheduling is not permitted. If you face an unavoidable issue or emergency on the decided date/time, please message us immediately on WhatsApp (<strong>+91 8600671512</strong>) to discuss with Pandit ji. If alternative slots are available in Pandit ji's schedule, then and only then can a session be rescheduled.
             </p>
 
             <h2 style={{ fontSize: '1.35rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginTop: '2rem', marginBottom: '0.75rem' }}>
@@ -151,14 +151,14 @@ export default function RefundPolicy() {
             </p>
 
             <h2 style={{ fontSize: '1.35rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginTop: '2rem', marginBottom: '0.75rem' }}>
-              4. Unforeseen Priest Unavailability
+              4. Unforeseen Pandit ji Unavailability
             </h2>
             <p>
-              In the extremely rare event that an Acharya cannot attend due to an illness, bereavement, or sudden power/internet outage on our end, our sanctum coordinator will immediately offer you:
+              In the extremely rare event that Pandit ji cannot attend due to an emergency, illness, or technical outage on our end, our coordinator will immediately offer you:
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
-              <li>An immediate substitute senior Acharya if you prefer to proceed at the exact same Muhurat; OR</li>
-              <li>A priority reschedule at your convenience; OR</li>
+              <li>An immediate substitute senior Pandit ji if you prefer to proceed at the exact same Muhurat; OR</li>
+              <li>An alternative slot with Pandit ji at your convenience; OR</li>
               <li>A full <strong>100% unconditional refund</strong> processed immediately.</li>
             </ul>
 

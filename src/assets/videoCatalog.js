@@ -109,7 +109,7 @@ export const videoCatalog = [
     videoUrl: '/videos/pandit-felicitation.mp4',
     poster: '/Photos/Satkar/photo_2026-08-03_05-53-15.jpg',
     duration: '1:10',
-    description: 'Recognition conferred upon VKVV Pandit for authentic priest practice and family service.',
+    description: 'Recognition conferred upon VKVV Pandit for authentic Pandit ji service and family guidance.',
     socialCTA: 'View Felicitation Gallery'
   },
   {

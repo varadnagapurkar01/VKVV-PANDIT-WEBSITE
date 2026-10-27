@@ -86,7 +86,7 @@ const routes = [
   {
     path: '/refund-policy',
     title: 'Refund & Cancellation Policy | VKVV Pandit',
-    description: 'Fair rescheduling and cancellation policy with clear refund timelines for online Hindu ritual sessions.'
+    description: 'Clear cancellation and refund policy with guidelines for online Hindu ritual sessions.'
   },
   {
     path: '/samagri',

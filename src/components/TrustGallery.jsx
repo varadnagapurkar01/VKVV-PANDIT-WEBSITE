@@ -22,7 +22,7 @@ export default function TrustGallery() {
             Moments of Sacred Heritage
           </h2>
           <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-            A visual showcase of authentic rituals, altars, and priest felicitations performed for families across India and worldwide.
+            A visual showcase of authentic rituals, altars, and Pandit ji felicitations performed for families across India and worldwide.
           </p>
         </div>
 

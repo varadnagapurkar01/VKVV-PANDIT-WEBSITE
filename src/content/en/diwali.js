@@ -36,8 +36,8 @@ export default {
   trust: {
     badge: "Sacred Heritage & Trust",
     title: "VKVV Pandit Sacred Heritage",
-    role: "Family-run Vedic Priest Tradition",
-    story1: "Rooted in generations of family priesthood in Maharashtra, VKVV Pandit provides authentic live video guidance with experienced pandits for families across India, the USA, UK, Canada, Australia, and worldwide.",
+    role: "Family-run Vedic Pandit ji Tradition",
+    story1: "Rooted in authentic Vedic tradition in Maharashtra, VKVV Pandit provides live Google Meet guidance with Pandit ji for families across India, the USA, UK, Canada, Australia, and worldwide.",
     validity: "Online puja is fully valid: the same mantras and vidhi, guided live by us, performed by you at home.",
     cta: "Speak with VKVV Pandit on WhatsApp"
   },

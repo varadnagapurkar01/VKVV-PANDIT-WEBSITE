@@ -3,7 +3,7 @@ import { videoCatalog, videoCategories, socialLinks } from '../assets/videoCatal
 import SpiritualVideoCard from './SpiritualVideoCard';
 import { Sparkles, MessageSquare, PlayCircle, Video, Share2 } from 'lucide-react';
 
-export default function ReelShortsSection({ title = "Watch Before You Book", subtitle = "See authentic live video-guided rituals, Vedic mantras, and priest guidance in action" }) {
+export default function ReelShortsSection({ title = "Watch Before You Book", subtitle = "See authentic live video-guided rituals, Vedic mantras, and Pandit ji's guidance in action" }) {
   const [selectedCategory, setSelectedCategory] = useState('All Videos');
 
   const filteredVideos = selectedCategory === 'All Videos'

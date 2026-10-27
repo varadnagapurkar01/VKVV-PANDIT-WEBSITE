@@ -106,7 +106,7 @@ export default function Terms() {
               2. Description of Services
             </h2>
             <p>
-              Varad Nagapurkar (trading as VKVV Pandit) provides live, one-on-one video-guided Hindu ritual sessions (including but not limited to Diwali Lakshmi Puja, Satyanarayan Puja, Vastu Shanti, Navratri Ghatasthapana, Birthday Ayushya Sukta, and Annual Family Seva) conducted by qualified Vedic Acharyas over Google Meet. Services also include:
+              Varad Nagapurkar (trading as VKVV Pandit) provides live, one-on-one video-guided Hindu ritual sessions (including but not limited to Diwali Lakshmi Puja, Satyanarayan Puja, Vastu Shanti, Navratri Ghatasthapana, Birthday Ayushya Sukta, and Annual Family Seva) conducted by qualified Vedic Pandits over Google Meet. Services also include:
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
               <li>Auspicious Muhurat calculations tailored to the client's local timezone.</li>
@@ -139,9 +139,9 @@ export default function Terms() {
               We understand that family plans and timezones can change. Full details of our cancellation and rescheduling policies are set out in our dedicated <a href="/refund-policy" style={{ color: 'var(--primary)', fontWeight: 600 }}>Refund &amp; Cancellation Policy</a>:
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
-              <li><strong>Free Rescheduling:</strong> Permitted up to 24 hours prior to the scheduled session.</li>
+              <li><strong>Rescheduling:</strong> Sessions cannot be freely rescheduled. If an issue occurs, discuss directly with Pandit ji; if alternative slots are free, then and only then rescheduling is possible.</li>
               <li><strong>Cancellations:</strong> Full 100% refund for cancellations initiated 48+ hours prior to the scheduled Muhurat.</li>
-              <li><strong>Priest Unavailability:</strong> In the rare event an Acharya is unavailable due to an emergency, you will receive an immediate 100% refund or priority reschedule.</li>
+              <li><strong>Pandit ji Unavailability:</strong> In the rare event Pandit ji is unavailable due to an emergency, you will receive an immediate 100% refund or alternative slot.</li>
             </ul>
 
             <h2 style={{ fontSize: '1.35rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginTop: '2rem', marginBottom: '0.75rem' }}>
@@ -160,7 +160,7 @@ export default function Terms() {
               7. Limitation of Liability
             </h2>
             <p>
-              To the fullest extent permitted by applicable law, Varad Nagapurkar (trading as VKVV Pandit) and its Acharyas shall not be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with the use of our services or website. Our total aggregate liability for any claim shall not exceed the actual fee paid for the specific session in dispute.
+              To the fullest extent permitted by applicable law, Varad Nagapurkar (trading as VKVV Pandit) and its Pandits shall not be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with the use of our services or website. Our total aggregate liability for any claim shall not exceed the actual fee paid for the specific session in dispute.
             </p>
 
             <h2 style={{ fontSize: '1.35rem', color: '#2A0E08', fontFamily: 'var(--font-heading)', marginTop: '2rem', marginBottom: '0.75rem' }}>
