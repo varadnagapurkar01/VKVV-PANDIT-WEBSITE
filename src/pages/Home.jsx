@@ -102,8 +102,8 @@ export default function Home({ onOpenGuide }) {
       cards: [
         {
           icon: <Video size={24} />,
-          title: "1-on-1 Live HD Video",
-          desc: "Private personal session with our Pandit guiding your hands in real time."
+          title: "1-on-1 Google Meet Session",
+          desc: "Private personal session over Google Meet with our Pandit guiding your hands in real time."
         },
         {
           icon: <ShoppingBag size={24} />,
@@ -129,8 +129,8 @@ export default function Home({ onOpenGuide }) {
       cards: [
         {
           icon: <Video size={24} />,
-          title: "१-ऑन-१ लाइव वीडियो कॉल",
-          desc: "पंडित जी आपके सम्मुख उपस्थित होकर हाथों-हाथ हर विधि संपन्न कराते हैं।"
+          title: "१-ऑन-१ Google Meet सत्र",
+          desc: "Google Meet द्वारा पंडित जी आपके सम्मुख उपस्थित होकर हाथों-हाथ हर विधि संपन्न कराते हैं।"
         },
         {
           icon: <ShoppingBag size={24} />,
@@ -156,8 +156,8 @@ export default function Home({ onOpenGuide }) {
       cards: [
         {
           icon: <Video size={24} />,
-          title: "थेट १-ऑन-१ व्हिडिओ कॉल",
-          desc: "गुरुजी प्रत्यक्ष समोर उपस्थित राहून पूजा विधींचे थेट मार्गदर्शन करतात."
+          title: "थेट १-ऑन-१ Google Meet सत्र",
+          desc: "Google Meet वरून गुरुजी प्रत्यक्ष समोर उपस्थित राहून पूजा विधींचे थेट मार्गदर्शन करतात."
         },
         {
           icon: <ShoppingBag size={24} />,
@@ -328,7 +328,7 @@ export default function Home({ onOpenGuide }) {
                   }}
                 >
                   <div style={{ fontSize: '0.76rem', color: '#FCD34D', fontWeight: '700', marginBottom: '0.2rem' }}>
-                    {language === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट व्हिडिओ मार्गदर्शन' : language === 'hi' ? 'VKVV पंडित द्वारा लाइव वीडियो मार्गदर्शन' : 'Live video guidance by VKVV Pandit'}
+                    {language === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट Google Meet मार्गदर्शन' : language === 'hi' ? 'VKVV पंडित द्वारा लाइव Google Meet मार्गदर्शन' : 'Live Google Meet guidance by VKVV Pandit'}
                   </div>
                   <div style={{ fontSize: '0.88rem', fontWeight: '700', color: '#FFFDF5' }}>
                     {language === 'mr' ? 'दक्षिणा: आम्हाला WhatsApp वर मेसेज करा' : language === 'hi' ? 'दक्षिणा: हमें WhatsApp पर संदेश भेजें' : 'Dakshina: message us on WhatsApp'}

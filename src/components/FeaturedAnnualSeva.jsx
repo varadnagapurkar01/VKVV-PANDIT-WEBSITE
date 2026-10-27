@@ -38,8 +38,8 @@ export default function FeaturedAnnualSeva() {
   ] : [
     { title: "Flexible Monthly Dates", desc: "No rigid date stress, conducted auspiciously every month" },
     { title: "Monthly Gotra Sankalpa", desc: "Rituals performed specifically in your family's name" },
-    { title: "WhatsApp Video Updates", desc: "Receive digital darshan & proof after every ritual" },
-    { title: "Live Guided Sessions", desc: "Monthly interactive video sessions & pantry prep checklists" }
+    { title: "Darshan Video & Photo Updates", desc: "Receive digital darshan & proof after every ritual" },
+    { title: "Live Guided Sessions", desc: "Monthly interactive Google Meet sessions & pantry prep checklists" }
   ];
 
   return (

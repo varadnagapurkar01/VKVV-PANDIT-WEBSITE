@@ -26,8 +26,8 @@ export default function ProcessStrip() {
         {
           num: "03",
           icon: <Video size={24} />,
-          title: "Join 1-on-1 HD Video",
-          desc: "Connect via Zoom, Google Meet, or WhatsApp with our Gurukul-trained Pandit guiding your hands."
+          title: "Join via Google Meet",
+          desc: "Connect via Google Meet with our Gurukul-trained Pandit guiding your hands."
         },
         {
           num: "04",
@@ -57,8 +57,8 @@ export default function ProcessStrip() {
         {
           num: "०३",
           icon: <Video size={24} />,
-          title: "१-ऑन-१ लाइव वीडियो कॉल",
-          desc: "Zoom, Google Meet या WhatsApp द्वारा पंडित जी आपके समक्ष उपस्थित रहकर प्रत्यक्ष मार्गदर्शन करते हैं।"
+          title: "Google Meet द्वारा लाइव सत्र",
+          desc: "Google Meet द्वारा पंडित जी आपके समक्ष उपस्थित रहकर प्रत्यक्ष मार्गदर्शन करते हैं।"
         },
         {
           num: "०४",
@@ -88,8 +88,8 @@ export default function ProcessStrip() {
         {
           num: "०३",
           icon: <Video size={24} />,
-          title: "थेट १-ऑन-१ व्हिडिओ कॉल",
-          desc: "Zoom, Google Meet किंवा WhatsApp वरून गुरुजी देवघर मांडणी व विधींचे थेट मार्गदर्शन करतात."
+          title: "थेट Google Meet सत्र",
+          desc: "Google Meet वरून गुरुजी देवघर मांडणी व विधींचे थेट मार्गदर्शन करतात."
         },
         {
           num: "०४",

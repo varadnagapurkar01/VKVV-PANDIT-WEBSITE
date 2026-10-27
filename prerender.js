@@ -46,7 +46,7 @@ const routes = [
   {
     path: '/catalog',
     title: 'Sacred Vedic Rituals & Gallery | VKVV Pandit',
-    description: 'Explore authentic Vedic rituals, Griha Pravesh, Satyanarayan, Vastu Shanti, and sacred celebrations guided live via video call.'
+    description: 'Explore authentic Vedic rituals, Griha Pravesh, Satyanarayan, Vastu Shanti, and sacred celebrations guided live over Google Meet.'
   },
   {
     path: '/gallery',
@@ -71,7 +71,7 @@ const routes = [
   {
     path: '/how-it-works',
     title: 'How It Works | 4-Step Live Video Ritual Guidance | VKVV Pandit',
-    description: 'Learn how live video ritual guidance works: select ritual and Muhurat, get supermarket prep checklist, connect on HD video, and receive blessings.'
+    description: 'Learn how live video ritual guidance works: select ritual and Muhurat, get supermarket prep checklist, connect on Google Meet, and receive blessings.'
   },
   {
     path: '/terms',
@@ -106,12 +106,12 @@ const routes = [
   {
     path: '/ritual/vastu-shanti',
     title: 'Vastu Shanti Puja & Hawan | VKVV Pandit',
-    description: 'Sanctify your new home with authentic Vastu Shanti Puja guided live via video call by Vedic Pandits.'
+    description: 'Sanctify your new home with authentic Vastu Shanti Puja guided live over Google Meet by Vedic Pandits.'
   },
   {
     path: '/ritual/satyanarayan',
     title: 'Shree Satyanarayan Puja & Katha | VKVV Pandit',
-    description: 'Express family gratitude and invoke Lord Vishnu\'s blessings with Shree Satyanarayan Puja guided live via video call.'
+    description: 'Express family gratitude and invoke Lord Vishnu\'s blessings with Shree Satyanarayan Puja guided live over Google Meet.'
   },
   {
     path: '/ritual/shanti-paat',

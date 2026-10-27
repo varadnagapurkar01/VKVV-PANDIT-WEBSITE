@@ -126,7 +126,7 @@ export default function RitualPageTemplate({ ritual }) {
       flow: "How the Live Session Works",
       dakshinaLabel: "Dakshina: message us on WhatsApp",
       bookTitle: "Book This Ceremony",
-      bookSub: "Live video guidance aligned to your timezone.",
+      bookSub: "Live Google Meet guidance aligned to your timezone.",
       nameLabel: "Your Full Name",
       tzLabel: "Your City / Timezone",
       whatsappBtn: "Inquire on WhatsApp"
@@ -156,7 +156,7 @@ export default function RitualPageTemplate({ ritual }) {
       flow: "लाइव पूजा सत्र कैसे संपन्न होता है",
       dakshinaLabel: "दक्षिणा: हमें WhatsApp पर संदेश भेजें",
       bookTitle: "यह पूजा बुक करें",
-      bookSub: "आपके समय अनुसार लाइव वीडियो मार्गदर्शन।",
+      bookSub: "आपके समय अनुसार लाइव Google Meet मार्गदर्शन।",
       nameLabel: "आपका पूरा नाम",
       tzLabel: "आपका शहर / टाइमज़ोन",
       whatsappBtn: "WhatsApp पर परामर्श लें"
@@ -186,7 +186,7 @@ export default function RitualPageTemplate({ ritual }) {
       flow: "थेट पूजा सत्र कसे चालते",
       dakshinaLabel: "दक्षिणा: आम्हाला WhatsApp वर मेसेज करा",
       bookTitle: "हा विधी बुक करा",
-      bookSub: "स्थानिक वेळेनुसार थेट व्हिडिओ मार्गदर्शन.",
+      bookSub: "स्थानिक वेळेनुसार थेट Google Meet मार्गदर्शन.",
       nameLabel: "आपले पूर्ण नाव",
       tzLabel: "आपले शहर / टाइमझोन",
       whatsappBtn: "WhatsApp वर चर्चा करा"

@@ -24,7 +24,7 @@ export default function Pricing() {
       durationBadge: "Complete family ceremony · Duration: 60 - 75 mins",
       includedTitle: "What is included in your live session:",
       inclusions: [
-        { title: "Live 1-on-1 Private HD Video", desc: "Connect via Zoom, Google Meet, or WhatsApp with our Pandit guiding your family hands-on" },
+        { title: "Live 1-on-1 Google Meet Session", desc: "Connect via Google Meet with our Pandit guiding your family hands-on" },
         { title: "Vedic Gotra & Family Sankalpa", desc: "Sacred invocation recited with all family members' names and ancestral Gotra" },
         { title: "Supermarket Prep Checklist", desc: "Pantry-friendly grocery substitute list provided days in advance" },
         { title: "Trilingual Family Explanations", desc: "Continuous guidance in English, Hindi, or Marathi so children understand every step" },
@@ -44,9 +44,9 @@ export default function Pricing() {
           desc: "Pantry-friendly substitute lists designed for life away from India."
         },
         {
-          icon: <Clock size={22} />,
-          title: "Flexible Rescheduling",
-          desc: "Travel or meeting delay? Reschedule anytime with 24 hours advance notice."
+          icon: <MessageSquare size={22} />,
+          title: "Questions? WhatsApp Us",
+          desc: "Have questions about Muhurat or preparation? Message us directly on WhatsApp (+91 8600671512)."
         }
       ],
       otherPujasNote: "Other pujas: message us on WhatsApp for dakshina.",
@@ -67,7 +67,7 @@ export default function Pricing() {
       durationBadge: "संपूर्ण पारिवारिक अनुष्ठान · समय: ६० - ७५ मिनट",
       includedTitle: "आपके लाइव पूजा सत्र में क्या सम्मिलित है:",
       inclusions: [
-        { title: "१-ऑन-१ निजी HD वीडियो कॉल", desc: "Zoom, Google Meet या WhatsApp द्वारा पंडित जी का प्रत्यक्ष मार्गदर्शन" },
+        { title: "१-ऑन-१ Google Meet सत्र", desc: "Google Meet द्वारा पंडित जी का प्रत्यक्ष मार्गदर्शन" },
         { title: "सगोत्र वैदिक संकल्प", desc: "परिवार के सभी सदस्यों के नाम व गोत्र सहित विधिवत वैदिक संकल्प" },
         { title: "सरल किराना चेकलिस्ट", desc: "घर पर आसानी से मिलने वाली पूजा सामग्री की पूर्व तैयारी सूची" },
         { title: "सरल भाषा में भावार्थ", desc: "हिन्दी, मराठी या अंग्रेजी में मंत्रों का सुंदर अर्थ ताकि बच्चे भी समझें" },
@@ -87,9 +87,9 @@ export default function Pricing() {
           desc: "विदेशों में मिलने वाली सामान्य वस्तुओं के साथ सरल पूजा विकल्प।"
         },
         {
-          icon: <Clock size={22} />,
-          title: "लचीला पुनर्निर्धारण",
-          desc: "यात्रा अथवा व्यस्तता होने पर २४ घंटे पूर्व निःशुल्क समय परिवर्तन।"
+          icon: <MessageSquare size={22} />,
+          title: "कोई प्रश्न? WhatsApp करें",
+          desc: "मुहूर्त या तैयारी से जुड़े किसी भी प्रश्न के लिए सीधे WhatsApp (+91 8600671512) पर संपर्क करें।"
         }
       ],
       otherPujasNote: "अन्य पूजाओं के लिए: दक्षिणा हेतु कृपया हमें WhatsApp पर संदेश भेजें।",
@@ -110,7 +110,7 @@ export default function Pricing() {
       durationBadge: "संपूर्ण कौटुंबिक विधी · कालावधी: ६० - ७५ मिनिटे",
       includedTitle: "थेट पूजा सत्रामध्ये काय समाविष्ट आहे:",
       inclusions: [
-        { title: "थेट १-ऑन-१ खाजगी HD व्हिडिओ कॉल", desc: "Zoom, Google Meet किंवा WhatsApp वरून गुरुजींचे प्रत्यक्ष मार्गदर्शन" },
+        { title: "थेट १-ऑन-१ Google Meet सत्र", desc: "Google Meet वरून गुरुजींचे प्रत्यक्ष मार्गदर्शन" },
         { title: "सगोत्र वैदिक कौटुंबिक संकल्प", desc: "कुटुंबातील सर्व सदस्यांच्या नावे व गोत्रासह विधिवत संकल्प" },
         { title: "स्थानिक किराणा साहित्याची यादी", desc: "स्थानिक दुकानांमध्ये मिळणाऱ्या साहित्याची सोपी चेकलिस्ट आधीच दिली जाते" },
         { title: "सर्वांना समजेल असे सोपे स्पष्टीकरण", desc: "मराठी, इंग्रजी किंवा हिंदीत विधींचा अर्थ जेणेकरून मुलेही उत्साहाने भाग घेतील" },
@@ -130,9 +130,9 @@ export default function Pricing() {
           desc: "परदेशातील सुपरमार्केटमध्ये सहज मिळणाऱ्या पर्यायी साहित्यासह सोपी पूजा."
         },
         {
-          icon: <Clock size={22} />,
-          title: "वेळ बदलण्याची मुभा",
-          desc: "काही अडचण आल्यास २४ तास आधी कळवून सत्राची वेळ विनामूल्य बदलू शकता."
+          icon: <MessageSquare size={22} />,
+          title: "काही प्रश्न? WhatsApp करा",
+          desc: "मुहूर्त किंवा तयारीबाबत कोणत्याही शंकेसाठी आम्हाला थेट WhatsApp (+91 8600671512) वर संपर्क करा."
         }
       ],
       otherPujasNote: "इतर पूजांसाठी: दक्षिणेसाठी कृपया आम्हाला WhatsApp वर मेसेज करा.",

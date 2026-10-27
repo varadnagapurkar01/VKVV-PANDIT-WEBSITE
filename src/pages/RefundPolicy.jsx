@@ -32,14 +32,14 @@ export default function RefundPolicy() {
             }}
           >
             <RefreshCw size={16} />
-            <span>Customer Fair-Play Policy</span>
+            <span>Policy &amp; Terms</span>
           </div>
 
           <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3rem)', fontFamily: 'var(--font-heading)', marginBottom: '0.75rem', color: '#FFFDF5' }}>
             Refund &amp; Cancellation Policy
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.98rem' }}>
-            Transparent Rescheduling, Fair Refunds &amp; 5–7 Day Turnaround
+            Policies &amp; guidelines for live video ritual sessions
           </p>
         </div>
       </section>
@@ -51,24 +51,24 @@ export default function RefundPolicy() {
           {/* Executive Visual Summary */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>🔄</span>
+              <span style={{ fontSize: '1.4rem' }}>📹</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>100% Refund (48h+)</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>When cancelled 48+ hours before session</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Digital Service</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Delivered live over Google Meet</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>🗓️</span>
+              <span style={{ fontSize: '1.4rem' }}>🔒</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Free Rescheduling</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>With 24+ hours advance notice</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Your Details Stay Private</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Confidential booking &amp; Gotra</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>⚡</span>
+              <span style={{ fontSize: '1.4rem' }}>💬</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Prompt Return</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Processed in 5-7 business days</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Questions? WhatsApp Us</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Message directly at +91 8600671512</div>
               </div>
             </div>
           </div>

@@ -56,9 +56,9 @@ export default function HowItWorks() {
         {
           num: "03",
           icon: <Video size={28} />,
-          title: "Join 1-on-1 HD Video",
+          title: "Join via Google Meet",
           tagline: "Direct private call",
-          desc: "Join via Zoom, Google Meet, or WhatsApp Video. Place your device facing your altar so our Pandit guides your family hands-on."
+          desc: "Join via Google Meet. Place your device facing your altar so our Pandit guides your family hands-on."
         },
         {
           num: "04",
@@ -86,7 +86,7 @@ export default function HowItWorks() {
           a: "That is completely fine! In Vedic Shastras, clean intention (Bhav) and purity are supreme. Clean stainless steel plates, glass bowls, or regular spoons work wonderfully. Our Pandits guide you on sanctifying household items."
         },
         {
-          q: "How do we arrange our camera during the video call?",
+          q: "How do we arrange our camera during the Google Meet session?",
           a: "Place your phone or laptop on a small table or chair about 4 to 6 feet away at a slight 45-degree angle. This allows the Pandit to see both your altar and your family seated in prayer."
         },
         {
@@ -121,9 +121,9 @@ export default function HowItWorks() {
         {
           num: "०३",
           icon: <Video size={28} />,
-          title: "१-ऑन-१ लाइव वीडियो कॉल",
+          title: "Google Meet द्वारा लाइव सत्र",
           tagline: "प्रत्यक्ष मार्गदर्शन",
-          desc: "Zoom, Google Meet या WhatsApp Video द्वारा पंडित जी आपके समक्ष उपस्थित रहकर प्रत्यक्ष मार्गदर्शन करते हैं।"
+          desc: "Google Meet द्वारा पंडित जी आपके समक्ष उपस्थित रहकर प्रत्यक्ष मार्गदर्शन करते हैं।"
         },
         {
           num: "०४",
@@ -151,7 +151,7 @@ export default function HowItWorks() {
           a: "यह पूरी तरह सामान्य है! शास्त्रों में भाव और शुचिता सर्वोपरि है। साफ स्टील या कांच के बर्तन पूर्णतः मान्य हैं।"
         },
         {
-          q: "वीडियो कॉल के दौरान कैमरा कैसे सेट करें?",
+          q: "Google Meet के दौरान कैमरा कैसे सेट करें?",
           a: "अपने फोन या लैपटॉप को पूजा वेदी से ४-६ फीट की दूरी पर रखें ताकि पंडित जी वेदी और परिवार दोनों को देख सकें।"
         },
         {
@@ -186,9 +186,9 @@ export default function HowItWorks() {
         {
           num: "०३",
           icon: <Video size={28} />,
-          title: "थेट १-ऑन-१ व्हिडिओ कॉल",
+          title: "थेट Google Meet सत्र",
           tagline: "प्रत्यक्ष गुरुजींचे मार्गदर्शन",
-          desc: "Zoom, Google Meet किंवा WhatsApp वरून गुरुजी देवघर मांडणी व पूजा विधींचे थेट मार्गदर्शन करतात."
+          desc: "Google Meet वरून गुरुजी देवघर मांडणी व पूजा विधींचे थेट मार्गदर्शन करतात।"
         },
         {
           num: "०४",
@@ -216,7 +216,7 @@ export default function HowItWorks() {
           a: "होय, नक्कीच चालेल! शास्त्रात भक्ती आणि स्वच्छता सर्वात महत्त्वाची मानली आहे. स्वच्छ स्टील किंवा काचेची भांडी पूर्णपणे चालतात."
         },
         {
-          q: "व्हिडिओ कॉलसाठी कॅमेरा कसा ठेवावा?",
+          q: "Google Meet सत्रासाठी कॅमेरा कसा ठेवावा?",
           a: "फोन किंवा लॅपटॉप देवघरापासून ४ ते ६ फूट अंतरावर टेबल किंवा खुर्चीवर ठेवावा, जेणेकरून गुरुजींना वेदी व कुटुंब दोन्ही दिसतील."
         },
         {

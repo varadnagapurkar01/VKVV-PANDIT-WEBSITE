@@ -54,22 +54,22 @@ export default function Terms() {
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>📹</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>1-on-1 Video Session</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Private family link via Zoom/Meet</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Digital Service</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Delivered live over Google Meet</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               <span style={{ fontSize: '1.4rem' }}>🔒</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Secure Dakshina</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Your Details Stay Private</div>
                 <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>PCI-DSS gateway, zero stored cards</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>⏳</span>
+              <span style={{ fontSize: '1.4rem' }}>💬</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Free Rescheduling (24h+)</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>With 24+ hours advance notice</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Questions? WhatsApp Us</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Message directly at +91 8600671512</div>
               </div>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function Terms() {
               2. Description of Services
             </h2>
             <p>
-              Varad Nagapurkar (trading as VKVV Pandit) provides live, one-on-one video-guided Hindu ritual sessions (including but not limited to Diwali Lakshmi Puja, Satyanarayan Puja, Vastu Shanti, Navratri Ghatasthapana, Birthday Ayushya Sukta, and Annual Family Seva) conducted by qualified Vedic Acharyas over interactive video platforms such as Zoom, Google Meet, or WhatsApp Video. Services also include:
+              Varad Nagapurkar (trading as VKVV Pandit) provides live, one-on-one video-guided Hindu ritual sessions (including but not limited to Diwali Lakshmi Puja, Satyanarayan Puja, Vastu Shanti, Navratri Ghatasthapana, Birthday Ayushya Sukta, and Annual Family Seva) conducted by qualified Vedic Acharyas over Google Meet. Services also include:
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
               <li>Auspicious Muhurat calculations tailored to the client's local timezone.</li>

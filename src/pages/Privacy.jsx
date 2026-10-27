@@ -51,24 +51,24 @@ export default function Privacy() {
           {/* Executive Visual Summary */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>🛡️</span>
+              <span style={{ fontSize: '1.4rem' }}>🔒</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Strict Confidentiality</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Gotra & names used solely for puja</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Your Details Stay Private</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Gotra &amp; names used solely for puja</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>🚫</span>
+              <span style={{ fontSize: '1.4rem' }}>📹</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Zero Ads & Data Sales</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>We never sell or share family details</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Digital Service</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Delivered live over Google Meet</div>
               </div>
             </div>
             <div style={{ background: '#FFFFFF', padding: '1.1rem', borderRadius: '14px', border: '1px solid rgba(212,175,55,0.3)', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>🔐</span>
+              <span style={{ fontSize: '1.4rem' }}>💬</span>
               <div>
-                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Secure Private Video Call</div>
-                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Private links via Zoom / Meet</div>
+                <div style={{ fontWeight: '800', fontSize: '0.88rem', color: '#2A0E08' }}>Questions? WhatsApp Us</div>
+                <div style={{ fontSize: '0.74rem', color: '#6B4C2A' }}>Message directly at +91 8600671512</div>
               </div>
             </div>
           </div>
@@ -115,7 +115,7 @@ export default function Privacy() {
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
               <li>Conduct personalized live video sessions and address your family with correct Vedic Gotra pronunciation.</li>
-              <li>Send preparation checklists, meeting video links (Zoom, Google Meet), and Muhurat details.</li>
+              <li>Send preparation checklists, meeting video links (Google Meet), and Muhurat details.</li>
               <li>Provide ongoing ritual scheduling and ceremonial guidance.</li>
               <li>Provide direct WhatsApp support before and during ceremonies.</li>
             </ul>
@@ -144,7 +144,7 @@ export default function Privacy() {
               We do not share your personal data with third parties, except in the following limited and necessary operational contexts:
             </p>
             <ul style={{ paddingLeft: '1.25rem', marginBottom: '1rem' }}>
-              <li><strong>Technical Infrastructure:</strong> Secure private video call providers (e.g. Zoom, Google Meet) solely for facilitating your booked live sessions.</li>
+              <li><strong>Technical Infrastructure:</strong> Secure private video infrastructure (Google Meet) solely for facilitating your booked live sessions.</li>
               <li><strong>Legal Compliance:</strong> When strictly required by law enforcement or regulatory authorities pursuant to valid legal process in India.</li>
             </ul>
 

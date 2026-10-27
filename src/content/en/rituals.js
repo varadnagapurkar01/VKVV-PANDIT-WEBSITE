@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: "Sacred Milestones & Ritual Offerings | VKVV Pandit",
-    description: "Explore traditional Vedic rituals guided live via video call by authentic pandits. From Griha Pravesh to Satyanarayan, Vastu Shanti, Rudrabhishek, and Nav Chandi Pooja."
+    description: "Explore traditional Vedic rituals guided live over Google Meet by authentic pandits. From Griha Pravesh to Satyanarayan, Vastu Shanti, Rudrabhishek, and Nav Chandi Pooja."
   },
   title: "Sacred Milestones",
   subtitle: "Authentic Vedic Vidhi tailored for your home, schedule, and life occasion",
@@ -51,7 +51,7 @@ export default {
       hook: "Perform Diwali Lakshmi Puja and Chopda Pujan at home with pure Vedic Vidhi and live guidance.",
       whatsRequired: "Lakshmi & Ganesh idols/photos, flowers, fruits, sweets (prasad), ghee diya, coins, new account books/notebook (for Chopda Pujan), kumkum, and akshata.",
       whyNeeded: "Amavasya during Diwali is the traditional night to perform Lakshmi Puja, recite Shri Suktam, and sanctify account books with family participation.",
-      sessionFlow: "Live 1-on-1 HD video call where VKVV Pandit leads your family step-by-step through Deepa Pujan, Gauri-Ganesh Pujan, Lakshmi Avahana, 16 Upacharas, Shri Suktam, Chopda Pujan, and Maha Aarti."
+      sessionFlow: "Live 1-on-1 session on Google Meet where VKVV Pandit leads your family step-by-step through Deepa Pujan, Gauri-Ganesh Pujan, Lakshmi Avahana, 16 Upacharas, Shri Suktam, Chopda Pujan, and Maha Aarti."
     },
     "diwali-pooja": {
       id: "diwali-pooja",
@@ -62,7 +62,7 @@ export default {
       hook: "Perform Diwali Lakshmi Puja and Chopda Pujan at home with pure Vedic Vidhi and live guidance.",
       whatsRequired: "Lakshmi & Ganesh idols/photos, flowers, fruits, sweets (prasad), ghee diya, coins, new account books/notebook (for Chopda Pujan), kumkum, and akshata.",
       whyNeeded: "Amavasya during Diwali is the traditional night to perform Lakshmi Puja, recite Shri Suktam, and sanctify account books with family participation.",
-      sessionFlow: "Live 1-on-1 HD video call where VKVV Pandit leads your family step-by-step through Deepa Pujan, Gauri-Ganesh Pujan, Lakshmi Avahana, 16 Upacharas, Shri Suktam, Chopda Pujan, and Maha Aarti."
+      sessionFlow: "Live 1-on-1 session on Google Meet where VKVV Pandit leads your family step-by-step through Deepa Pujan, Gauri-Ganesh Pujan, Lakshmi Avahana, 16 Upacharas, Shri Suktam, Chopda Pujan, and Maha Aarti."
     },
 
     // ---- MOVING TO A NEW HOME ----

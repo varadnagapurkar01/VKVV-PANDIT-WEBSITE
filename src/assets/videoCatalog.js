@@ -32,7 +32,7 @@ export const videoCatalog = [
     videoUrl: '/videos/satyanarayan-vidhi.mp4',
     poster: '/ritule-photo/Satynarayan.png',
     duration: '1:15',
-    description: 'Watch the step-by-step Mahapuja layout, Panchamrut preparation, and 5-chapter Katha recitation guided via live video call.',
+    description: 'Watch the step-by-step Mahapuja layout, Panchamrut preparation, and 5-chapter Katha recitation guided live over Google Meet.',
     socialCTA: 'Subscribe for Satyanarayan Katha Highlights'
   },
   {
@@ -81,13 +81,13 @@ export const videoCatalog = [
   },
   {
     id: 'vid-live-experience',
-    title: 'Live Video Call Puja Experience for Global Families',
+    title: 'Live Google Meet Puja Experience for Global Families',
     category: 'Watch Before Booking',
     ritualId: 'general',
     videoUrl: '/videos/live-puja-experience.mp4',
     poster: '/Photos/Sacred Memories/photo_2026-08-24_06-26-49.jpg',
     duration: '1:30',
-    description: 'Discover how 1-on-1 live video guidance connects your family with experienced Vedic Pandits across all timezones.',
+    description: 'Discover how 1-on-1 live Google Meet guidance connects your family with experienced Vedic Pandits across all timezones.',
     socialCTA: 'Watch Family Testimonials'
   },
   {

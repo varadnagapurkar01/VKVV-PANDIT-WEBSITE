@@ -127,19 +127,39 @@ export default function VKVVGuide({ isOpen, onClose }) {
     if (q.includes('diwali') || q.includes('दिवाळी') || q.includes('दिवाली') || q.includes('lakshmi') || q.includes('लक्ष्मी') || q.includes('chopda') || q.includes('चोपडा') || q.includes('चोपड़ा')) {
       if (lang === 'mr') {
         return {
-          text: "अमावस्येच्या शुभ रात्री षोडशोपचार विधी, श्री सूक्त पठण आणि चोपडा पूजनासह संपूर्ण शास्त्रोक्त वैदिक दिवाळी लक्ष्मी पूजा. VKVV पंडित थेट 1-ऑन-1 एचडी व्हिडिओ कॉलवर प्रत्येक कृती व मंत्राचे मार्गदर्शन करतात.",
+          text: "अमावस्येच्या शुभ रात्री षोडशोपचार विधी, श्री सूक्त पठण आणि चोपडा पूजनासह संपूर्ण शास्त्रोक्त वैदिक दिवाळी लक्ष्मी पूजा. VKVV पंडित थेट Google Meet वर प्रत्येक कृती व मंत्राचे मार्गदर्शन करतात.",
           options: ['WhatsApp वर वेळ बुक करा (+91 8600671512)', 'शुभ पूजा वेळ तपासा', 'साहित्याची यादी सांगा']
         };
       }
       if (lang === 'hi') {
         return {
-          text: "दिवाली अमावस्या की पावन रात्रि में षोडशोपचार विधि, श्री सूक्त पाठ और चोपड़ा पूजन सहित संपूर्ण वैदिक विधि से मां लक्ष्मी का स्वागत। VKVV पंडित लाइव 1-ऑन-1 एचडी वीडियो कॉल पर हर विधि और मंत्र का मार्गदर्शन करते हैं।",
+          text: "दिवाली अमावस्या की पावन रात्रि में षोडशोपचार विधि, श्री सूक्त पाठ और चोपड़ा पूजन सहित संपूर्ण वैदिक विधि से मां लक्ष्मी का स्वागत। VKVV पंडित Google Meet पर लाइव हर विधि और मंत्र का प्रत्यक्ष मार्गदर्शन करते हैं।",
           options: ['WhatsApp पर समय बुक करें (+91 8600671512)', 'शुभ मुहूर्त समय जांचें', 'पूजा सामग्री सूची बताएं']
         };
       }
       return {
-        text: "Authentic Vedic Diwali Lakshmi Puja & Chopda Pujan conducted on Amavasya night with Shodashopachara Vidhi, Shri Suktam chanting, and family blessings. VKVV Pandit guides every step, mantra, and offering in real time over live 1-on-1 HD video.",
+        text: "Authentic Vedic Diwali Lakshmi Puja & Chopda Pujan conducted on Amavasya night with Shodashopachara Vidhi, Shri Suktam chanting, and family blessings. VKVV Pandit guides every step, mantra, and offering in real time over Google Meet.",
         options: ['Book Diwali Slot on WhatsApp (+91 8600671512)', 'Check Auspicious Puja Time', 'What samagri is needed?']
+      };
+    }
+
+    // REFUND / RESCHEDULE
+    if (q.includes('refund') || q.includes('cancell') || q.includes('reschedul') || q.includes('रिफंड') || q.includes('रद्द') || q.includes('पुनर्निर्धारण') || q.includes('वेळ बदल')) {
+      if (lang === 'mr') {
+        return {
+          text: "कृपया यासाठी आम्हाला WhatsApp +91 8600671512 वर संदेश पाठवा.",
+          options: ['WhatsApp वर मेसेज करा (+91 8600671512)', 'दिवाळी महालक्ष्मी पूजेची दक्षिणा विचारा']
+        };
+      }
+      if (lang === 'hi') {
+        return {
+          text: "कृपया इसके लिए हमें WhatsApp +91 8600671512 पर संदेश भेजें।",
+          options: ['WhatsApp पर संदेश भेजें (+91 8600671512)', 'दिवाली महालक्ष्मी पूजा की दक्षिणा पूछें']
+        };
+      }
+      return {
+        text: "Please message us on WhatsApp +91 8600671512 for this.",
+        options: ['Message on WhatsApp (+91 8600671512)', 'Ask Diwali Mahalakshmi Puja Dakshina']
       };
     }
 
@@ -248,18 +268,18 @@ export default function VKVVGuide({ isOpen, onClose }) {
     if (q.includes('nri') || q.includes('samagri') || q.includes('video') || q.includes('how') || q.includes('timezone') || q.includes('कसे') || q.includes('कसा') || q.includes('साहित्य') || q.includes('टाइमझोन') || q.includes('कैसे')) {
       if (lang === 'mr') {
         return {
-          text: "आमचे थेट व्हिडिओ सत्र आपल्या कुटुंबाला थेट अनुभवी वैदिक पंडितांशी जोडते. आम्ही आपल्या स्थानिक टाइमझोननुसार (USA, UK, कॅनडा, ऑस्ट्रेलिया) वेळ जुळवून घेतो आणि साध्या स्थानिक साहित्याची यादी देतो, ज्यामुळे कोणतीही चिंता राहत नाही.",
+          text: "आमचे थेट सत्र Google Meet वर आपल्या कुटुंबाला थेट अनुभवी वैदिक पंडितांशी जोडते. आम्ही आपल्या स्थानिक टाइमझोननुसार (USA, UK, कॅनडा, ऑस्ट्रेलिया) वेळ जुळवून घेतो आणि साध्या स्थानिक साहित्याची यादी देतो, ज्यामुळे कोणतीही चिंता राहत नाही.",
           options: ['WhatsApp वर थेट बोला (+91 8600671512)', 'सर्व पूजा विधी पहा']
         };
       }
       if (lang === 'hi') {
         return {
-          text: "हमारा लाइव वीडियो सत्र आपके परिवार को सीधे अनुभवी वैदिक पंडित से जोड़ता है। हम आपके स्थानीय टाइमजोन (USA, UK, कनाडा, ऑस्ट्रेलिया) के अनुसार समय निर्धारित करते हैं और आसान स्थानीय सामग्री विकल्प प्रदान करते हैं।",
+          text: "हमारा लाइव सत्र Google Meet पर आपके परिवार को सीधे अनुभवी वैदिक पंडित से जोड़ता है। हम आपके स्थानीय टाइमजोन (USA, UK, कनाडा, ऑस्ट्रेलिया) के अनुसार समय निर्धारित करते हैं और आसान स्थानीय सामग्री विकल्प प्रदान करते हैं।",
           options: ['WhatsApp पर सीधे बात करें (+91 8600671512)', 'सभी पूजा अनुष्ठान देखें']
         };
       }
       return {
-        text: "Our live video sessions connect your family directly with an experienced Vedic Pandit over HD video. We adjust to your local timezone (EST, PST, GMT, AEST) and provide simple grocery list substitutes so you never feel stressed.",
+        text: "Our live sessions connect your family directly with an experienced Vedic Pandit over Google Meet. We adjust to your local timezone (EST, PST, GMT, AEST) and provide simple grocery list substitutes so you never feel stressed.",
         options: ['Speak directly with VKVV Pandit on WhatsApp', 'See Available Ceremonies']
       };
     }

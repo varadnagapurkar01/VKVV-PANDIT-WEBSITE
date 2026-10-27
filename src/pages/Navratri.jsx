@@ -355,7 +355,7 @@ export default function Navratri() {
               },
               {
                 q: "How does the 5-10 min Live Sankalp work?",
-                a: "You and your family connect with Pandit ji over a brief 5-10 min video call where you hold water, flower, and rice to take the formal Vedic Sankalp (Name, Gotra, Family Prayers). Afterward, our Pandits perform the complete Durga Saptashati Path on your behalf with full Vedic vidhi."
+                a: "You and your family connect with Pandit ji over a brief 5-10 min Google Meet call where you hold water, flower, and rice to take the formal Vedic Sankalp (Name, Gotra, Family Prayers). Afterward, our Pandits perform the complete Durga Saptashati Path on your behalf with full Vedic vidhi."
               },
               {
                 q: "Can we book for specific days like Maha Ashtami or Navami Havan?",

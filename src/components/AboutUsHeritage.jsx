@@ -16,8 +16,8 @@ export default function AboutUsHeritage() {
     para3: "Today, VKVV Pandit brings this authentic Vedic tradition online, helping families across India and around the world stay deeply connected to their sacred roots.",
     nriBox: "Especially for NRIs & Global Families: Living away from home should never mean compromising on your traditions. We provide patient, step-by-step guidance in English, Hindi, and Marathi, along with simple grocery substitutes for sacred samagri.",
     cta: "Learn More About Our Tradition & Lineage",
-    cardBadge: "Vedic Tradition",
-    cardSub: "Authentic Family Pandit"
+    cardBadge: "20+ Years",
+    cardSub: "Over 20 years of pandit experience"
   };
 
   return (

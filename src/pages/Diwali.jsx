@@ -33,7 +33,7 @@ export default function Diwali() {
     en: {
       badge: "🪔 Auspicious Diwali Maha Lakshmi Puja 2026",
       title: "Diwali Lakshmi Puja, Live from Home",
-      subtitle: "Perform authentic Diwali Lakshmi Puja, Chopda Pujan & Kuber Aradhana at home with live video guidance wherever you live.",
+      subtitle: "Perform authentic Diwali Lakshmi Puja, Chopda Pujan & Kuber Aradhana at home with live Google Meet guidance wherever you live.",
       atAGlance: "Diwali Puja At A Glance",
       duration: "60 - 75 mins",
       languages: "English · हिन्दी · मराठी",

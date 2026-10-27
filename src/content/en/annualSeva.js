@@ -12,8 +12,8 @@ export default {
     highlights: [
       "Flexible monthly scheduling (No rigid tithi stress)",
       "Personalized Name & Gotra Sankalpa every month",
-      "WhatsApp Video & Photo updates for every ritual",
-      "Live Guided Sessions & Prep Checklists"
+      "Darshan Video & Photo updates for every ritual",
+      "Live Guided Google Meet Sessions & Prep Checklists"
     ]
   },
   whyChoose: {

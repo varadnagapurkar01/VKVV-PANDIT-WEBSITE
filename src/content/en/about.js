@@ -25,7 +25,7 @@ export default {
     items: [
       {
         title: "1. How Live Online Rituals Actually Work",
-        desc: "Our Pandit connects with your family via direct 1-on-1 HD video. We don't just chant into a screen — Pandit ji watches your altar, guides your hands in real-time, and paces the ritual so you never feel rushed."
+        desc: "Our Pandit connects with your family via direct 1-on-1 Google Meet session. We don't just chant into a screen — Pandit ji watches your altar, guides your hands in real-time, and paces the ritual so you never feel rushed."
       },
       {
         title: "2. Scriptural Validity of Remote Sankalp",

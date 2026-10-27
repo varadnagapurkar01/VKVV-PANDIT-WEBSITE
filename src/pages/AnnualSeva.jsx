@@ -248,7 +248,7 @@ export default function AnnualSeva() {
                     🔱 {language === 'mr' ? "शास्त्रोक्त अभिषेक व सगोत्र विधी" : language === 'hi' ? "शास्त्रोक्त अभिषेक व सगोत्र अनुष्ठान" : "Authentic Gotra Abhishek"}
                   </div>
                   <span style={{ color: '#F59E0B', fontSize: '0.74rem', fontWeight: 800, background: 'rgba(212,175,55,0.15)', padding: '0.2rem 0.55rem', borderRadius: '50px' }}>
-                    100% Authentic
+                    Authentic Vedic Vidhi
                   </span>
                 </div>
               </div>
