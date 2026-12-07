@@ -152,6 +152,33 @@ export default {
       description: "Specific offerings made on the 14th day.",
       hook: "Providing offerings to our ancestors to grant them peace.",
       whatsRequired: "Black sesame, water, copper vessel.",
+    },
+    "ganpati-abhishek": {
+      id: "ganpati-abhishek",
+      title: "Ganpati Abhishek & Atharvashirsha",
+      imageUrl: "/ritule-photo/Ganpati Atharva Shirsha Path.png",
+      tagline: "For a successful new beginning (job, home, business or any new venture).",
+      description: "Sacred Abhishek of Lord Ganesha with Ganpati Atharvashirsha recitation, Gotra Sankalpa, and auspicious blessings for new milestones.",
+      hook: "Invite Vighnaharta's grace before starting a new job, moving homes, or launching a venture.",
+      whatsRequired: "Ganesh idol/supari, water or Panchamrit, durva/green leaves, red flower, modak/sweet, diya."
+    },
+    "rudra-abhishek": {
+      id: "rudra-abhishek",
+      title: "Rudra Abhishek Puja",
+      imageUrl: "/ritule-photo/Mahashiv Ratri.png",
+      tagline: "For inner peace, mental strength and freedom from stress.",
+      description: "Authentic Vedic Rudrashtadhyayi chanting and Shiva Abhishek performed live step-by-step for calmness, health, and family resilience.",
+      hook: "Experience deep mental calm and Lord Shiva's protective vibrations in your home.",
+      whatsRequired: "Shivling or Shiva image, water/milk, honey, bilva/green leaves, white flowers, diya."
+    },
+    "ram-raksha": {
+      id: "ram-raksha",
+      title: "Ram Raksha Path",
+      imageUrl: "/ritule-photo/Ram Raksha Path.png",
+      tagline: "For courage, protection and divine support for you and your family.",
+      description: "Traditional Vedic recitation of the sacred Shri Ram Raksha Stotra with family Gotra Sankalpa for spiritual protection and strength.",
+      hook: "Surround your household abroad with divine protection, courage, and peace.",
+      whatsRequired: "Shri Ram or Hanuman image, diya, incense, flowers, tulsi/sweet prasad."
     }
   }
 };

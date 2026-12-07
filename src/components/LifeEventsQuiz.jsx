@@ -15,12 +15,15 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePricing } from '../context/PricingContext';
+import { useSeason } from '../context/SeasonContext';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 import { openWhatsApp } from '../services/leadService';
 
 export default function LifeEventsQuiz() {
   const { language } = useLanguage();
   const { countryData } = usePricing();
+  const { season, offer } = useSeason();
+  const lang = language === 'hi' || language === 'mr' ? language : 'en';
 
   const [selectedId, setSelectedId] = useState('home');
 
@@ -75,14 +78,14 @@ export default function LifeEventsQuiz() {
         {
           id: 'festival',
           icon: <Sparkles size={22} />,
-          title: "Diwali & Festivals",
-          sub: "Lakshmi & Ganesh",
-          ritual: "Diwali Lakshmi Pooja & Chopda Pujan",
-          tagline: "Shodashopachara Vidhi, Shri Suktam, and Chopda Pujan on auspicious Amavasya.",
-          duration: "60 - 75 min",
-          prep: "Account Books, Diya, Coins, Flowers",
-          route: "/diwali",
-          waText: "Namaste VKVV Pandit. We would like to book Diwali Lakshmi Puja with live video guidance for our home. Please share the Muhurat."
+          title: season.isFestival ? season.label.en : "Seasonal & Festivals",
+          sub: season.isFestival ? `${offer.badgeText.en} Active` : "Ganpati, Navratri & More",
+          ritual: season.hero.en.defaultRitual,
+          tagline: season.hero.en.subtitle,
+          duration: "45 - 75 min",
+          prep: "Pantry Staples (Fruits, Ghee, Flowers, Diya)",
+          route: season.spotlightRoute || "/pricing",
+          waText: season.hero.en.whatsappText
         },
         {
           id: 'ancestor',
@@ -160,14 +163,14 @@ export default function LifeEventsQuiz() {
         {
           id: 'festival',
           icon: <Sparkles size={22} />,
-          title: "दीपावली व पर्व",
-          sub: "लक्ष्मी एवं गणेश",
-          ritual: "दीपावली महालक्ष्मी एवं चोपड़ा पूजन",
-          tagline: "अमावस्या पर षोडशोपचार विधि, श्री सूक्त पाठ एवं व्यापार समृद्धि पूजन।",
-          duration: "६० - ७५ मिनट",
-          prep: "बहीखाता/डायरी, सिक्के, दीपक, पुष्प",
-          route: "/diwali",
-          waText: "नमस्ते VKVV पंडित जी। हम दीपावली लक्ष्मी पूजा हेतु लाइव वीडियो मार्गदर्शन बुक करना चाहते हैं।"
+          title: season.isFestival ? season.label.hi : "पर्व व विशेष पूजा",
+          sub: season.isFestival ? `${offer.badgeText.hi} सक्रिय` : "गणपति, नवरात्रि व अन्य",
+          ritual: season.hero.hi.defaultRitual,
+          tagline: season.hero.hi.subtitle,
+          duration: "४५ - ७५ मिनट",
+          prep: "दैनिक फल, घी, दीपक, पुष्प",
+          route: season.spotlightRoute || "/pricing",
+          waText: season.hero.hi.whatsappText
         },
         {
           id: 'ancestor',
@@ -245,14 +248,14 @@ export default function LifeEventsQuiz() {
         {
           id: 'festival',
           icon: <Sparkles size={22} />,
-          title: "दिवाळी व सण",
-          sub: "लक्ष्मी व गणपती",
-          ritual: "दिवाळी महालक्ष्मी व वह्या पूजन",
-          tagline: "अमावस्येला शास्त्रोक्त षोडशोपचार विधी व श्री सूक्त पठणासह घरगुती पूजा.",
-          duration: "६० - ७५ मिनिटे",
-          prep: "वह्या/डायरी, नाणी, दिवे, फुले",
-          route: "/diwali",
-          waText: "नमस्ते VKVV पंडित. आम्ही दिवाळी लक्ष्मी पूजेसाठी थेट व्हिडिओ मार्गदर्शन बुक करू इच्छितो."
+          title: season.isFestival ? season.label.mr : "सण व विशेष पूजा",
+          sub: season.isFestival ? `${offer.badgeText.mr} सुरू` : "गणपती, नवरात्र व इतर",
+          ritual: season.hero.mr.defaultRitual,
+          tagline: season.hero.mr.subtitle,
+          duration: "४५ - ७५ मिनिटे",
+          prep: "फळे, तूप, दिवा, ताजी फुले",
+          route: season.spotlightRoute || "/pricing",
+          waText: season.hero.mr.whatsappText
         },
         {
           id: 'ancestor',
@@ -298,7 +301,7 @@ export default function LifeEventsQuiz() {
   const handleWhatsAppBooking = (item) => {
     let msg = item.waText;
     if (item.id === 'festival') {
-      msg = `Namaste VKVV Pandit. We would like to book Diwali Lakshmi Puja with live video guidance for our home (${countryData.name} - ${countryData.displayPrice}). Please share the Muhurat.`;
+      msg = `${season.hero[lang]?.whatsappText || item.waText} (${countryData.name} - ${offer.badgeText.en} First Puja Offer)`;
     }
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick({

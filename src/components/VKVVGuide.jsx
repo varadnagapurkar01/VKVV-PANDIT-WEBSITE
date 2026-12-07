@@ -14,14 +14,14 @@ const guideI18n = {
     closeAria: 'Close VKVV AI',
     inputPlaceholder: 'Ask about rituals, samagri, or timings...',
     sendAria: 'Send message',
-    greeting: 'Namaste! I am your VKVV AI Guide (Pandit Mitra). How may I assist your family for Diwali & sacred Pujas today?',
+    greeting: 'Namaste! I am your VKVV AI Guide (Pandit Mitra). We currently have 60% OFF on your first live-guided puja for NRIs. How may I assist your family today?',
     switchNotice: 'Language updated to English. I am ready to guide your family. How may I assist you?',
     options: [
-      'Tell me about Diwali Lakshmi Puja & Chopda Pujan.',
+      'Tell me about Ganpati Abhishek, Rudra Abhishek & Shanti Path.',
       'How does live video puja guidance work abroad (USA, UK, Canada)?',
-      'Tell me about the Annual Vedic Seva.',
+      'Tell me about the 60% OFF First Puja offer & dakshina.',
       'Puja for moving into a new home (Griha Pravesh & Vastu).',
-      'Diwali Mahalakshmi Puja dakshina for our country.'
+      'Tell me about the Annual Vedic Seva.'
     ]
   },
   mr: {
@@ -31,14 +31,14 @@ const guideI18n = {
     closeAria: 'VKVV AI बंद करा',
     inputPlaceholder: 'पूजा विधी, साहित्य किंवा शुभ वेळेबद्दल विचारा...',
     sendAria: 'संदेश पाठवा',
-    greeting: 'नमस्कार! मी आपला VKVV AI मार्गदर्शक (पंडित मित्र). आज आपल्या कुटुंबासाठी दिवाळी लक्ष्मी पूजा व इतर शास्त्रोक्त विधींबाबत मी कशी मदत करू शकेन?',
+    greeting: 'नमस्कार! मी आपला VKVV AI मार्गदर्शक (पंडित मित्र). सध्या पहिल्या पूजेवर ६०% सूट ऑफर सुरू आहे. मी आपल्या कुटुंबासाठी कशी मदत करू शकेन?',
     switchNotice: 'भाषा मराठी निवडली आहे. मी आपल्या कुटुंबाला शास्त्रोक्त मार्गदर्शनासाठी तत्पर आहे. मी काय मदत करू?',
     options: [
-      'दिवाळी लक्ष्मी पूजा व चोपडा पूजनाविषयी सांगा.',
+      'गणपती अभिषेक, रुद्राभिषेक व शांती पाठाविषयी सांगा.',
       'परदेशात (USA, UK, कॅनडा) थेट व्हिडिओ पूजा कशी होते?',
-      'वार्षिक वैदिक सेवेबद्दल माहिती द्या.',
+      'पहिल्या पूजेवर ६०% सूट ऑफर व दक्षिणा सांगा.',
       'नवीन घरात प्रवेश करताना कोणती पूजा करावी (गृहप्रवेश व वास्तुशांती)?',
-      'आमच्या देशासाठी दिवाळी महालक्ष्मी पूजेची दक्षिणा काय आहे?'
+      'वार्षिक वैदिक सेवेबद्दल माहिती द्या.'
     ]
   },
   hi: {
@@ -48,14 +48,14 @@ const guideI18n = {
     closeAria: 'VKVV AI बंद करें',
     inputPlaceholder: 'पूजा विधि, सामग्री अथवा शुभ समय के बारे में पूछें...',
     sendAria: 'संदेश भेजें',
-    greeting: 'नमस्ते! मैं आपका VKVV AI मार्गदर्शक (पंडित मित्र) हूं। आज आपके परिवार के लिए दिवाली लक्ष्मी पूजा एवं अन्य पावन वैदिक अनुष्ठानों हेतु मैं क्या सहायता कर सकता हूं?',
+    greeting: 'नमस्ते! मैं आपका VKVV AI मार्गदर्शक (पंडित मित्र) हूं। अभी पहली पूजा पर 60% छूट ऑफ़र चल रहा है। आज आपके परिवार के लिए मैं क्या सहायता कर सकता हूं?',
     switchNotice: 'भाषा हिंदी चुनी गई है। मैं आपके परिवार के पावन मार्गदर्शन हेतु उपस्थित हूं। बताएं मैं क्या सहायता कर सकता हूं?',
     options: [
-      'दिवाली लक्ष्मी पूजा एवं चोपड़ा पूजन की जानकारी दें।',
+      'गणपति अभिषेक, रुद्राभिषेक व शांति पाठ की जानकारी दें।',
       'विदेशों (USA, UK, कनाडा) में लाइव वीडियो पूजा कैसे संपन्न होती है?',
-      'वार्षिक वैदिक सेवा के बारे में बताएं।',
+      'पहली पूजा पर 60% छूट ऑफ़र व दक्षिणा बताएं।',
       'नए गृह प्रवेश हेतु कौन सा अनुष्ठान आवश्यक है (गृह प्रवेश व वास्तु)?',
-      'हमारे देश हेतु दिवाली महालक्ष्मी पूजा की दक्षिणा क्या है?'
+      'वार्षिक वैदिक सेवा के बारे में बताएं।'
     ]
   }
 };

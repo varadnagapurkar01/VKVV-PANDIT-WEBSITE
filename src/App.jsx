@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Navratri from './pages/Navratri';
+import Ganpati from './pages/Ganpati';
 import Catalog from './pages/Catalog';
 import RitualDetail from './pages/RitualDetail';
 import About from './pages/About';
@@ -23,6 +24,7 @@ import AdminDashboard from './components/AdminDashboard';
 import LanguageSelector from './components/LanguageSelector';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { PricingProvider } from './context/PricingContext';
+import { SeasonProvider } from './context/SeasonContext';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -73,7 +75,7 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home onOpenGuide={() => setIsGuideOpen(true)} />} />
           <Route path="/navratri" element={<Navratri />} />
-          <Route path="/ganpati" element={<Navigate to="/navratri" replace />} />
+          <Route path="/ganpati" element={<Ganpati />} />
           <Route path="/annual-seva" element={<AnnualSeva />} />
           <Route path="/varshik-seva" element={<Navigate to="/annual-seva" replace />} />
           <Route path="/birthday" element={<Birthday />} />
@@ -87,8 +89,6 @@ function AppContent() {
           <Route path="/diwali" element={<Diwali />} />
           <Route path="/diwali-lakshmi-puja" element={<Navigate to="/diwali" replace />} />
           <Route path="/ritual/diwali-pooja" element={<Navigate to="/diwali" replace />} />
-          {/* Legacy redirect for old Ram Raksha URL to Ram Stotra */}
-          <Route path="/ritual/ram-raksha" element={<Navigate to="/ritual/ram-stotra" replace />} />
           <Route path="/ritual/:id" element={<RitualDetail />} />
 
           <Route path="/about" element={<About />} />
@@ -143,7 +143,9 @@ export default function App() {
   return (
     <LanguageProvider initialLanguage={initialLanguage}>
       <PricingProvider>
-        <AppContent />
+        <SeasonProvider>
+          <AppContent />
+        </SeasonProvider>
       </PricingProvider>
     </LanguageProvider>
   );

@@ -1,31 +1,31 @@
 export default {
   meta: {
-    title: "VKVV Pandit | Diwali Lakshmi Puja & Live Vedic Rituals Worldwide",
-    description: "Perform Diwali Lakshmi Puja at home with live video guidance from a pandit, wherever you live (USA, UK, Canada). Complete Vedic Vidhi, Chopda Pujan & Kuber Aradhana."
+    title: "VKVV Pandit | Live Video-Guided Hindu Pujas Worldwide (60% OFF First Puja)",
+    description: "Living abroad? Perform powerful Hindu Pujas at home—Ganpati Abhishek, Rudra Abhishek, Shanti Path, Ram Raksha Path & seasonal festivals—with live 1-on-1 Pandit guidance."
   },
   hero: {
-    badge: "🪔 Auspicious Diwali Maha Lakshmi Puja 2026",
-    title: "Perform Diwali Lakshmi Puja at Home — Guided Live Worldwide",
-    subtitle: "Perform Diwali Lakshmi Puja at home with live video guidance from a pandit, wherever you live (USA, UK, Canada). Pure Vedic Vidhi, Chopda Pujan, and divine prosperity for your household.",
-    ctaWhatsApp: "Book Diwali Lakshmi Puja on WhatsApp",
-    ctaMilestones: "Explore Diwali Rituals",
+    badge: "✈️ Exclusively for NRIs Worldwide • 60% OFF First Puja",
+    title: "Make Your Next Big Moment — a Sacred One.",
+    subtitle: "Living abroad? You can still perform powerful Hindu Pujas at home — with our live, step-by-step guidance in English, Marathi & Hindi.",
+    ctaWhatsApp: "Book on WhatsApp (+91 8600671512)",
+    ctaMilestones: "Explore Sacred Pujas",
   },
   quickBooking: {
-    title: "Consult on Diwali Muhurat & Puja",
-    badge: "Live Video / Muhurat",
+    title: "Book Your Sacred Puja & Muhurat",
+    badge: "60% OFF First Puja",
     ceremonyLabel: "Ceremony",
     locationLabel: "Country / Timezone",
     dateLabel: "Date",
     submitBtn: "Check Auspicious Muhurat",
     successMsg: "✔ Opening WhatsApp with Acharya ji...",
     options: [
-      "Diwali Lakshmi Pooja & Chopda Pujan",
-      "Dhanteras & Kuber Puja",
-      "Bhai Dooj & Govardhan Puja",
+      "Ganpati Abhishek (New Beginnings)",
+      "Rudra Abhishek (Inner Peace & Strength)",
+      "Shanti Path (Home Harmony & Well-being)",
+      "Ram Raksha Path (Courage & Protection)",
       "Griha Pravesh & Vastu Shanti",
       "Shri Satyanarayan Puja & Katha",
-      "Shri Rudrabhishek Puja",
-      "Nav Chandi Pooja & Maha Yagna"
+      "Janmotsav / Birthday Pooja"
     ]
   },
   institutionStory: {
@@ -78,6 +78,7 @@ export default {
       { name: "Mahashivratri & Rudrabhishek", line1: "Shiva Puja, Rudrabhishek & sacred Jaap", line2: "Vedic Abhishek recited with authentic Sanskrit phonetics", img: "/ritule-photo/Mahashiv Ratri.png" },
       { name: "Ganesh Utsav", line1: "Ganesh Sthapana & Aarti Pooja Vidhi", line2: "Celebrate Bappa's arrival with authentic traditional rituals", img: "/ritule-photo/Ganesh Uthsav.png" },
       { name: "Ganpati Atharva Shirsha Path", line1: "Sacred recitation of Ganapati Atharva Shirsha", line2: "Devotional recitation of Atharva Shirsha with step-by-step guidance", img: "/ritule-photo/Ganpati Atharva Shirsha Path.png" },
+      { name: "Ram Raksha Path", line1: "For courage, protection & family blessings", line2: "Traditional Shri Ram Raksha Stotra recitation with live guidance", img: "/ritule-photo/Ram Raksha Path.png" },
       { name: "Shri Ram Stotra Path", line1: "Devotional recitation of Shri Ram Stotra", line2: "Devotional recitation of Shri Ram Stotra for peaceful family devotion", img: "/ritule-photo/Ram Stotra Path.png" },
       { name: "Hanuman Chalisa Path", line1: "Sacred recitation of Hanuman Chalisa 108 times", line2: "Traditional recitation of Hanuman Chalisa with authentic swara", img: "/ritule-photo/Hanuman Chalisa Path.png" },
       { name: "Janmotsav / Birthday Pooja", line1: "Personal birthday puja with Nakshatra Jaap", line2: "Traditional birthday Nakshatra chanting and family Gotra Sankalp", img: "/ritule-photo/Janmotsav  or BirthDay.png" },

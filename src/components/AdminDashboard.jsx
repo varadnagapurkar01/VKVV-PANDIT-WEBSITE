@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../services/db';
-import { ShieldCheck, X, Trash2, Calendar, MessageSquare, RefreshCw } from 'lucide-react';
+import { useSeason } from '../context/SeasonContext';
+import { ShieldCheck, X, Trash2, Calendar, MessageSquare, RefreshCw, Sparkles } from 'lucide-react';
 
 export default function AdminDashboard({ isOpen, onClose }) {
+  const { seasonId, autoSeasonId, isPreviewOverride, allSeasons, offer, setPreviewSeason } = useSeason();
   const [bookings, setBookings] = useState([]);
   const [inquiries, setInquiries] = useState([]);
   const [aiChats, setAiChats] = useState([]);
@@ -71,24 +73,30 @@ export default function AdminDashboard({ isOpen, onClose }) {
         </div>
 
         {/* Tabs */}
-        <div style={{ display: 'flex', background: '#FAF6F0', borderBottom: '1px solid var(--border-color)', padding: '0.5rem 1.5rem 0' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', background: '#FAF6F0', borderBottom: '1px solid var(--border-color)', padding: '0.5rem 1.5rem 0' }}>
           <button 
             onClick={() => setActiveTab('bookings')}
-            style={{ padding: '0.75rem 1.5rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'bookings' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'bookings' ? '3px solid var(--primary)' : 'none' }}
+            style={{ padding: '0.75rem 1.25rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'bookings' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'bookings' ? '3px solid var(--primary)' : 'none' }}
           >
             Requested Bookings ({bookings.length})
           </button>
           <button 
             onClick={() => setActiveTab('inquiries')}
-            style={{ padding: '0.75rem 1.5rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'inquiries' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'inquiries' ? '3px solid var(--primary)' : 'none' }}
+            style={{ padding: '0.75rem 1.25rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'inquiries' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'inquiries' ? '3px solid var(--primary)' : 'none' }}
           >
             Contact Inquiries ({inquiries.length})
           </button>
           <button 
             onClick={() => setActiveTab('aiChats')}
-            style={{ padding: '0.75rem 1.5rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'aiChats' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'aiChats' ? '3px solid var(--primary)' : 'none' }}
+            style={{ padding: '0.75rem 1.25rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'aiChats' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'aiChats' ? '3px solid var(--primary)' : 'none' }}
           >
             AI Conversations ({aiChats.length})
+          </button>
+          <button 
+            onClick={() => setActiveTab('season')}
+            style={{ padding: '0.75rem 1.25rem', fontWeight: '700', fontSize: '0.9rem', color: activeTab === 'season' ? 'var(--primary)' : 'var(--text-secondary)', borderBottom: activeTab === 'season' ? '3px solid var(--primary)' : 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+          >
+            <Sparkles size={15} /> Season &amp; Offer
           </button>
         </div>
 
@@ -160,6 +168,58 @@ export default function AdminDashboard({ isOpen, onClose }) {
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {activeTab === 'season' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div style={{ padding: '1rem 1.25rem', borderRadius: '12px', background: '#FAF6F0', border: '1px solid var(--border-color)' }}>
+                <div style={{ fontWeight: '700', color: 'var(--secondary)', marginBottom: '0.3rem' }}>
+                  Auto-Detected Season Today: <span style={{ color: '#B45309' }}>{autoSeasonId}</span>
+                </div>
+                <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                  Active Offer: <strong>{offer.title.en}</strong> ({offer.discountPercent}% OFF)
+                </div>
+                {isPreviewOverride && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewSeason('auto')}
+                    style={{ marginTop: '0.65rem', padding: '0.45rem 0.9rem', borderRadius: '8px', background: '#2A0E08', color: '#FDE68A', fontSize: '0.82rem', fontWeight: 700 }}
+                  >
+                    Reset to Auto-Detected Season ({autoSeasonId})
+                  </button>
+                )}
+              </div>
+
+              <div>
+                <div style={{ fontWeight: '700', marginBottom: '0.6rem', color: 'var(--secondary)' }}>
+                  Preview Any Festival Season Live:
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: '0.65rem' }}>
+                  {allSeasons.map(s => {
+                    const active = s.id === seasonId;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setPreviewSeason(s.id)}
+                        style={{
+                          textAlign: 'left',
+                          padding: '0.75rem 0.9rem',
+                          borderRadius: '10px',
+                          border: active ? '2px solid #D97706' : '1px solid var(--border-color)',
+                          background: active ? '#FEF3C7' : '#FFFFFF',
+                          color: '#2A0E08',
+                          fontWeight: active ? '800' : '600',
+                          fontSize: '0.85rem'
+                        }}
+                      >
+                        {s.emoji} {s.label.en}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           )}
         </div>

@@ -1,9 +1,10 @@
 export default {
   nav: {
     home: "मुख्य पृष्ठ",
+    currentOffer: "६०% सूट ऑफर",
     diwaliPuja: "दिवाळी पूजा",
-    navratriFestival: "दिवाळी पूजा",
-    ganeshFestival: "दिवाळी पूजा",
+    navratriFestival: "नवरात्र पूजा",
+    ganeshFestival: "गणपती पूजा",
     annualSeva: "वार्षिक वैदिक सेवा",
     birthday: "वाढदिवस पूजा",
     ourTradition: "आमची परंपरा",

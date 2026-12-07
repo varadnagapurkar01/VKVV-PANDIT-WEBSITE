@@ -4,23 +4,29 @@ import { Menu, X, Globe, ChevronDown, Sparkles, Calendar, MessageSquare, Chevron
 import VKVVLogo from './VKVVLogo';
 import { languages } from '../content';
 import { useLanguage } from '../context/LanguageContext';
+import { useSeason } from '../context/SeasonContext';
 import { trackWhatsAppClick } from '../services/analytics';
 
 const ritualsList = [
-  { id: 'diwali', path: '/diwali', title: { en: 'Diwali Lakshmi Puja', mr: 'दिवाळी लक्ष्मी पूजा', hi: 'दिवाली लक्ष्मी पूजा' } },
+  { id: 'ganpati-abhishek', path: '/ritual/ganpati-abhishek', title: { en: 'Ganpati Abhishek', mr: 'गणपती अभिषेक', hi: 'गणपति अभिषेक' } },
+  { id: 'rudra-abhishek', path: '/ritual/rudra-abhishek', title: { en: 'Rudra Abhishek Puja', mr: 'रुद्राभिषेक पूजा', hi: 'रुद्राभिषेक पूजा' } },
+  { id: 'shanti-paat', path: '/ritual/shanti-paat', title: { en: 'Shanti Path', mr: 'शांती पाठ', hi: 'शांति पाठ' } },
+  { id: 'ram-raksha', path: '/ritual/ram-raksha', title: { en: 'Ram Raksha Path', mr: 'रामरक्षा पाठ', hi: 'राम रक्षा पाठ' } },
   { id: 'vastu-shanti', path: '/ritual/vastu-shanti', title: { en: 'Vastu Shanti Puja', mr: 'वास्तुशांती पूजा', hi: 'वास्तु शांति पूजा' } },
   { id: 'satyanarayan', path: '/ritual/satyanarayan', title: { en: 'Satyanarayan Puja & Katha', mr: 'सत्यनारायण पूजा व कथा', hi: 'सत्यनारायण पूजा एवं कथा' } },
-  { id: 'shanti-paat', path: '/ritual/shanti-paat', title: { en: 'Shanti Paat', mr: 'शांती पाठ', hi: 'शांति पाठ' } },
   { id: 'janmotsav', path: '/ritual/janmotsav', title: { en: 'Janmotsav / Birthday Puja', mr: 'जन्मोत्सव / वाढदिवस पूजा', hi: 'जन्मोत्सव पूजा' } },
   { id: 'ram-stotra', path: '/ritual/ram-stotra', title: { en: 'Shri Ram Stotra Paat', mr: 'श्री राम स्तोत्र पाठ', hi: 'श्री राम स्तोत्र पाठ' } },
   { id: 'hanuman-paat', path: '/ritual/hanuman-paat', title: { en: 'Hanuman Paat', mr: 'हनुमान पाठ', hi: 'हनुमान पाठ' } },
   { id: 'prdnya-vivardhan', path: '/ritual/prdnya-vivardhan', title: { en: 'Prdnya Vivardhan Stotram', mr: 'प्रज्ञा विवर्धन स्तोत्र', hi: 'प्रज्ञा विवर्धन स्तोत्र' } },
   { id: 'shraddha', path: '/ritual/shraddha', title: { en: 'Shraddha Ritual', mr: 'श्राद्ध विधी', hi: 'श्राद्ध विधि' } },
-  { id: 'pitru-tarpan', path: '/ritual/pitru-tarpan', title: { en: 'Pitru Tarpan', mr: 'पितृतर्पण', hi: 'पितृ तर्पण' } }
+  { id: 'pitru-tarpan', path: '/ritual/pitru-tarpan', title: { en: 'Pitru Tarpan', mr: 'पितृतर्पण', hi: 'पितृ तर्पण' } },
+  { id: 'diwali', path: '/diwali', title: { en: 'Diwali Lakshmi Puja', mr: 'दिवाळी लक्ष्मी पूजा', hi: 'दिवाली लक्ष्मी पूजा' } }
 ];
 
 export default function Header({ onOpenGuide, onOpenAdmin }) {
   const { language, setLanguage, content } = useLanguage();
+  const { season, offer } = useSeason();
+  const lang = language === 'hi' || language === 'mr' ? language : 'en';
   const [isOpen, setIsOpen] = useState(false);
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const location = useLocation();
@@ -99,7 +105,18 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           {/* Center: Desktop Navigation Links with Balanced Gaps */}
           <nav className="desktop-nav">
             <NavLink to="/" className={activeStyle} end>{navText.home || "Home"}</NavLink>
-            <NavLink to="/diwali" className={activeStyle}>{navText.diwaliPuja || "Diwali Puja"}</NavLink>
+            <NavLink
+              to="/pricing"
+              className={({ isActive }) => (isActive ? "nav-link nav-offer-pill active" : "nav-link nav-offer-pill")}
+            >
+              <span>🏷️</span>
+              <span>{offer.navLabel[lang] || navText.currentOffer || "60% OFF Offer"}</span>
+            </NavLink>
+            {season.isFestival && season.spotlightRoute && season.spotlightRoute !== '/pricing' && (
+              <NavLink to={season.spotlightRoute} className={activeStyle}>
+                <span>{season.emoji} {season.id === 'ganpati' ? (navText.ganeshFestival || 'Ganpati Puja') : season.id === 'navratri' ? (navText.navratriFestival || 'Navratri Puja') : season.id === 'diwali' ? (navText.diwaliPuja || 'Diwali Puja') : 'Festival Puja'}</span>
+              </NavLink>
+            )}
             <NavLink to="/annual-seva" className={activeStyle} style={{ position: 'relative' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                 <Sparkles size={12} style={{ color: '#F59E0B' }} />
@@ -109,7 +126,6 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             <NavLink to="/birthday" className={activeStyle}>
               {navText.birthday || "Birthday Puja"}
             </NavLink>
-            <NavLink to="/pricing" className={activeStyle}>Pricing</NavLink>
             <NavLink to="/how-it-works" className={activeStyle}>How It Works</NavLink>
             <NavLink to="/about" className={activeStyle}>{navText.ourTradition || "Tradition"}</NavLink>
             <NavLink to="/catalog" className={activeStyle}>{navText.milestones || "Rituals"}</NavLink>
@@ -254,6 +270,27 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
           .nav-link.active {
             color: #F59E0B;
             font-weight: 700;
+          }
+          .nav-offer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.85rem !important;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.28) 0%, rgba(217, 119, 6, 0.25) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            color: #FDE68A !important;
+            font-weight: 800;
+            font-size: 0.84rem;
+          }
+          .nav-offer-pill::after {
+            display: none;
+          }
+          .nav-offer-pill:hover,
+          .nav-offer-pill.active {
+            background: linear-gradient(135deg, #DC2626 0%, #D97706 100%);
+            color: #FFFDF5 !important;
+            border-color: #FDE68A;
           }
 
           /* Header Actions Suite */
@@ -772,28 +809,31 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
                 </NavLink>
 
                 <NavLink 
-                  to="/diwali" 
-                  className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  <div className="drawer-link-inner">
-                    <span>🪔</span>
-                    <span>{navText.diwaliPuja || "Diwali Lakshmi Puja"}</span>
-                  </div>
-                  <ChevronRight size={16} opacity={0.6} />
-                </NavLink>
-
-                <NavLink 
                   to="/pricing" 
                   className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
                   onClick={() => setIsOpen(false)}
+                  style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.2) 0%, rgba(217,119,6,0.18) 100%)', border: '1px solid rgba(245,158,11,0.45)' }}
                 >
                   <div className="drawer-link-inner">
-                    <span>💰</span>
-                    <span>Transparent Pricing</span>
+                    <span>🏷️</span>
+                    <span style={{ color: '#FDE68A', fontWeight: 700 }}>{offer.navLabel[lang] || "60% OFF Offer & Pricing"}</span>
                   </div>
-                  <ChevronRight size={16} opacity={0.6} />
+                  <ChevronRight size={16} opacity={0.75} />
                 </NavLink>
+
+                {season.isFestival && season.spotlightRoute && season.spotlightRoute !== '/pricing' && (
+                  <NavLink 
+                    to={season.spotlightRoute} 
+                    className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <div className="drawer-link-inner">
+                      <span>{season.emoji}</span>
+                      <span>{season.label[lang]}</span>
+                    </div>
+                    <ChevronRight size={16} opacity={0.6} />
+                  </NavLink>
+                )}
 
                 <NavLink 
                   to="/how-it-works" 

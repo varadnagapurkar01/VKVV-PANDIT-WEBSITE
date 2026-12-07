@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom';
 import { Mail, MessageCircle, ShieldCheck, Phone, MapPin, Clock, FileText } from 'lucide-react';
 import { MarigoldDivider } from './Motifs';
 import { useLanguage } from '../context/LanguageContext';
+import { useSeason } from '../context/SeasonContext';
 
 export default function Footer({ onOpenAdmin }) {
   const currentYear = new Date().getFullYear();
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
+  const { season, offer } = useSeason();
+  const lang = language === 'hi' || language === 'mr' ? language : 'en';
   const navText = content.common.nav;
 
   return (
@@ -50,8 +53,10 @@ export default function Footer({ onOpenAdmin }) {
               <h4>{navText.home ? "Ritual Guidance" : "Sacred Guidance"}</h4>
               <ul>
                 <li><Link to="/">{navText.home}</Link></li>
+                <li><Link to="/pricing" style={{ color: '#F59E0B', fontWeight: 700 }}>🏷️ {offer.navLabel[lang]}</Link></li>
+                <li><Link to="/ganpati">{navText.ganeshFestival || "Ganpati Puja"}</Link></li>
+                <li><Link to="/navratri">{navText.navratriFestival || "Navratri Maha Utsav"}</Link></li>
                 <li><Link to="/diwali">{navText.diwaliPuja || "Diwali Puja"}</Link></li>
-                <li><Link to="/navratri">Navratri Maha Utsav</Link></li>
                 <li><Link to="/annual-seva" style={{ color: '#F59E0B', fontWeight: 600 }}>✨ {navText.annualSeva || "Annual Vedic Seva"}</Link></li>
                 <li><Link to="/birthday">{navText.birthday || "Birthday Puja"}</Link></li>
                 <li><Link to="/catalog">{navText.milestones || "Puja Catalog"}</Link></li>
@@ -64,7 +69,7 @@ export default function Footer({ onOpenAdmin }) {
               <h4>Trust &amp; Transparency</h4>
               <ul>
                 <li><Link to="/how-it-works">How It Works (4 Steps)</Link></li>
-                <li><Link to="/pricing" style={{ color: '#F59E0B', fontWeight: 600 }}>Diwali Puja Pricing</Link></li>
+                <li><Link to="/pricing" style={{ color: '#F59E0B', fontWeight: 600 }}>{season.emoji} Current Offer &amp; Pricing</Link></li>
                 <li><Link to="/about">{navText.ourTradition || "About Our Lineage"}</Link></li>
                 <li><Link to="/contact">{navText.speakPandit || "Contact Us"}</Link></li>
                 <li><Link to="/terms">Terms &amp; Conditions</Link></li>

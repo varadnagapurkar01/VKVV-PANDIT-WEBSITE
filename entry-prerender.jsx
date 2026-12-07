@@ -3,10 +3,12 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './src/context/LanguageContext';
 import { PricingProvider } from './src/context/PricingContext';
+import { SeasonProvider } from './src/context/SeasonContext';
 import Header from './src/components/Header';
 import Footer from './src/components/Footer';
 import Home from './src/pages/Home';
 import Navratri from './src/pages/Navratri';
+import Ganpati from './src/pages/Ganpati';
 import Catalog from './src/pages/Catalog';
 import About from './src/pages/About';
 import Contact from './src/pages/Contact';
@@ -43,35 +45,36 @@ function PrerenderApp({ route }) {
   return (
     <LanguageProvider initialLanguage="en">
       <PricingProvider initialCountry="US">
-        <MemoryRouter initialEntries={[route]}>
-          <div className="site-wrapper">
-            <Header onOpenGuide={() => {}} onOpenAdmin={() => {}} />
-            <Routes>
-              <Route path="/" element={<Home onOpenGuide={() => {}} />} />
-              <Route path="/diwali" element={<Diwali />} />
-              <Route path="/navratri" element={<Navratri />} />
-              <Route path="/ganpati" element={<Navigate to="/navratri" replace />} />
-              <Route path="/catalog" element={<Catalog />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/how-it-works" element={<HowItWorks />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/refund-policy" element={<RefundPolicy />} />
-              <Route path="/samagri" element={<Samagri />} />
-              <Route path="/annual-seva" element={<AnnualSeva />} />
-              <Route path="/varshik-seva" element={<Navigate to="/annual-seva" replace />} />
-              <Route path="/birthday" element={<Birthday />} />
-              <Route path="/janmotsav" element={<Navigate to="/birthday" replace />} />
-              <Route path="/ritual/saptashati-path" element={<Navigate to="/ritual/nav-chandi-pooja" replace />} />
-              <Route path="/ritual/ram-raksha" element={<Navigate to="/ritual/ram-stotra" replace />} />
-              <Route path="/ritual/:id" element={<RitualWrapper id={route.replace('/ritual/', '')} />} />
-              <Route path="*" element={<Home onOpenGuide={() => {}} />} />
-            </Routes>
-            <Footer onOpenAdmin={() => {}} />
-          </div>
-        </MemoryRouter>
+        <SeasonProvider>
+          <MemoryRouter initialEntries={[route]}>
+            <div className="site-wrapper">
+              <Header onOpenGuide={() => {}} onOpenAdmin={() => {}} />
+              <Routes>
+                <Route path="/" element={<Home onOpenGuide={() => {}} />} />
+                <Route path="/diwali" element={<Diwali />} />
+                <Route path="/navratri" element={<Navratri />} />
+                <Route path="/ganpati" element={<Ganpati />} />
+                <Route path="/catalog" element={<Catalog />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/how-it-works" element={<HowItWorks />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/refund-policy" element={<RefundPolicy />} />
+                <Route path="/samagri" element={<Samagri />} />
+                <Route path="/annual-seva" element={<AnnualSeva />} />
+                <Route path="/varshik-seva" element={<Navigate to="/annual-seva" replace />} />
+                <Route path="/birthday" element={<Birthday />} />
+                <Route path="/janmotsav" element={<Navigate to="/birthday" replace />} />
+                <Route path="/ritual/saptashati-path" element={<Navigate to="/ritual/nav-chandi-pooja" replace />} />
+                <Route path="/ritual/:id" element={<RitualWrapper id={route.replace('/ritual/', '')} />} />
+                <Route path="*" element={<Home onOpenGuide={() => {}} />} />
+              </Routes>
+              <Footer onOpenAdmin={() => {}} />
+            </div>
+          </MemoryRouter>
+        </SeasonProvider>
       </PricingProvider>
     </LanguageProvider>
   );

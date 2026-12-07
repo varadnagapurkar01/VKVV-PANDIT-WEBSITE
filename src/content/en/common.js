@@ -1,9 +1,10 @@
 export default {
   nav: {
     home: "Home",
+    currentOffer: "60% OFF Offer",
     diwaliPuja: "Diwali Puja",
-    navratriFestival: "Diwali Puja", // backwards-compat
-    ganeshFestival: "Diwali Puja", // backwards-compat
+    navratriFestival: "Navratri Puja",
+    ganeshFestival: "Ganpati Puja",
     annualSeva: "Annual Vedic Seva",
     birthday: "Birthday Puja",
     ourTradition: "Our Tradition",

@@ -33,7 +33,7 @@ export default function MobileBottomBar({ onOpenGuide, isGuideOpen }) {
 
         {/* Primary High-Converting WhatsApp CTA Button */}
         <a
-          href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20am%20reaching%20out%20to%20consult%20about%20our%20family%20Navratri%20%2F%20Vedic%20Puja%20booking."
+          href="https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20claim%20the%2060%25%20OFF%20First%20Puja%20offer%20and%20consult%20about%20our%20family%20Vedic%20Puja."
           target="_blank"
           rel="noopener noreferrer"
           className="bottom-bar-primary-btn"

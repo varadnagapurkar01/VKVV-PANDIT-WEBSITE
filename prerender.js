@@ -30,8 +30,13 @@ globalThis.window = {
 const routes = [
   {
     path: '/',
-    title: 'VKVV Pandit | Diwali Lakshmi Puja & Live Vedic Rituals Worldwide',
-    description: 'Perform Diwali Lakshmi Puja at home with live video guidance from a pandit, wherever you live (USA, UK, Canada). Complete Vedic Vidhi, Chopda Pujan & Kuber Aradhana.'
+    title: 'VKVV Pandit | Live Video-Guided Hindu Pujas Worldwide (60% OFF First Puja)',
+    description: 'Living abroad? Perform authentic Hindu Pujas at home—Ganpati Abhishek, Rudra Abhishek, Shanti Path, Ram Raksha Path & seasonal festivals—with live 1-on-1 Pandit guidance.'
+  },
+  {
+    path: '/ganpati',
+    title: 'Ganeshotsav & Ganpati Puja Live Online | VKVV Pandit',
+    description: 'Celebrate Ganesh Utsav & Ganpati Abhishek at home worldwide with authentic Prana Pratishtha and live 1-on-1 Pandit guidance.'
   },
   {
     path: '/diwali',
@@ -127,6 +132,21 @@ const routes = [
     path: '/ritual/ram-stotra',
     title: 'Shree Ram Stotra Paat | VKVV Pandit',
     description: 'Participate in sacred Ram Stotra recitation guided step-by-step by learned Pandits.'
+  },
+  {
+    path: '/ritual/ram-raksha',
+    title: 'Shri Ram Raksha Path | VKVV Pandit',
+    description: 'For courage, protection, and divine support for your family abroad with live Pandit guidance.'
+  },
+  {
+    path: '/ritual/ganpati-abhishek',
+    title: 'Ganpati Abhishek & Atharvashirsha | VKVV Pandit',
+    description: 'For a successful new beginning (job, home, business, or new venture) guided live 1-on-1 by VKVV Pandit.'
+  },
+  {
+    path: '/ritual/rudra-abhishek',
+    title: 'Rudra Abhishek Puja | VKVV Pandit',
+    description: 'For inner peace, mental strength, and freedom from stress guided live by VKVV Pandit.'
   },
   {
     path: '/ritual/hanuman-paat',
