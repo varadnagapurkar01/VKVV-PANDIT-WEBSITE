@@ -1,34 +1,38 @@
 import React from 'react';
 import { Check, ShieldCheck, MessageSquare, Globe, HeartHandshake, Tag } from 'lucide-react';
-import { usePricing } from '../context/PricingContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeason } from '../context/SeasonContext';
-import { getDiscountedOfferPrice } from '../config/seasonalConfig';
 import { trackWhatsAppClick } from '../services/analytics';
 import { openWhatsApp } from '../services/leadService';
 import SacredContactSuite from '../components/SacredContactSuite';
 
 export default function Pricing() {
-  const { countryData } = usePricing();
   const { language } = useLanguage();
-  const { season, offer } = useSeason();
+  const {
+    season,
+    offer,
+    isOfferActive,
+    offerPricing,
+    offerCountries,
+    offerCountryCode,
+    setOfferCountryCode
+  } = useSeason();
   const lang = language === 'hi' || language === 'mr' ? language : 'en';
 
-  const seasonHero = season.hero[lang] || season.hero.en;
-  const discountedPrice = getDiscountedOfferPrice(countryData, offer.discountPercent);
+  const activePrice = isOfferActive ? offerPricing.firstPujaDisplay : offerPricing.regularDisplay;
 
   const t = {
     en: {
-      badge: `${season.emoji} ${season.label.en} • ${offer.badgeText.en}`,
-      title: offer.enabled ? offer.title.en : season.label.en,
+      badge: isOfferActive ? `${season.emoji} First puja 60% off until 31 Dec` : `${season.emoji} ${season.label.en}`,
+      title: isOfferActive ? 'First puja 60% off until 31 Dec' : 'Live Video-Guided Vedic Puja Dakshina',
       subtitle: 'Live 1-on-1 private Google Meet guidance with authentic Vedic Vidhi for your home altar — no matter where you live.',
-      cardPill: offer.enabled ? `🔥 ${offer.badgeText.en} First Puja Offer Active` : 'Live 1-on-1 Vedic Ceremony',
-      sessionHeading: season.isFestival
-        ? `${season.label.en} — Live Guided Ceremony`
-        : 'Sacred Milestone Puja (Ganpati Abhishek, Rudra Abhishek, Shanti Path & Ram Raksha)',
-      sessionSub: 'Personalized ceremony conducted live for your family with authentic Sanskrit recitations, Gotra Sankalpa, and step-by-step guidance.',
-      dakshinaLabel: 'First Puja Offer Dakshina',
-      standardLabel: `Standard Dakshina: ${countryData.displayPrice}`,
+      cardPill: isOfferActive ? 'First-time clients · Valid until 31 Dec 2026' : 'Live 1-on-1 Vedic Ceremony',
+      sessionHeading: 'Ganpati Abhishek, Rudra Abhishek, Shanti Path & Ram Raksha Path',
+      sessionSub: 'Pick any one puja for your family with live step-by-step Pandit guidance, Gotra Sankalpa, and simple preparation notes.',
+      dakshinaLabel: isOfferActive ? 'First puja 60% off until 31 Dec' : 'Dakshina',
+      priceLine: isOfferActive
+        ? `Regular: ${offerPricing.regularDisplay}, your first puja: ${offerPricing.firstPujaDisplay}`
+        : `Regular: ${offerPricing.regularDisplay}`,
       perSession: '/ session',
       durationBadge: 'Complete family ceremony · Duration: 45 - 75 mins',
       includedTitle: 'What is included in your live session:',
@@ -61,20 +65,20 @@ export default function Pricing() {
       otherPujasNote: 'Custom & Festival Pujas (Vastu Shanti, Griha Pravesh, Navchandi, Satyanarayan):',
       otherPujasBtn: 'Message on WhatsApp (+91 8600671512)',
       paymentNotice: 'Payment Transparency: Session bookings are secured upon advance Dakshina; payments are processed by a third-party PCI-DSS compliant payment processor; we do not store card details on our servers.',
-      ctaBtn: `Claim ${offer.badgeText.en} Offer & Book (${discountedPrice})`,
+      ctaBtn: `Book on WhatsApp (${activePrice})`,
       ctaSub: 'Direct connection via WhatsApp (+91 8600671512) · We confirm your Muhurat immediately.'
     },
     hi: {
-      badge: `${season.emoji} ${season.label.hi} • ${offer.badgeText.hi}`,
-      title: offer.enabled ? offer.title.hi : season.label.hi,
+      badge: isOfferActive ? `${season.emoji} पहली पूजा 31 दिसंबर तक 60% छूट` : `${season.emoji} ${season.label.hi}`,
+      title: isOfferActive ? 'पहली पूजा 31 दिसंबर तक 60% छूट' : 'लाइव वैदिक पूजा दक्षिणा',
       subtitle: 'संपूर्ण वैदिक विधि एवं सगोत्र संकल्प सहित लाइव १-ऑन-१ Google Meet वीडियो मार्गदर्शन — आप विश्व में कहीं भी हों।',
-      cardPill: offer.enabled ? `🔥 पहली पूजा पर ${offer.badgeText.hi} सक्रिय` : '१-ऑन-१ लाइव वैदिक अनुष्ठान',
-      sessionHeading: season.isFestival
-        ? `${season.label.hi} — लाइव निर्देशित अनुष्ठान`
-        : 'पावन वैदिक पूजा (गणपति अभिषेक, रुद्राभिषेक, शांति पाठ व राम रक्षा पाठ)',
-      sessionSub: 'परिवार के सभी सदस्यों के नाम व गोत्र सहित विधिवत संस्कृत मंत्रोच्चार एवं चरणबद्ध लाइव मार्गदर्शन।',
-      dakshinaLabel: 'पहली पूजा ऑफ़र दक्षिणा',
-      standardLabel: `सामान्य दक्षिणा: ${countryData.displayPrice}`,
+      cardPill: isOfferActive ? 'नए यजमानों के लिए · 31 दिसंबर 2026 तक मान्य' : '१-ऑन-१ लाइव वैदिक अनुष्ठान',
+      sessionHeading: 'गणपति अभिषेक, रुद्राभिषेक, शांति पाठ एवं राम रक्षा पाठ',
+      sessionSub: 'इनमें से कोई भी एक पूजा चुनें — सगोत्र संकल्प व चरणबद्ध लाइव पंडित मार्गदर्शन के साथ।',
+      dakshinaLabel: isOfferActive ? 'पहली पूजा 31 दिसंबर तक 60% छूट' : 'दक्षिणा',
+      priceLine: isOfferActive
+        ? `नियमित: ${offerPricing.regularDisplay}, आपकी पहली पूजा: ${offerPricing.firstPujaDisplay}`
+        : `नियमित: ${offerPricing.regularDisplay}`,
       perSession: '/ सत्र',
       durationBadge: 'संपूर्ण पारिवारिक अनुष्ठान · समय: ४५ - ७५ मिनट',
       includedTitle: 'आपके लाइव पूजा सत्र में क्या सम्मिलित है:',
@@ -107,20 +111,20 @@ export default function Pricing() {
       otherPujasNote: 'अन्य विशेष पूजाओं (वास्तु शांति, गृह प्रवेश, नवचंडी, सत्यनारायण) हेतु:',
       otherPujasBtn: 'WhatsApp पर संदेश भेजें (+91 8600671512)',
       paymentNotice: 'भुगतान पारदर्शिता: सत्र बुकिंग अग्रिम दक्षिणा द्वारा सुरक्षित की जाती है; भुगतान सुरक्षित PCI-DSS अनुपालन गेटवे द्वारा होता है; कार्ड विवरण सुरक्षित रहते हैं।',
-      ctaBtn: `${offer.badgeText.hi} ऑफ़र बुक करें (${discountedPrice})`,
+      ctaBtn: `WhatsApp पर बुक करें (${activePrice})`,
       ctaSub: 'WhatsApp (+91 8600671512) पर सीधा संपर्क · शुभ मुहूर्त की तत्काल पुष्टि।'
     },
     mr: {
-      badge: `${season.emoji} ${season.label.mr} • ${offer.badgeText.mr}`,
-      title: offer.enabled ? offer.title.mr : season.label.mr,
+      badge: isOfferActive ? `${season.emoji} पहिली पूजा ३१ डिसेंबरपर्यंत ६०% सूट` : `${season.emoji} ${season.label.mr}`,
+      title: isOfferActive ? 'पहिली पूजा ३१ डिसेंबरपर्यंत ६०% सूट' : 'थेट वैदिक पूजा दक्षिणा',
       subtitle: 'शास्त्रोक्त वैदिक विधी व सगोत्र संकल्पासह थेट १-ऑन-१ Google Meet व्हिडिओ मार्गदर्शन — जगभरात कुठेही.',
-      cardPill: offer.enabled ? `🔥 पहिल्या पूजेवर ${offer.badgeText.mr} सुरू` : 'थेट १-ऑन-१ वैदिक पूजा',
-      sessionHeading: season.isFestival
-        ? `${season.label.mr} — थेट मार्गदर्शित विधी`
-        : 'पवित्र वैदिक पूजा (गणपती अभिषेक, रुद्राभिषेक, शांती पाठ व रामरक्षा पाठ)',
-      sessionSub: 'कुटुंबातील सर्व सदस्यांच्या नावे व गोत्रासह शुद्ध संस्कृत मंत्रपठण आणि टप्प्याटप्प्याने थेट मार्गदर्शन.',
-      dakshinaLabel: 'पहिल्या पूजेची ऑफर दक्षिणा',
-      standardLabel: `नियमित दक्षिणा: ${countryData.displayPrice}`,
+      cardPill: isOfferActive ? 'नवीन यजमानांसाठी · ३१ डिसेंबर २०२६ पर्यंत वैध' : 'थेट १-ऑन-१ वैदिक पूजा',
+      sessionHeading: 'गणपती अभिषेक, रुद्राभिषेक, शांती पाठ व रामरक्षा पाठ',
+      sessionSub: 'यांपैकी कोणतीही एक पूजा निवडा — सगोत्र संकल्पासह थेट टप्प्याटप्प्याने गुरुजींचे मार्गदर्शन.',
+      dakshinaLabel: isOfferActive ? 'पहिली पूजा ३१ डिसेंबरपर्यंत ६०% सूट' : 'दक्षिणा',
+      priceLine: isOfferActive
+        ? `नियमित: ${offerPricing.regularDisplay}, तुमची पहिली पूजा: ${offerPricing.firstPujaDisplay}`
+        : `नियमित: ${offerPricing.regularDisplay}`,
       perSession: '/ सत्र',
       durationBadge: 'संपूर्ण कौटुंबिक विधी · कालावधी: ४५ - ७५ मिनिटे',
       includedTitle: 'थेट पूजा सत्रामध्ये काय समाविष्ट आहे:',
@@ -153,17 +157,19 @@ export default function Pricing() {
       otherPujasNote: 'इतर पूजांसाठी (वास्तुशांती, गृहप्रवेश, नवचंडी, सत्यनारायण):',
       otherPujasBtn: 'WhatsApp वर संपर्क साधा (+91 8600671512)',
       paymentNotice: 'पेमेंट सुरक्षा: सर्व सत्रे आगाऊ दक्षिणेसह आरक्षित केली जातात; सर्व पेमेंट्स PCI-DSS सुरक्षित पेमेंट गेटवेद्वारे होतात; आम्ही कार्ड माहिती साठवत नाही.',
-      ctaBtn: `${offer.badgeText.mr} ऑफर बुक करा (${discountedPrice})`,
+      ctaBtn: `WhatsApp वर बुक करा (${activePrice})`,
       ctaSub: 'WhatsApp (+91 8600671512) वर त्वरित संपर्क · शुभ मुहूर्त निश्चिती.'
     }
   }[lang];
 
   const handleWhatsAppBooking = () => {
-    const msg = `Namaste VKVV Pandit. I would like to claim the ${offer.badgeText.en} First Puja offer for ${seasonHero.defaultRitual} (${countryData.name} - Offer ${discountedPrice}, Standard ${countryData.displayPrice}).`;
+    const msg = isOfferActive
+      ? `Namaste VKVV Pandit. I am a first-time client and would like to book my first puja with 60% off until 31 Dec (${offerPricing.name} - Regular: ${offerPricing.regularDisplay}, First puja: ${offerPricing.firstPujaDisplay}).`
+      : `Namaste VKVV Pandit. I would like to book a live guided puja (${offerPricing.name} - ${offerPricing.regularDisplay}).`;
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick({
       link_url: waUrl,
-      link_text: `Book Puja Offer (${countryData.name} ${discountedPrice})`,
+      link_text: `Book Puja (${offerPricing.name} ${activePrice})`,
       button_location: 'pricing_page_main_card'
     });
     openWhatsApp(waUrl);
@@ -233,8 +239,10 @@ export default function Pricing() {
             <div
               style={{
                 display: 'inline-block',
-                background: 'linear-gradient(135deg, #DC2626 0%, #B91C1C 55%, #D97706 100%)',
-                color: '#FFFDF5',
+                background: isOfferActive
+                  ? 'linear-gradient(135deg, #DC2626 0%, #B91C1C 55%, #D97706 100%)'
+                  : 'linear-gradient(135deg, #D4AF37 0%, #B8860B 100%)',
+                color: isOfferActive ? '#FFFDF5' : '#2A0E08',
                 fontSize: '0.78rem',
                 fontWeight: '800',
                 padding: '0.38rem 1.15rem',
@@ -255,7 +263,7 @@ export default function Pricing() {
               {t.sessionSub}
             </p>
 
-            {/* Price Box */}
+            {/* Price Box with Small Country Selector */}
             <div
               style={{
                 background: 'linear-gradient(135deg, #FAF6F0 0%, #F5EDE0 100%)',
@@ -272,39 +280,70 @@ export default function Pricing() {
               }}
             >
               <div>
-                <div style={{ fontSize: '0.8rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
-                  {t.dakshinaLabel} ({countryData.name})
+                <div style={{ fontSize: '0.8rem', color: '#B45309', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+                  {t.dakshinaLabel} ({offerPricing.name})
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem', flexWrap: 'wrap' }}>
-                  <span className="price-detect-lock" style={{ fontSize: 'clamp(2.3rem, 6vw, 3.3rem)', fontWeight: '900', color: '#B91C1C', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
-                    {discountedPrice}
+                  <span style={{ fontSize: 'clamp(2.3rem, 6vw, 3.3rem)', fontWeight: '900', color: isOfferActive ? '#B91C1C' : '#2A0E08', fontFamily: 'var(--font-heading)', lineHeight: 1 }}>
+                    {activePrice}
                   </span>
-                  <span className="price-detect-lock" style={{ fontSize: '1.25rem', color: '#8C786F', textDecoration: 'line-through', fontWeight: 700 }}>
-                    {countryData.displayPrice}
-                  </span>
+                  {isOfferActive && (
+                    <span style={{ fontSize: '1.25rem', color: '#8C786F', textDecoration: 'line-through', fontWeight: 700 }}>
+                      {offerPricing.regularDisplay}
+                    </span>
+                  )}
                   <span style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', fontWeight: '600' }}>
                     {t.perSession}
                   </span>
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#6B4C2A', marginTop: '0.4rem', fontWeight: '500' }}>
-                  {t.standardLabel} · {t.durationBadge}
+                <div style={{ fontSize: '0.9rem', color: '#2A0E08', marginTop: '0.45rem', fontWeight: '700' }}>
+                  {t.priceLine}
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#6B4C2A', marginTop: '0.25rem', fontWeight: '500' }}>
+                  {t.durationBadge}
                 </div>
               </div>
 
-              <div
-                style={{
-                  background: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
-                  color: '#FFFDF5',
-                  border: '2px solid #F59E0B',
-                  borderRadius: '16px',
-                  padding: '0.7rem 1.2rem',
-                  textAlign: 'center',
-                  fontWeight: 900,
-                  fontSize: '1.1rem',
-                  boxShadow: '0 8px 20px rgba(220,38,38,0.28)'
-                }}
-              >
-                {offer.badgeText[lang]}
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.6rem' }}>
+                <select
+                  value={offerCountryCode}
+                  onChange={(e) => setOfferCountryCode(e.target.value)}
+                  aria-label="Select country currency"
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1.5px solid #D4AF37',
+                    borderRadius: '10px',
+                    color: '#2A0E08',
+                    fontSize: '0.86rem',
+                    fontWeight: 700,
+                    padding: '0.45rem 0.75rem',
+                    minHeight: '38px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {offerCountries.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.flag} {c.name} ({c.currency})
+                    </option>
+                  ))}
+                </select>
+                {isOfferActive && (
+                  <div
+                    style={{
+                      background: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
+                      color: '#FFFDF5',
+                      border: '2px solid #F59E0B',
+                      borderRadius: '14px',
+                      padding: '0.45rem 0.95rem',
+                      textAlign: 'center',
+                      fontWeight: 900,
+                      fontSize: '0.95rem',
+                      boxShadow: '0 8px 20px rgba(220,38,38,0.22)'
+                    }}
+                  >
+                    {offer.badgeText[lang]}
+                  </div>
+                )}
               </div>
             </div>
 

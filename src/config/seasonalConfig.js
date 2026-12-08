@@ -7,10 +7,16 @@
  *  3. Trilingual (EN / HI / MR) Hero, Featured Pujas, Quick Booking & Pricing Copy
  */
 
+import { OFFER_PRICING_CONFIG, isOfferActive, getIstDateKey } from './offerPricing.js';
+
 export const ACTIVE_OFFER = {
-  id: 'first-puja-60',
-  enabled: true,
-  discountPercent: 60,
+  id: OFFER_PRICING_CONFIG.id,
+  get enabled() {
+    return isOfferActive();
+  },
+  discountPercent: OFFER_PRICING_CONFIG.discountPercent,
+  expiresAtIst: OFFER_PRICING_CONFIG.expiresAtIst,
+  eligiblePujas: OFFER_PRICING_CONFIG.eligiblePujas,
   badgeText: {
     en: '60% OFF',
     hi: '60% छूट',
@@ -22,14 +28,14 @@ export const ACTIVE_OFFER = {
     mr: '६०% सूट ऑफर'
   },
   title: {
-    en: '60% OFF on Your First Puja',
-    hi: 'आपकी पहली पूजा पर 60% की विशेष छूट',
-    mr: 'तुमच्या पहिल्या पूजेवर ६०% विशेष सूट'
+    en: 'First puja 60% off until 31 Dec',
+    hi: 'पहली पूजा 31 दिसंबर तक 60% छूट',
+    mr: 'पहिली पूजा ३१ डिसेंबरपर्यंत ६०% सूट'
   },
   subtitle: {
-    en: 'Exclusively for NRIs Worldwide • Live, Step-by-Step Pandit Guidance',
-    hi: 'विशेष रूप से विश्वभर के NRI परिवारों के लिए • लाइव चरणबद्ध पंडित मार्गदर्शन',
-    mr: 'विशेषतः जगभरातील NRI कुटुंबांसाठी • थेट टप्प्याटप्प्याने गुरुजींचे मार्गदर्शन'
+    en: 'For first-time clients · Valid until 31 Dec 2026 (IST)',
+    hi: 'नए यजमानों के लिए · 31 दिसंबर 2026 (IST) तक मान्य',
+    mr: 'नवीन यजमानांसाठी · ३१ डिसेंबर २०२६ (IST) पर्यंत वैध'
   },
   tagline: {
     en: "Don't Just Achieve Milestones Abroad, Bless Them the Traditional Way.",
@@ -38,7 +44,7 @@ export const ACTIVE_OFFER = {
   },
   posterImage: '/images/nri-first-puja-offer.jpg',
   whatsappMsg:
-    'Namaste VKVV Pandit. I would like to claim the 60% OFF First Puja offer for NRIs and book a live guided puja.'
+    'Namaste VKVV Pandit. I am a first-time client and would like to book my first puja with 60% off (valid until 31 Dec).'
 };
 
 /**
@@ -1558,32 +1564,15 @@ export const SEASONS = {
  * stay consistent worldwide regardless of the visitor's browser timezone.
  */
 export function getIstDateString(date = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Kolkata',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).formatToParts(date);
-    const map = {};
-    parts.forEach((p) => {
-      map[p.type] = p.value;
-    });
-    if (map.year && map.month && map.day) {
-      return `${map.year}-${map.month}-${map.day}`;
-    }
-  } catch {
-    // fallback to UTC ISO date
-  }
-  return date.toISOString().split('T')[0];
+  return getIstDateKey(date);
 }
 
 /**
  * Resolves the active season automatically for the given date.
- * Falls back to 'evergreen' (NRI Sacred Milestones + 60% OFF First Puja).
+ * Falls back to 'evergreen' (NRI Sacred Milestones).
  */
 export function detectActiveSeasonId(date = new Date()) {
-  const istStr = getIstDateString(date);
+  const istStr = getIstDateKey(date);
   for (const w of SEASON_WINDOWS) {
     if (istStr >= w.start && istStr <= w.end && SEASONS[w.seasonId]) {
       return w.seasonId;
@@ -1597,7 +1586,7 @@ export function detectActiveSeasonId(date = new Date()) {
  * can also see what festival is coming up next!
  */
 export function getNextUpcomingFestival(date = new Date()) {
-  const istStr = getIstDateString(date);
+  const istStr = getIstDateKey(date);
   const upcoming = SEASON_WINDOWS.filter((w) => w.start > istStr).sort((a, b) =>
     a.start.localeCompare(b.start)
   );
@@ -1607,17 +1596,4 @@ export function getNextUpcomingFestival(date = new Date()) {
     ...next,
     season: SEASONS[next.seasonId]
   };
-}
-
-/**
- * Computes discounted first-puja price string for a given country's pricing object.
- */
-export function getDiscountedOfferPrice(countryData, discountPercent = ACTIVE_OFFER.discountPercent) {
-  if (!countryData) return '';
-  const raw = String(countryData.amount || '').replace(/,/g, '');
-  const num = parseFloat(raw);
-  if (Number.isNaN(num)) return countryData.displayPrice;
-  const discounted = Math.max(1, Math.round(num * (1 - discountPercent / 100)));
-  const formatted = countryData.code === 'IN' ? discounted.toLocaleString('en-IN') : String(discounted);
-  return `${countryData.symbol}${formatted}`;
 }

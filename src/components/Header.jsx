@@ -25,7 +25,7 @@ const ritualsList = [
 
 export default function Header({ onOpenGuide, onOpenAdmin }) {
   const { language, setLanguage, content } = useLanguage();
-  const { season, offer } = useSeason();
+  const { season, offer, isOfferActive } = useSeason();
   const lang = language === 'hi' || language === 'mr' ? language : 'en';
   const [isOpen, setIsOpen] = useState(false);
   const [showLangDropdown, setShowLangDropdown] = useState(false);
@@ -107,10 +107,22 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
             <NavLink to="/" className={activeStyle} end>{navText.home || "Home"}</NavLink>
             <NavLink
               to="/pricing"
-              className={({ isActive }) => (isActive ? "nav-link nav-offer-pill active" : "nav-link nav-offer-pill")}
+              className={({ isActive }) =>
+                isOfferActive
+                  ? isActive
+                    ? "nav-link nav-offer-pill active"
+                    : "nav-link nav-offer-pill"
+                  : activeStyle({ isActive })
+              }
             >
-              <span>🏷️</span>
-              <span>{offer.navLabel[lang] || navText.currentOffer || "60% OFF Offer"}</span>
+              {isOfferActive ? (
+                <>
+                  <span>🏷️</span>
+                  <span>{offer.navLabel[lang] || navText.currentOffer || "60% OFF Offer"}</span>
+                </>
+              ) : (
+                <span>Pricing</span>
+              )}
             </NavLink>
             {season.isFestival && season.spotlightRoute && season.spotlightRoute !== '/pricing' && (
               <NavLink to={season.spotlightRoute} className={activeStyle}>
@@ -812,11 +824,13 @@ export default function Header({ onOpenGuide, onOpenAdmin }) {
                   to="/pricing" 
                   className={({ isActive }) => `drawer-link ${isActive ? 'active' : ''}`}
                   onClick={() => setIsOpen(false)}
-                  style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.2) 0%, rgba(217,119,6,0.18) 100%)', border: '1px solid rgba(245,158,11,0.45)' }}
+                  style={isOfferActive ? { background: 'linear-gradient(135deg, rgba(220,38,38,0.2) 0%, rgba(217,119,6,0.18) 100%)', border: '1px solid rgba(245,158,11,0.45)' } : undefined}
                 >
                   <div className="drawer-link-inner">
-                    <span>🏷️</span>
-                    <span style={{ color: '#FDE68A', fontWeight: 700 }}>{offer.navLabel[lang] || "60% OFF Offer & Pricing"}</span>
+                    <span>{isOfferActive ? '🏷️' : '💰'}</span>
+                    <span style={isOfferActive ? { color: '#FDE68A', fontWeight: 700 } : undefined}>
+                      {isOfferActive ? (offer.navLabel[lang] || "60% OFF Offer & Pricing") : "Transparent Pricing"}
+                    </span>
                   </div>
                   <ChevronRight size={16} opacity={0.75} />
                 </NavLink>

@@ -14,15 +14,13 @@ import {
   ShoppingBag
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { usePricing } from '../context/PricingContext';
 import { useSeason } from '../context/SeasonContext';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 import { openWhatsApp } from '../services/leadService';
 
 export default function LifeEventsQuiz() {
   const { language } = useLanguage();
-  const { countryData } = usePricing();
-  const { season, offer } = useSeason();
+  const { season, offer, isOfferActive, offerPricing } = useSeason();
   const lang = language === 'hi' || language === 'mr' ? language : 'en';
 
   const [selectedId, setSelectedId] = useState('home');
@@ -301,7 +299,10 @@ export default function LifeEventsQuiz() {
   const handleWhatsAppBooking = (item) => {
     let msg = item.waText;
     if (item.id === 'festival') {
-      msg = `${season.hero[lang]?.whatsappText || item.waText} (${countryData.name} - ${offer.badgeText.en} First Puja Offer)`;
+      const priceNote = isOfferActive
+        ? `${offerPricing.name} - First puja ${offerPricing.firstPujaDisplay}`
+        : `${offerPricing.name} - ${offerPricing.regularDisplay}`;
+      msg = `${season.hero[lang]?.whatsappText || item.waText} (${priceNote})`;
     }
     const waUrl = `https://wa.me/918600671512?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick({
@@ -408,10 +409,10 @@ export default function LifeEventsQuiz() {
                 {activeItem.id === 'festival' ? (
                   <div style={{ background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.3)', borderRadius: '12px', padding: '0.5rem 1rem', textAlign: 'right' }}>
                     <div style={{ fontSize: '0.72rem', color: '#FCD34D', fontWeight: '700' }}>
-                      {quizContent.dakshinaLabel} ({countryData.name})
+                      {quizContent.dakshinaLabel} ({offerPricing.name})
                     </div>
                     <div style={{ fontSize: '1.45rem', fontWeight: '800', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1.1 }}>
-                      <span className="price-detect-lock">{countryData.displayPrice}</span>
+                      <span>{isOfferActive ? offerPricing.firstPujaDisplay : offerPricing.regularDisplay}</span>
                     </div>
                   </div>
                 ) : (

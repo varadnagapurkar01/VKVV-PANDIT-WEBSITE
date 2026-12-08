@@ -28,23 +28,37 @@ import LifeEventsQuiz from '../components/LifeEventsQuiz';
 import ProcessStrip from '../components/ProcessStrip';
 
 import { useLanguage } from '../context/LanguageContext';
-import { usePricing } from '../context/PricingContext';
 import { useSeason } from '../context/SeasonContext';
-import { getDiscountedOfferPrice } from '../config/seasonalConfig';
 import { leadService, sendLeadNotification, openWhatsApp } from '../services/leadService';
 import { trackWhatsAppClick, trackGenerateLead } from '../services/analytics';
 
 export default function Home({ onOpenGuide }) {
   const { content, language } = useLanguage();
-  const { countryData } = usePricing();
-  const { season, offer, nextFestival, isPreviewOverride, setPreviewSeason } = useSeason();
+  const {
+    season,
+    offer,
+    isOfferActive,
+    offerPricing,
+    offerCountries,
+    offerEligiblePujas,
+    offerCountryCode,
+    setOfferCountryCode,
+    nextFestival,
+    isPreviewOverride,
+    setPreviewSeason
+  } = useSeason();
   const lang = language === 'hi' || language === 'mr' ? language : 'en';
 
   const { institutionStory, servicesSection, quickBooking } = content.home;
   const common = content.common;
 
   const seasonHero = season.hero[lang] || season.hero.en;
-  const discountedPrice = getDiscountedOfferPrice(countryData, offer.discountPercent);
+  const [selectedOfferPujaId, setSelectedOfferPujaId] = useState(
+    offerEligiblePujas[0]?.id || 'ganpati-abhishek'
+  );
+  const selectedOfferPuja =
+    offerEligiblePujas.find((p) => p.id === selectedOfferPujaId) || offerEligiblePujas[0];
+  const selectedOfferPujaName = selectedOfferPuja?.name?.[lang] || selectedOfferPuja?.name?.en || 'Ganpati Abhishek';
 
   const [bookingBarData, setBookingBarData] = useState({
     ritual: seasonHero.defaultRitual || quickBooking?.options?.[0] || 'Ganpati Abhishek (New Beginnings)',
@@ -64,9 +78,10 @@ export default function Home({ onOpenGuide }) {
 
   const handleQuickBooking = async (e) => {
     e.preventDefault();
+    const offerSuffix = isOfferActive ? ` (First puja 60% off until 31 Dec — ${offerPricing.firstPujaDisplay})` : '';
     const waUrl = `https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(
       bookingBarData.ritual
-    )}%20(${encodeURIComponent(offer.badgeText.en)}%20First%20Puja%20Offer)%20for%20${encodeURIComponent(
+    )}${encodeURIComponent(offerSuffix)}%20for%20${encodeURIComponent(
       bookingBarData.location
     )}%20on%20${bookingBarData.date}%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`;
 
@@ -135,9 +150,14 @@ export default function Home({ onOpenGuide }) {
       chipHome: 'You Perform at Home',
       chipLive: 'Live 1-on-1 Guidance',
       chipLang: 'Marathi · हिन्दी · English',
-      offerLabel: 'LIMITED-TIME NRI OFFER',
-      firstPujaNote: `Standard ${countryData.displayPrice} → First Puja with 60% OFF:`,
+      offerLabel: 'FIRST-TIME CLIENTS · UNTIL 31 DEC 2026',
+      offerTitle: 'First puja 60% off until 31 Dec',
+      offerPriceLine: `Regular: ${offerPricing.regularDisplay}, your first puja: ${offerPricing.firstPujaDisplay}`,
+      pickPujaLabel: 'Pick any 1 puja:',
+      countryLabel: 'Country:',
+      claimPujaCta: `Book ${selectedOfferPujaName} (${offerPricing.firstPujaDisplay})`,
       howItWorks: 'How Live Video Puja Works',
+      pricingCta: isOfferActive ? 'First puja 60% off until 31 Dec' : 'View Dakshina & Pricing',
       currentSeasonTag: 'Active Season Now',
       featuredTitle: season.isFestival
         ? `Featured Pujas for ${season.label.en}`
@@ -147,7 +167,7 @@ export default function Home({ onOpenGuide }) {
         : 'Starting a new job, moving into a new home, or seeking inner peace? Perform these powerful Vedic rituals live from home.',
       upcomingLabel: 'Next Festival Window',
       viewVidhi: 'View Vidhi',
-      bookOffer: 'Book (60% OFF)',
+      bookOffer: isOfferActive ? `Book (${offerPricing.firstPujaDisplay})` : `Book (${offerPricing.regularDisplay})`,
       recommendedBadge: 'Current Season',
       previewReset: 'Preview Mode Active — Reset to Auto Season'
     },
@@ -155,9 +175,14 @@ export default function Home({ onOpenGuide }) {
       chipHome: 'घर पर स्वयं पूजा करें',
       chipLive: 'लाइव 1-ऑन-1 मार्गदर्शन',
       chipLang: 'मराठी · हिन्दी · English',
-      offerLabel: 'सीमित समय NRI विशेष ऑफ़र',
-      firstPujaNote: `सामान्य ${countryData.displayPrice} → पहली पूजा (60% छूट):`,
+      offerLabel: 'नए यजमानों के लिए · 31 दिसंबर 2026 तक',
+      offerTitle: 'पहली पूजा 31 दिसंबर तक 60% छूट',
+      offerPriceLine: `नियमित: ${offerPricing.regularDisplay}, आपकी पहली पूजा: ${offerPricing.firstPujaDisplay}`,
+      pickPujaLabel: 'कोई 1 पूजा चुनें:',
+      countryLabel: 'देश:',
+      claimPujaCta: `${selectedOfferPujaName} बुक करें (${offerPricing.firstPujaDisplay})`,
       howItWorks: 'लाइव वीडियो पूजा कैसे कार्य करती है',
+      pricingCta: isOfferActive ? 'पहली पूजा 31 दिसंबर तक 60% छूट' : 'दक्षिणा व विवरण देखें',
       currentSeasonTag: 'वर्तमान सक्रिय पर्व',
       featuredTitle: season.isFestival
         ? `${season.label.hi} — विशेष अनुष्ठान`
@@ -167,7 +192,7 @@ export default function Home({ onOpenGuide }) {
         : 'नई नौकरी, नया घर, व्यवसाय या मानसिक शांति — विदेश में रहते हुए भी घर से इन शक्तिशाली वैदिक अनुष्ठानों को संपन्न करें।',
       upcomingLabel: 'आगामी पर्व',
       viewVidhi: 'विधि देखें',
-      bookOffer: 'बुक करें (60% छूट)',
+      bookOffer: isOfferActive ? `बुक करें (${offerPricing.firstPujaDisplay})` : `बुक करें (${offerPricing.regularDisplay})`,
       recommendedBadge: 'वर्तमान पर्व',
       previewReset: 'प्रीव्यू मोड सक्रिय — ऑटो पर्व पर लौटें'
     },
@@ -175,9 +200,14 @@ export default function Home({ onOpenGuide }) {
       chipHome: 'घरी स्वतः पूजा करा',
       chipLive: 'थेट १-ऑन-१ मार्गदर्शन',
       chipLang: 'मराठी · हिन्दी · English',
-      offerLabel: 'मर्यादित कालावधी NRI ऑफर',
-      firstPujaNote: `नियमित ${countryData.displayPrice} → पहिली पूजा (६०% सूट):`,
+      offerLabel: 'नवीन यजमानांसाठी · ३१ डिसेंबर २०२६ पर्यंत',
+      offerTitle: 'पहिली पूजा ३१ डिसेंबरपर्यंत ६०% सूट',
+      offerPriceLine: `नियमित: ${offerPricing.regularDisplay}, तुमची पहिली पूजा: ${offerPricing.firstPujaDisplay}`,
+      pickPujaLabel: 'कोणतीही १ पूजा निवडा:',
+      countryLabel: 'देश:',
+      claimPujaCta: `${selectedOfferPujaName} बुक करा (${offerPricing.firstPujaDisplay})`,
       howItWorks: 'थेट व्हिडिओ पूजा कशी चालते',
+      pricingCta: isOfferActive ? 'पहिली पूजा ३१ डिसेंबरपर्यंत ६०% सूट' : 'दक्षिणा व तपशील पहा',
       currentSeasonTag: 'सध्या सुरू असलेले पर्व',
       featuredTitle: season.isFestival
         ? `${season.label.mr} — विशेष विधी`
@@ -187,7 +217,7 @@ export default function Home({ onOpenGuide }) {
         : 'नवीन नोकरी, नवीन घर, व्यवसाय किंवा मनःशांती — परदेशात राहूनही घरबसल्या हे प्रभावी वैदिक विधी संपन्न करा.',
       upcomingLabel: 'पुढील सण',
       viewVidhi: 'विधी पहा',
-      bookOffer: 'बुक करा (६०% सूट)',
+      bookOffer: isOfferActive ? `बुक करा (${offerPricing.firstPujaDisplay})` : `बुक करा (${offerPricing.regularDisplay})`,
       recommendedBadge: 'सध्याचे पर्व',
       previewReset: 'प्रीव्ह्यू मोड सुरू — ऑटो पर्वावर जा'
     }
@@ -277,9 +307,17 @@ export default function Home({ onOpenGuide }) {
     }
   }[lang];
 
-  const heroWhatsAppUrl = `https://wa.me/918600671512?text=${encodeURIComponent(
-    seasonHero.whatsappText || offer.whatsappMsg
-  )}`;
+  const heroWhatsAppUrl = isOfferActive
+    ? `https://wa.me/918600671512?text=${encodeURIComponent(
+        `Namaste VKVV Pandit. I am a first-time client and would like to book ${selectedOfferPuja?.name?.en || 'Ganpati Abhishek'} (${offerPricing.firstPujaDisplay}, First puja 60% off until 31 Dec, ${offerPricing.name}) with live video guidance.`
+      )}`
+    : `https://wa.me/918600671512?text=${encodeURIComponent(
+        `Namaste VKVV Pandit. I would like to book a live guided puja (${offerPricing.name} - ${offerPricing.regularDisplay}).`
+      )}`;
+
+  const heroBadgeDisplay = isOfferActive
+    ? `${season.emoji} ${homeLabels.offerTitle}`
+    : `${season.emoji} ${season.label[lang]}`;
 
   return (
     <main className="home-page">
@@ -366,10 +404,10 @@ export default function Home({ onOpenGuide }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Dynamic Season + NRI Offer Badge */}
+              {/* Dynamic Season + Offer Badge */}
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(217,119,6,0.2)', padding: '0.38rem 1rem', borderRadius: '50px', border: '1px solid rgba(245,158,11,0.5)', color: '#FCD34D', fontSize: '0.8rem', fontWeight: '800', marginBottom: '1rem', letterSpacing: '0.03em', maxWidth: '100%', flexWrap: 'wrap' }}>
                 <Sparkles size={14} color="#F59E0B" style={{ flexShrink: 0 }} />
-                <span>{seasonHero.badge}</span>
+                <span>{heroBadgeDisplay}</span>
               </div>
 
               <h1 style={{ fontSize: 'clamp(1.85rem, 3.6vw, 2.95rem)', color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: '1.22', marginBottom: '0.85rem', textShadow: '0 4px 20px rgba(0,0,0,0.5)' }}>
@@ -406,55 +444,97 @@ export default function Home({ onOpenGuide }) {
                 </div>
               </div>
 
-              {/* Active 60% OFF Offer Banner Card */}
-              {offer.enabled && (
+              {/* Active Offer Block — Auto-hides after 31 Dec 2026 (Asia/Kolkata) */}
+              {isOfferActive && (
                 <div
                   className="hero-offer-card"
                   style={{
                     background: 'linear-gradient(135deg, rgba(185, 28, 28, 0.28) 0%, rgba(217, 119, 6, 0.22) 100%)',
                     border: '1.5px solid rgba(245, 158, 11, 0.55)',
                     borderRadius: '16px',
-                    padding: '0.95rem 1.15rem',
+                    padding: '1rem 1.15rem',
                     marginBottom: '1.35rem',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '1rem',
-                    flexWrap: 'wrap',
+                    flexDirection: 'column',
+                    gap: '0.75rem',
                     boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)'
                   }}
                 >
-                  <div style={{ minWidth: 0, flex: '1 1 220px' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.72rem', fontWeight: 800, color: '#FDE68A', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.2rem' }}>
-                      <Tag size={12} color="#F59E0B" />
-                      <span>{homeLabels.offerLabel}</span>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <div style={{ minWidth: 0, flex: '1 1 220px' }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.72rem', fontWeight: 800, color: '#FDE68A', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
+                        <Tag size={12} color="#F59E0B" />
+                        <span>{homeLabels.offerLabel}</span>
+                      </div>
+                      <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1.25 }}>
+                        {homeLabels.offerTitle}
+                      </div>
+                      <div style={{ fontSize: '0.92rem', color: '#FDE68A', marginTop: '0.25rem', fontWeight: 700 }}>
+                        {homeLabels.offerPriceLine}
+                      </div>
                     </div>
-                    <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#FFFDF5', fontFamily: 'var(--font-heading)', lineHeight: 1.25 }}>
-                      {offer.title[lang]}
-                    </div>
-                    <div style={{ fontSize: '0.82rem', color: 'rgba(255,253,245,0.85)', marginTop: '0.2rem' }}>
-                      {homeLabels.firstPujaNote}{' '}
-                      <strong className="price-detect-lock" style={{ color: '#FDE68A', fontSize: '0.96rem' }}>
-                        {discountedPrice}
-                      </strong>
+
+                    {/* Small Country Selector (Default USA, NO INR) */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+                      <label htmlFor="home-offer-country" style={{ fontSize: '0.74rem', color: 'rgba(255,253,245,0.8)', fontWeight: 600 }}>
+                        {homeLabels.countryLabel}
+                      </label>
+                      <select
+                        id="home-offer-country"
+                        value={offerCountryCode}
+                        onChange={(e) => setOfferCountryCode(e.target.value)}
+                        aria-label="Select country currency for offer price"
+                        style={{
+                          background: 'rgba(22, 11, 6, 0.92)',
+                          border: '1px solid rgba(245, 158, 11, 0.55)',
+                          borderRadius: '10px',
+                          color: '#FFFDF5',
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          padding: '0.38rem 0.65rem',
+                          minHeight: '36px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {offerCountries.map((c) => (
+                          <option key={c.code} value={c.code} style={{ background: '#2A0E08', color: '#FFFDF5' }}>
+                            {c.flag} {c.name} ({c.currency})
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
-                  <div
-                    style={{
-                      background: 'linear-gradient(135deg, #DC2626 0%, #B91C1C 100%)',
-                      border: '2px solid #F59E0B',
-                      color: '#FFFDF5',
-                      borderRadius: '14px',
-                      padding: '0.5rem 0.9rem',
-                      textAlign: 'center',
-                      fontWeight: 900,
-                      fontSize: '1rem',
-                      lineHeight: 1.15,
-                      boxShadow: '0 6px 18px rgba(220, 38, 38, 0.45)',
-                      flexShrink: 0
-                    }}
-                  >
-                    {offer.badgeText[lang]}
+
+                  {/* Customer picks any one of the 4 pujas */}
+                  <div>
+                    <div style={{ fontSize: '0.74rem', color: 'rgba(255,253,245,0.82)', fontWeight: 600, marginBottom: '0.4rem' }}>
+                      {homeLabels.pickPujaLabel}
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                      {offerEligiblePujas.map((puja) => {
+                        const selected = puja.id === selectedOfferPujaId;
+                        return (
+                          <button
+                            key={puja.id}
+                            type="button"
+                            onClick={() => setSelectedOfferPujaId(puja.id)}
+                            style={{
+                              padding: '0.35rem 0.7rem',
+                              minHeight: '34px',
+                              borderRadius: '50px',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              border: selected ? '1.5px solid #FDE68A' : '1px solid rgba(212,175,55,0.35)',
+                              background: selected ? 'linear-gradient(135deg, #D97706 0%, #B45309 100%)' : 'rgba(22, 11, 6, 0.6)',
+                              color: selected ? '#FFFDF5' : 'rgba(255,253,245,0.88)'
+                            }}
+                          >
+                            {puja.name[lang] || puja.name.en}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               )}
@@ -469,14 +549,14 @@ export default function Home({ onOpenGuide }) {
                   onClick={() => {
                     trackWhatsAppClick({
                       link_url: heroWhatsAppUrl,
-                      link_text: seasonHero.ctaWhatsApp,
+                      link_text: isOfferActive ? homeLabels.claimPujaCta : seasonHero.ctaWhatsApp,
                       button_location: 'home_hero_cta',
                       transport_type: 'beacon'
                     });
                   }}
                 >
                   <MessageSquare size={18} />
-                  <span>{seasonHero.ctaWhatsApp}</span>
+                  <span>{isOfferActive ? homeLabels.claimPujaCta : seasonHero.ctaWhatsApp}</span>
                 </a>
                 <button type="button" onClick={onOpenGuide} className="btn-outline-gold">
                   <Sparkles size={16} style={{ color: '#D4AF37' }} />
@@ -491,7 +571,7 @@ export default function Home({ onOpenGuide }) {
                   <ArrowRight size={14} style={{ color: '#D4AF37', flexShrink: 0 }} />
                 </Link>
                 <Link to="/pricing" className="hero-discovery-btn" style={{ borderColor: 'rgba(245, 158, 11, 0.6)', background: 'rgba(245, 158, 11, 0.14)' }}>
-                  <span>🏷️ {seasonHero.pricingBtn}</span>
+                  <span>🏷️ {homeLabels.pricingCta}</span>
                   <ArrowRight size={14} style={{ color: '#F59E0B', flexShrink: 0 }} />
                 </Link>
               </div>
@@ -562,9 +642,11 @@ export default function Home({ onOpenGuide }) {
                     <span style={{ color: '#FDE68A', fontWeight: 700, fontSize: '0.84rem' }}>
                       {season.emoji} {season.label[lang]}
                     </span>
-                    <span style={{ background: '#DC2626', color: '#FFF', fontSize: '0.72rem', fontWeight: 800, padding: '0.2rem 0.6rem', borderRadius: '50px' }}>
-                      {offer.badgeText[lang]}
-                    </span>
+                    {isOfferActive && (
+                      <span style={{ background: '#DC2626', color: '#FFF', fontSize: '0.72rem', fontWeight: 800, padding: '0.2rem 0.6rem', borderRadius: '50px' }}>
+                        {offer.badgeText[lang]}
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
@@ -632,7 +714,9 @@ export default function Home({ onOpenGuide }) {
                 const pujaTitle = puja.title[lang] || puja.title.en;
                 const pujaDesc = puja.desc[lang] || puja.desc.en;
                 const pujaWaUrl = `https://wa.me/918600671512?text=${encodeURIComponent(
-                  `Namaste VKVV Pandit. I would like to book ${puja.title.en} (${offer.badgeText.en} First Puja Offer) with live video guidance.`
+                  isOfferActive
+                    ? `Namaste VKVV Pandit. I am a first-time client and would like to book ${puja.title.en} (${offerPricing.firstPujaDisplay}, First puja 60% off until 31 Dec, ${offerPricing.name}) with live video guidance.`
+                    : `Namaste VKVV Pandit. I would like to book ${puja.title.en} (${offerPricing.regularDisplay}, ${offerPricing.name}) with live video guidance.`
                 )}`;
                 return (
                   <div
@@ -721,7 +805,7 @@ export default function Home({ onOpenGuide }) {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.9rem', paddingBottom: '0.75rem', borderBottom: '1px solid rgba(212,175,55,0.2)' }}>
                 <h3 style={{ color: '#FFFDF5', fontSize: '1.1rem', fontFamily: 'var(--font-heading)', margin: 0 }}>{seasonHero.quickTitle || quickBooking?.title}</h3>
                 <span style={{ background: 'rgba(220,38,38,0.22)', border: '1px solid rgba(245,158,11,0.5)', color: '#FDE68A', fontSize: '0.72rem', fontWeight: '800', padding: '0.22rem 0.55rem', borderRadius: '50px', whiteSpace: 'nowrap' }}>
-                  {seasonHero.quickBadge || offer.badgeText[lang]}
+                  {isOfferActive ? (seasonHero.quickBadge || offer.badgeText[lang]) : season.label[lang]}
                 </span>
               </div>
 
@@ -738,11 +822,9 @@ export default function Home({ onOpenGuide }) {
                   {lang === 'mr' ? 'VKVV पंडित यांच्याद्वारे थेट Google Meet मार्गदर्शन' : lang === 'hi' ? 'VKVV पंडित द्वारा लाइव Google Meet मार्गदर्शन' : 'Live Google Meet guidance by VKVV Pandit'}
                 </div>
                 <div style={{ fontSize: '0.86rem', fontWeight: '700', color: '#FFFDF5' }}>
-                  {lang === 'mr'
-                    ? `पहिली पूजा ६०% सूट (${discountedPrice}) • WhatsApp वर वेळ निश्चित करा`
-                    : lang === 'hi'
-                      ? `पहली पूजा 60% छूट (${discountedPrice}) • WhatsApp पर मुहूर्त बुक करें`
-                      : `First Puja 60% OFF (${discountedPrice}) • Confirm Muhurat on WhatsApp`}
+                  {isOfferActive
+                    ? homeLabels.offerPriceLine
+                    : `${offerPricing.name}: ${offerPricing.regularDisplay}`}
                 </div>
               </div>
 
@@ -1080,7 +1162,7 @@ export default function Home({ onOpenGuide }) {
                   </div>
 
                   <a
-                    href={`https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(service.name)}%20(${encodeURIComponent(offer.badgeText.en)}%20First%20Puja%20Offer)%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`}
+                    href={`https://wa.me/918600671512?text=Namaste%20VKVV%20Pandit.%20I%20would%20like%20to%20perform%20${encodeURIComponent(service.name)}%20with%20proper%20Vedic%20guidance.%20Please%20share%20the%20details.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
